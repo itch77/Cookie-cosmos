@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 :focus{outline:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,34vw,430px)}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,34vw,430px);grid-template-rows:auto minmax(0,1fr)}
 .stage{position:relative;overflow:hidden;background:#24130b}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .glaze{position:absolute;left:0;top:0;right:0;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(16,5,1,.5))}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .score .ps.hot{background:var(--choc);color:var(--gold)}
 #hint{position:absolute;left:50%;top:60%;z-index:3;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:rgba(28,12,6,.8);color:var(--ink);font:800 16px/1 var(--u);white-space:nowrap;pointer-events:none;box-shadow:0 0 0 1px rgba(255,214,170,.2),0 8px 20px rgba(0,0,0,.35);transition:opacity .4s;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
-#toasts{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
+#toasts{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
 .toast{display:flex;align-items:center;gap:12px;max-width:100%;padding:7px 18px 7px 7px;border-radius:18px;background:rgba(26,11,6,.94);box-shadow:0 0 0 1px rgba(255,214,170,.18),0 14px 30px rgba(0,0,0,.45);animation:tin .45s cubic-bezier(.2,1.5,.4,1)}
 .toast.out{animation:tout .3s forwards}
 @keyframes tin{from{opacity:0;transform:translateY(14px) scale(.9)}}
@@ -50,15 +50,27 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .bf svg{width:26px;height:26px;flex:none}
 .bf b{font-variant-numeric:tabular-nums;color:var(--ink)}
 .bf i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);border-radius:2px}
-#news{position:absolute;left:136px;right:136px;bottom:20px;z-index:3;margin:0;text-align:center;font:700 14px/1.35 var(--u);color:var(--ink3);transition:opacity .5s;pointer-events:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cb{position:absolute;bottom:16px;z-index:4;width:48px;height:48px;padding:12px;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:#43251a;background:radial-gradient(circle at 34% 28%,#7a4a30,#43251a 62%,#2e180f);box-shadow:inset 0 2px 0 rgba(255,214,170,.3),inset 0 -3px 0 rgba(0,0,0,.4),0 6px 14px rgba(0,0,0,.45);transition:transform .1s}
-.cb:active{transform:scale(.93)}
-#btnTro{left:16px}#btnSnd{right:72px}#btnMenu{right:16px}
-.cb .dot{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rasp);color:var(--choc);font:900 13px/22px var(--u);box-shadow:0 0 0 2px #2b1710}
-.store{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"mark mark" "ulab ulab" "ups ups" "blab seg" "blds blds";min-height:0;position:relative;z-index:1;background-color:#26140d;background-image:linear-gradient(rgba(0,0,0,.17) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.17) 2px,transparent 2px),linear-gradient(rgba(255,214,170,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,214,170,.05) 1px,transparent 1px);background-size:84px 64px;background-position:0 0,0 0,2px 2px,2px 2px;box-shadow:inset 1px 0 0 rgba(255,214,170,.08),-16px 0 32px rgba(0,0,0,.35)}
-.mark{grid-area:mark;align-self:center;padding:20px 18px 14px;font:800 27px/1 var(--d);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#news{position:absolute;left:24px;right:24px;bottom:18px;z-index:3;margin:0;text-align:center;font:700 14px/1.35 var(--u);color:var(--ink3);transition:opacity .5s;pointer-events:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.top{grid-column:1/-1;position:relative;z-index:5;display:flex;align-items:center;gap:12px;height:58px;padding:0 14px;background:#170a05;background:linear-gradient(180deg,#22110a,#150904);box-shadow:inset 0 -1px 0 rgba(255,214,170,.1),0 6px 16px rgba(0,0,0,.45)}
+.tl,.tr{flex:1 1 0;display:flex;align-items:center;gap:8px}
+.tr{justify-content:flex-end}
+.logo{margin-right:8px;font:800 23px/1 var(--d);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;white-space:nowrap}
+.tb2{position:relative;flex:none;width:42px;height:42px;padding:10px;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:#3d2116;background:radial-gradient(circle at 34% 28%,#6e4129,#3d2116 62%,#28150d);box-shadow:inset 0 1.5px 0 rgba(255,214,170,.28),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.35);transition:transform .1s}
+.tb2:active{transform:scale(.93)}
+.tb2 svg,.legacy .li{display:block;width:100%;height:100%}
+.tb2 .dot{position:absolute;top:-5px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rasp);color:var(--choc);font:900 13px/22px var(--u);box-shadow:0 0 0 2px #1b0c06}
+.legacy{flex:0 1 430px;display:flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 6px;border:0;border-radius:99px;cursor:pointer;color:var(--ink);background:#0e0603;box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 0 0 1px rgba(255,214,170,.16);transition:box-shadow .3s}
+.legacy .li{flex:none;width:34px;height:34px}
+.lt{flex:none;font:800 16px/1 var(--d);font-variation-settings:"SOFT" 100;white-space:nowrap}
+.lbar{flex:1;display:block;position:relative;height:12px;border-radius:99px;background:#2c170e;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+.lbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:#ffb85c;background:linear-gradient(90deg,#ff8a5c,#ffd36e);box-shadow:0 0 10px rgba(255,190,90,.6)}
+.lp{flex:none;min-width:3.1em;font:800 14px/1 var(--u);color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.lg{flex:none;padding:5px 10px;border-radius:99px;background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);font:900 14px/1 var(--u);white-space:nowrap}
+.legacy.ready{box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 0 0 2px var(--gold),0 0 20px rgba(255,198,90,.4)}
+.store{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ulab ulab" "ups ups" "blab seg" "blds blds";min-height:0;position:relative;z-index:1;background-color:#26140d;background-image:linear-gradient(rgba(0,0,0,.17) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.17) 2px,transparent 2px),linear-gradient(rgba(255,214,170,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,214,170,.05) 1px,transparent 1px);background-size:84px 64px;background-position:0 0,0 0,2px 2px,2px 2px;box-shadow:inset 1px 0 0 rgba(255,214,170,.08),-16px 0 32px rgba(0,0,0,.35)}
+.mark{display:none;grid-area:mark;align-self:center;padding:20px 18px 14px;font:800 27px/1 var(--d);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{grid-area:seg;align-self:center;margin:2px 14px 10px 0;display:flex;padding:3px;border-radius:13px;background:rgba(0,0,0,.3);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
-.ulab{grid-area:ulab}.blab{grid-area:blab;align-self:center}
+.ulab{grid-area:ulab;padding-top:18px}.blab{grid-area:blab;align-self:center}
 #ups{grid-area:ups}#blds{grid-area:blds}
 .seg button{height:38px;min-width:48px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink3);font:900 15px/1 var(--u);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
@@ -70,13 +82,20 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .u.no{filter:saturate(.45) brightness(.58)}
 .u.ok{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 2.5px var(--gold),0 0 16px rgba(255,198,90,.55)}
 #blds{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 12px 18px;display:flex;flex-direction:column;gap:8px}
-.b{position:relative;flex:none;display:grid;grid-template-columns:54px minmax(0,1fr) auto;grid-template-areas:"ic nm ow" "ic co ow";column-gap:12px;row-gap:3px;align-items:center;width:100%;min-height:72px;padding:9px 16px 9px 9px;border:0;border-radius:16px;text-align:left;cursor:pointer;background:#472819;background:linear-gradient(180deg,#52301e,#41251a);box-shadow:inset 0 1.5px 0 rgba(255,214,170,.2),inset 0 -3px 0 rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.28);transition:opacity .2s,transform .1s}
+.b{position:relative;flex:none;display:grid;grid-template-columns:54px minmax(0,1fr) auto;grid-template-areas:"ic nm ow" "ic co pc";column-gap:12px;row-gap:3px;align-items:center;width:100%;min-height:74px;padding:9px 16px 12px 9px;border:0;border-radius:16px;text-align:left;cursor:pointer;background:#472819;background:linear-gradient(180deg,#52301e,#41251a);box-shadow:inset 0 1.5px 0 rgba(255,214,170,.2),inset 0 -3px 0 rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.28);transition:opacity .2s,transform .1s}
 .b .ic{grid-area:ic;width:54px;height:54px;padding:5px;border-radius:14px;background:var(--c);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 48%,#fff),var(--c) 52%,color-mix(in srgb,var(--c) 62%,#2b1710));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.22)}
 .b .nm{grid-area:nm;align-self:end;font:800 18px/1.1 var(--d);font-variation-settings:"SOFT" 100;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b .co{grid-area:co;align-self:start;display:flex;align-items:center;gap:5px;font:800 15px/1.1 var(--u);color:var(--gold);white-space:nowrap;overflow:hidden}
 .b .ckc{width:16px;height:16px;flex:none}
 .b .ea{margin-left:6px;color:var(--ink3);font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.b .ow{grid-area:ow;font:800 30px/1 var(--d);font-variation-settings:"SOFT" 100;color:rgba(255,241,220,.88);font-variant-numeric:tabular-nums;text-align:right}
+.b .ow{grid-area:ow;align-self:end;font:800 28px/1 var(--d);font-variation-settings:"SOFT" 100;color:rgba(255,241,220,.88);font-variant-numeric:tabular-nums;text-align:right}
+.b .pc{grid-area:pc;align-self:start;justify-self:end;font:800 13px/1.1 var(--u);color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.b .sh{position:absolute;left:75px;right:16px;bottom:5px;height:3px;border-radius:2px;background:rgba(0,0,0,.3);overflow:hidden;pointer-events:none}
+.b .sh i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--c);transition:width .4s}
+.b .bvp{flex:none;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--gold);color:var(--choc);font:900 13px/1.15 var(--u)}
+.b.best .ech{display:none}
+.b.best .ic{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.22),0 0 0 2.5px var(--gold),0 0 14px rgba(255,198,90,.5)}
+.u .mini{position:absolute;right:-6px;bottom:-6px;width:27px;height:27px;padding:3px;border-radius:50%;background:#2b1710;box-shadow:0 0 0 2px var(--t)}
 .b.no{opacity:.6}
 .b.no .co{color:var(--rose)}
 .b.mys .ic svg{filter:brightness(0) opacity(.5)}
@@ -130,6 +149,28 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .stats dd{margin:0;color:var(--ink);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .rebake{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;margin-top:22px;padding:18px;border-radius:20px;background:#341c13;box-shadow:inset 0 0 0 1px rgba(255,198,90,.25)}
 .rebake h3{margin:2px 0 6px}
+.sec{margin:24px 0 8px;font:800 19px/1.15 var(--d);font-variation-settings:"SOFT" 100;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.22)}
+.kpi small{display:block;font:700 13px/1.2 var(--u);color:var(--ink3)}
+.kpi b{display:block;margin-top:5px;font:800 22px/1.1 var(--d);font-variation-settings:"SOFT" 100;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kpi em{display:block;margin-top:3px;font:800 13px/1.2 var(--u);font-style:normal;color:var(--gold)}
+.br{display:grid;grid-template-columns:38px minmax(0,1fr) 6.6em;grid-template-areas:"ic nm pv" "ic bar cs";column-gap:12px;row-gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,214,170,.08)}
+.br .bi{grid-area:ic;width:38px;height:38px;padding:4px;border-radius:11px;background:var(--c);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 48%,#fff),var(--c) 52%,color-mix(in srgb,var(--c) 62%,#2b1710))}
+.br .bi svg{display:block;width:100%;height:100%}
+.br .bn{grid-area:nm;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .bn small{margin-left:8px;font-weight:700;font-size:13px;color:var(--ink3)}
+.br .bb{grid-area:bar;height:8px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden}
+.br .bb i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.br .bv{grid-area:pv;font:800 17px/1 var(--d);font-variation-settings:"SOFT" 100;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.br .bc{grid-area:cs;font:700 13px/1 var(--u);color:var(--ink3);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lhead{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+.lhead h3{margin:0 0 6px}
+.lmeter{margin:18px 0 8px;padding:16px;border-radius:18px;background:rgba(0,0,0,.25)}
+.lmeter .lbar{height:16px;margin:10px 0}
+.lrow{display:flex;justify-content:space-between;gap:12px;font:700 14px/1.3 var(--u);color:var(--ink2)}
+.lrow b{color:var(--gold);font-size:16px}
 .rb-pic{width:76px;height:76px;padding:10px;border-radius:20px;background:#ff9070;background:radial-gradient(circle at 34% 28%,#ffc3ad,#ff9070 55%,#a24a32)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:#4a2a1b;color:var(--ink);font:800 15px/1.1 var(--u);cursor:pointer;box-shadow:inset 0 1.5px 0 rgba(255,214,170,.2),0 2px 0 rgba(0,0,0,.3)}
 .btn.gold{background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
@@ -159,23 +200,30 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
 .wb .big{margin:12px 0 22px;font:800 clamp(30px,8vw,44px)/1.05 var(--d);color:var(--gold);font-variation-settings:"SOFT" 100;max-width:none}
 @media (max-width:640px){
  :root{--band:78px}
- #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,48fr) minmax(0,52fr)}
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,47fr) minmax(0,53fr)}
+ .top{height:52px;gap:8px;padding:0 10px}
+ .logo,.lt{display:none}
+ .tl,.tr{flex:none;gap:6px}
+ .tb2{width:40px;height:40px;padding:10px}
+ .legacy{flex:1;gap:8px;height:40px}
+ .legacy .li{width:30px;height:30px}
+ .tabs{overflow-x:auto;scrollbar-width:none}
+ .tabs [role=tab]{flex:none;padding:0 11px;font-size:15px}
  .store{grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"mark seg" "ups ups" "blds blds";box-shadow:inset 0 1px 0 rgba(255,214,170,.1),0 -14px 28px rgba(0,0,0,.4)}
- .mark{padding:12px 12px 10px;font-size:21px}
+ .mark{display:block;padding:12px 12px 10px;font-size:21px}
  .seg{margin:8px 12px 8px 0}
  .lab{display:none}
  #ups{flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 12px 10px;scrollbar-width:none}
  #ups::-webkit-scrollbar{display:none}
  .u{width:52px;height:52px;padding:6px}
  #blds{padding:2px 10px 14px;gap:7px}
- .b{min-height:64px;grid-template-columns:48px minmax(0,1fr) auto;column-gap:11px;padding:7px 14px 7px 7px}
+ .b{min-height:66px;grid-template-columns:48px minmax(0,1fr) auto;column-gap:11px;padding:7px 14px 11px 7px}
+ .b .sh{left:66px;right:14px;bottom:4px}
  .b .ic{width:48px;height:48px;padding:4px}
  .b .nm{font-size:17px}
- .b .ow{font-size:27px}
+ .b .ow{font-size:25px}
  #news{display:none}
- .cb{width:44px;height:44px;padding:11px;bottom:12px}
- #btnTro{left:12px}#btnSnd{right:64px}#btnMenu{right:12px}
- #toasts{bottom:66px}
+ #toasts{bottom:14px}
  .toast{padding:5px 14px 5px 5px;gap:10px;border-radius:16px}
  .toast .bd{width:36px;height:36px;padding:6px}
  .toast b{font-size:15px}
@@ -185,7 +233,8 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
  .sheet{width:100%;max-height:90%;border-radius:24px 24px 0 0}
  .sheet.tabbed{height:88%}
  .body{padding:16px 16px 24px}
- .rebake{grid-template-columns:56px minmax(0,1fr);padding:14px;gap:12px}
+ .rebake,.lhead{grid-template-columns:56px minmax(0,1fr);gap:12px}
+ .rebake{padding:14px}
  .rb-pic{width:56px;height:56px;padding:7px;border-radius:16px}
 }
 @media (max-height:520px) and (min-width:641px){:root{--band:70px}.score .n{font-size:32px}#news{display:none}}
@@ -203,7 +252,7 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
 <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#f08a12"/></linearGradient>
 </defs>
 <symbol id="b0" viewBox="0 0 64 64"><g transform="rotate(38 32 32)"><g fill="none" stroke-linecap="round"><g stroke="#2b1710" stroke-width="6"><path d="M32 37C17 29 18 6 32 4C46 6 47 29 32 37"/><path d="M32 37C24 29 24 6 32 4C40 6 40 29 32 37"/><path d="M32 37V4"/></g><g stroke="#eef4f7" stroke-width="2.6"><path d="M32 37C17 29 18 6 32 4C46 6 47 29 32 37"/><path d="M32 37C24 29 24 6 32 4C40 6 40 29 32 37"/><path d="M32 37V4"/></g></g><rect x="26.5" y="37" width="11" height="24" rx="5.5" fill="#d18a45" stroke="#2b1710" stroke-width="3"/><rect x="29.2" y="41" width="3" height="15" rx="1.5" fill="#f6c58f"/><rect x="27.5" y="33.5" width="9" height="6" rx="2" fill="#aab6bd" stroke="#2b1710" stroke-width="2.5"/></g></symbol>
-<symbol id="b1" viewBox="0 0 64 64"><rect x="9" y="10" width="46" height="44" rx="8" fill="#fbe8cf" stroke="#2b1710" stroke-width="3"/><path d="M9 22V18a8 8 0 0 1 8-8H47a8 8 0 0 1 8 8V22Z" fill="#ef5d5d" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="16.5" r="2.6" fill="#2b1710"/><circle cx="26" cy="16.5" r="2.6" fill="#2b1710"/><rect x="38" y="14.5" width="11" height="4" rx="2" fill="#2b1710"/><rect x="19" y="26" width="26" height="4" rx="2" fill="#2b1710"/><rect x="15" y="33" width="34" height="16" rx="4" fill="url(#gWin)" stroke="#2b1710" stroke-width="3"/><ellipse cx="32" cy="44.5" rx="8" ry="2.6" fill="#b96d2c"/><path d="M19 37h7" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><rect x="13" y="54" width="7" height="5" rx="1.5" fill="#2b1710"/><rect x="44" y="54" width="7" height="5" rx="1.5" fill="#2b1710"/></symbol>
+<symbol id="b1" viewBox="0 0 64 64"><path d="M21 57.5l11 5 11-5" fill="#ef5d5d" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="44" r="13.5" fill="#ffd3b0" stroke="#2b1710" stroke-width="3"/><circle cx="27" cy="42.5" r="1.9" fill="#2b1710"/><circle cx="37" cy="42.5" r="1.9" fill="#2b1710"/><circle cx="23.8" cy="47.5" r="2.6" fill="#ff8f8f" opacity=".65"/><circle cx="40.2" cy="47.5" r="2.6" fill="#ff8f8f" opacity=".65"/><path d="M27.5 49c2.2 2.6 6.8 2.6 9 0" stroke="#2b1710" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17 27A7.5 7.5 0 0 1 15.5 12.5A9 9 0 0 1 32 7.5A9 9 0 0 1 48.5 12.5A7.5 7.5 0 0 1 47 27Z" fill="#fff" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M22 15c1.2-3 3.5-4.6 6.5-5" stroke="#dcd2c6" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="17" y="23.5" width="30" height="8" rx="2.5" fill="#f1e4d2" stroke="#2b1710" stroke-width="3"/></symbol>
 <symbol id="b2" viewBox="0 0 64 64"><rect x="11" y="24" width="42" height="34" rx="2.5" fill="#fbe8cf" stroke="#2b1710" stroke-width="3"/><path d="M14 9H50L56 22H8Z" fill="#fff4e6"/><path d="M14 9h6l-4 13H8ZM26 9h6v13h-8ZM38 9h6l4 13h-8Z" fill="#ff6d90"/><path d="M14 9H50L56 22H8Z" fill="none" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M8 22a4 3.6 0 0 0 8 0a4 3.6 0 0 0 8 0a4 3.6 0 0 0 8 0a4 3.6 0 0 0 8 0a4 3.6 0 0 0 8 0a4 3.6 0 0 0 8 0" fill="#ff6d90" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><rect x="15" y="33" width="18" height="14" rx="2" fill="url(#gWin)" stroke="#2b1710" stroke-width="2.6"/><circle cx="24" cy="41" r="4" fill="#c47a35" stroke="#2b1710" stroke-width="1.6"/><path d="M38 58V38a6 6 0 0 1 12 0v20" fill="#8e5128" stroke="#2b1710" stroke-width="3"/><circle cx="46" cy="48" r="1.4" fill="#ffd36e"/></symbol>
 <symbol id="b3" viewBox="0 0 64 64"><g transform="rotate(-18 32 34)"><path d="M32 7C45 10 51 24 49 39C47 53 38 59 32 59C26 59 17 53 15 39C13 24 19 10 32 7Z" fill="#e8843a" stroke="#2b1710" stroke-width="3"/><g fill="none" stroke="#b5521e" stroke-width="2.4" stroke-linecap="round"><path d="M32 10C29 25 29 43 32 56"/><path d="M24 13C19 26 20 44 26 54"/><path d="M40 13C45 26 44 44 38 54"/></g><path d="M21.5 21C19 28 19 36 21 42" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="29" y="2" width="6" height="8" rx="2" fill="#7a4a24" stroke="#2b1710" stroke-width="2.5"/></g><path d="M38 12C46 2 58 4 60 8C56 16 46 18 38 12Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M41 11.5C47 9 53 8 58 8" stroke="#2f7d2a" stroke-width="1.8" fill="none"/></symbol>
 <symbol id="b4" viewBox="0 0 64 64"><path d="M23 61L27 27H37L41 61Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M28.5 61v-7a3.5 3.5 0 0 1 7 0v7" fill="#8e5128" stroke="#2b1710" stroke-width="2.4"/><circle cx="32" cy="41" r="2.8" fill="url(#gWin)" stroke="#2b1710" stroke-width="1.8"/><path d="M25 28.5Q32 17 39 28.5Z" fill="#ef5d5d" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(22 32 24)"><g id="bl4"><rect x="28.5" y="1.5" width="7" height="20" rx="1.5" fill="#fff4e6" stroke="#2b1710" stroke-width="2.4"/><path d="M28.5 8h7M28.5 14.5h7M32 1.5v20" stroke="#2b1710" stroke-width="1.4"/></g><use href="#bl4" transform="rotate(90 32 24)"/><use href="#bl4" transform="rotate(180 32 24)"/><use href="#bl4" transform="rotate(270 32 24)"/></g><circle cx="32" cy="24" r="4.2" fill="#d18a45" stroke="#2b1710" stroke-width="2.4"/></symbol>
@@ -222,6 +271,8 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
 <symbol id="star" viewBox="0 0 64 64"><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="#b25d0e" stroke="#b25d0e" stroke-width="8" stroke-linejoin="round"/><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="url(#gStar)" stroke="url(#gStar)" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 15.9L36.5 23.5L47.3 26.9L39.7 34.5L41.5 44.9L32 39.8L22.5 44.9L24.3 34.5L16.7 26.9L27.5 23.5Z" fill="none" stroke="#fff7d6" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="25" cy="24.5" rx="5" ry="2.8" transform="rotate(-32 25 24.5)" fill="#fff" opacity=".75"/></symbol>
 <symbol id="spark" viewBox="0 0 64 64"><path d="M32 4C34 22 42 30 60 32C42 34 34 42 32 60C30 42 22 34 4 32C22 30 30 22 32 4Z" fill="#fff6cf" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="12" r="3.5" fill="#fff6cf" stroke="#2b1710" stroke-width="2"/></symbol>
 <symbol id="i-tro" viewBox="0 0 24 24"><path d="M7 3.5h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.5H4.5a3 3 0 0 0 3 4.2M17 5.5h2.5a3 3 0 0 1-3 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5v4" stroke="currentColor" stroke-width="2.4"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V6M15 20v-9M20 20V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 2.5l1.6 2.4 2.8-.6.9 2.7 2.7.9-.6 2.8 2.4 1.6-2.4 1.6.6 2.8-2.7.9-.9 2.7-2.8-.6L12 21.5l-1.6-2.4-2.8.6-.9-2.7-2.7-.9.6-2.8L2.5 12l2.4-1.6-.6-2.8 2.7-.9.9-2.7 2.8.6Z" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="#3d2116"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -229,6 +280,11 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
 </svg>
 
 <div id="app">
+  <header class="top">
+    <div class="tl"><span class="logo">Cookie Cosmos</span><button class="tb2" id="btnTro" aria-label="Trophies"><svg><use href="#i-tro"/></svg><span class="dot" hidden></span></button><button class="tb2" id="btnStats" aria-label="Stats"><svg><use href="#i-stats"/></svg></button></div>
+    <button class="legacy" id="btnLeg" aria-label="Legacy"><svg class="li"><use href="#b13"/></svg><span class="lt">Legacy</span><span class="lbar"><i id="legFill"></i></span><span class="lp" id="legPct">0%</span><span class="lg" id="legGain" hidden></span></button>
+    <div class="tr"><button class="tb2" id="btnSnd" aria-label="Mute sound" aria-pressed="true"><svg><use href="#i-snd"/></svg></button><button class="tb2" id="btnMenu" aria-label="Options"><svg><use href="#i-gear"/></svg></button></div>
+  </header>
   <main class="stage" id="stage">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="glaze" id="glaze"></div>
@@ -238,9 +294,6 @@ textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid rgb
     <div id="toasts" aria-live="polite"></div>
     <div id="buffs"></div>
     <p id="news"></p>
-    <button class="cb" id="btnTro" aria-label="Trophies"><svg><use href="#i-tro"/></svg><span class="dot" hidden></span></button>
-    <button class="cb" id="btnSnd" aria-label="Mute sound" aria-pressed="true"><svg><use href="#i-snd"/></svg></button>
-    <button class="cb" id="btnMenu" aria-label="Stats and options"><svg><use href="#i-menu"/></svg></button>
   </main>
   <aside class="store" aria-label="Shop">
     <div class="mark">Cookie Cosmos</div>
@@ -276,7 +329,7 @@ function dur(s){s=Math.max(0,Math.floor(s));const d=Math.floor(s/86400),h=Math.f
 /* ---------- game data ---------- */
 const B=[
  ['Whisk','whisk','whisks',15,.1,'#86d6cb','An enchanted whisk that stirs dough all by itself.'],
- ['Oven','oven','ovens',120,1,'#ffa676','A trusty brick oven. Warm, reliable, smells like Sunday.'],
+ ['Baker','baker','bakers',120,1,'#ffa676','A cheerful baker who kneads from dawn till dusk. Bakers learn specialties that boost your other buildings.'],
  ['Bakery','bakery','bakeries',1400,9,'#ffd66e','A corner bakery with a line out the door.'],
  ['Cocoa grove','cocoa grove','cocoa groves',16e3,55,'#a7dc80','Trees that grow chocolate chips, pre-sorted by size.'],
  ['Windmill','windmill','windmills',19e4,320,'#94c8ff','Grinds fields of golden wheat into the finest flour.'],
@@ -290,7 +343,7 @@ const B=[
  ['Galaxy engine','galaxy engine','galaxy engines',17e13,46e7,'#b3abff','Spins whole galaxies into spirals of dough.'],
  ['Big Crunch','Big Crunch','Big Crunches',24e14,3e9,'#ff9070','Collapses a universe into one perfect cookie.'],
 ].map((a,i)=>({i,name:a[0],lower:a[1],plural:a[2],cost:a[3],cps:a[4],color:a[5],desc:a[6]}));
-const TIERS=[['Copper','#e9a06c',1,10],['Silver','#dfe6ee',5,50],['Golden','#ffd157',25,600],['Ruby','#ff6b82',50,6e4],['Emerald','#4fe0a0',100,6e6],['Sapphire','#6aa2ff',150,6e8],['Amethyst','#c09aff',200,6e10],['Diamond','#d3f8ff',250,6e12]];
+const TIERS=[['Copper','#e9a06c',1,10],['Silver','#dfe6ee',5,50],['Golden','#ffd157',25,600],['Ruby','#ff6b82',50,6e4],['Emerald','#4fe0a0',100,6e6],['Sapphire','#6aa2ff',150,6e8],['Amethyst','#c09aff',200,6e10],['Diamond','#d3f8ff',250,6e12],['Opal','#f3d9ff',300,6e15],['Onyx','#9a9aae',350,6e18],['Moonstone','#cfe3ff',400,6e21],['Starlight','#fff4b8',450,6e24],['Cosmic','#ff9ad5',500,6e27]];
 const FLAV=[
  ['Vanilla bean',5e4,5,'#f1dfae','Smells like a warm hug.'],
  ['Brown butter',5e5,5,'#e2a04a','Nutty, toasty, dangerously good.'],
@@ -328,6 +381,12 @@ const addU=u=>{U.push(u);UID[u.id]=u};
 B.forEach(b=>TIERS.forEach((t,k)=>addU({id:`b${b.i}_${k}`,kind:'b',b:b.i,k,name:`${t[0]} ${b.plural}`,cost:b.cost*t[3],icon:'b'+b.i,tile:t[1],desc:b.i===0&&k<3?'Whisks and clicking are twice as efficient.':`${cap(b.plural)} are twice as efficient.`,q:'',req:()=>S.owned[b.i]>=t[2]})));
 FLAV.forEach((f,k)=>addU({id:'f'+k,kind:'f',k,name:f[0],cost:f[1],pct:f[2],icon:'jar',tile:'#f5dcb6',vars:`--j:${f[3]}`,desc:`All production +${f[2]}%.`,q:f[4],req:()=>S.baked>=f[1]/4}));
 MITTS.forEach((m,k)=>addU({id:'m'+k,kind:'m',k,t:m[2],name:m[0],cost:m[1],icon:'mitt',tile:'#ffd9c9',vars:`--k:${m[4]}`,desc:m[2]?'Each click also bakes 1% of your cookies per second.':'Clicking is twice as strong.',q:m[5],req:()=>S.clicksAll>=m[3]}));
+const WHISKS=[['Thousand whisks',25,1e5,0,'Stir crazy.'],['Million whisks',50,1e7,5,'Whisking at the speed of sound.'],['Billion whisks',100,1e8,10,'The kitchen is mostly whisks now.'],['Trillion whisks',150,1e9,20,'They have started whisking each other.'],['Quadrillion whisks',200,1e10,20,'Meringue forms spontaneously in the air.'],['Quintillion whisks',250,1e13,20,'The tides now follow the whisks.'],['Sextillion whisks',300,1e16,20,'A storm of stainless steel.'],['Septillion whisks',350,1e19,20,'Spacetime is lightly beaten.'],['Octillion whisks',400,1e22,20,'Every atom, stirred.']];
+const SPEC=[[2,'Counter bakers','Bread up front, cookies in the back.'],[3,'Cocoa-picking bakers','They only eat the ones that fall.'],[4,'Miller bakers','Flour on the apron, flour in the hair.'],[5,'Shift-work bakers','Clock in, knead, clock out.'],[6,'Sky-pilot bakers','Dough rises faster at altitude.'],[7,'Astronaut bakers','One small bite for a baker.'],[8,'Fireproof bakers','Their aprons are woven from starlight.'],[9,'Stardust bakers','Sprinkles harvested straight from the nebula.'],[10,'Wormhole-walking bakers','They knead on both sides of the universe.'],[11,'Time-traveling bakers','They already baked your next batch.'],[12,'Galactic bakers','A billion stars, a billion aprons.'],[13,'Bakers at the end of time','Somebody has to frost the last cookie.']];
+const SYN=[[2,5,15,'Factory-fresh bread','The conveyor belt ends at the front counter.'],[3,4,15,'Stone-ground cocoa','The windmills grind the beans while they are still warm.'],[5,6,15,'Freight zeppelins','Pallets of cookies, airborne by noon.'],[7,6,15,'Lunar shuttle service','Zeppelins now fly to the moon. Do not ask how.'],[9,8,15,'Stellar nursery','Stars are born in the nebula and fired in the forge.'],[11,10,15,'Time tunnels','The wormhole was a time oven all along.'],[13,12,15,'Gravity well','Whole galaxies spiral into the crunch.'],[2,7,75,'Low-gravity loaves','Every bakery gets a moon-sized proving drawer.'],[3,9,75,'Nebula cocoa','Cocoa trees grow best in stardust.'],[4,10,75,'Wormhole windmills','The wind blows in from another universe.'],[5,12,75,'Galactic assembly line','The factory floor now spans a galaxy.'],[6,11,75,'Scheduled airdrops','Deliveries land before they are ordered.'],[8,13,75,'Collapsing stars','Spent star forges feed the crunch.']];
+WHISKS.forEach((w,k)=>addU({id:'w'+k,kind:'w',k,mult:w[3],name:w[0],cost:w[2],icon:'b0',tile:'#bdf2e8',desc:k?`Multiplies the gain from Thousand whisks by ${w[3]}.`:'Whisks and clicking gain +0.1 cookies for every building you own that is not a whisk.',q:w[4],req:()=>S.owned[0]>=w[1]}));
+SPEC.forEach(([i,nm,q])=>{const n=i-1,b=B[i];addU({id:'g'+i,kind:'g',b:i,name:nm,cost:b.cost*50,icon:'b1',tile:b.color,badge:'b'+i,desc:`Bakers are twice as efficient. ${cap(b.plural)} gain +1% production for every ${n===1?'baker':n+' bakers'}.`,q,req:()=>S.owned[i]>=15&&S.owned[1]>=1})});
+SYN.forEach(([a,b,n,nm,q],k)=>addU({id:'y'+k,kind:'y',a,bb:b,name:nm,cost:Math.max(B[a].cost,B[b].cost)*(n>15?200:20),icon:'b'+a,tile:B[a].color,badge:'b'+b,desc:`${cap(B[a].plural)} gain +5% production per ${B[b].lower}. ${cap(B[b].plural)} gain +0.1% production per ${B[a].lower}.`,q,req:()=>S.owned[a]>=n&&S.owned[b]>=n}));
 STARU.forEach((s,k)=>addU({id:'s'+k,kind:'s',k,name:s[0],cost:s[1],icon:'star',tile:'#ffe6a1',desc:s[3],q:s[4],req:()=>S.starsAll>=s[2]}));
 
 const A=[],AID={};
@@ -345,6 +404,10 @@ addA('fn0','Midnight snack','Bake between midnight and 4 a.m.','b7','#c6d0f0',()
 addA('fn1','Drum roll','Click the cookie 25 times in 3 seconds.','spark','#ff9c52',()=>flags.drum);
 addA('fn2','Quick catch','Catch a star cookie within a second of it appearing.','star','#ffd157',()=>flags.quick);
 addA('fn3','Shower power','Catch 20 cookies in one cookie shower.','ck','#86dcff',()=>flags.shower);
+addA('gr0','Apprentice program','Teach your bakers a specialty.','b1','#ffa676',()=>SPEC.some(x=>upSet.has('g'+x[0])));
+addA('gr1','Master bakers','Teach your bakers 6 specialties in one universe.','b1','#ffd157',()=>SPEC.filter(x=>upSet.has('g'+x[0])).length>=6);
+addA('sy0','Teamwork','Buy a building synergy.','spark','#86dcff',()=>SYN.some((x,k)=>upSet.has('y'+k)));
+addA('wh0','Stir crazy','Buy Thousand whisks.','b0','#86d6cb',()=>upSet.has('w0'));
 
 const NEWS=[
  [-1,'Neighbors report a suspiciously delicious smell coming from your kitchen.'],
@@ -352,12 +415,13 @@ const NEWS=[
  [-1,'Your first customer is a very polite pigeon.'],
  [0,'Whisk caught stirring dough at 3 a.m. Refuses to comment.'],
  [0,'Butter prices rise by exactly one crumb.'],
- [1,'Oven reaches the perfect temperature and sighs contentedly.'],
+ [1,'Bakers form a choir. Every song is about butter.'],
  [1,'Fire department confirms: that is just the smell of cookies.'],
  [2,'Line outside your bakery is now visible from the next town.'],
  [2,'Food critic gives your cookies an alarming number of stars.'],
  [3,'Cocoa groves bloom early. Bees report a sugar high.'],
  [3,'Scientists find chocolate chips grow faster when complimented.'],
+ [3,'Bakers spotted picking cocoa pods. They call it research.'],
  [4,'Windmills spin so fast the wind files a complaint.'],
  [4,'Flour shortage declared over. Flour surplus declared a lifestyle.'],
  [5,'Factory whistle now plays a jingle. Nobody knows who wrote it.'],
@@ -380,32 +444,51 @@ const NEWS=[
 ];
 
 /* ---------- state & economy ---------- */
-const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false});
-let S=DEF(), upSet=new Set(), achSet=new Set(), M={raw:0,bm:B.map(()=>1),glob:1,click:1,clickPct:0,sf:1,sl:1,sd:1};
+const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false});
+let S=DEF(), upSet=new Set(), achSet=new Set(), M=null;
 let buffs={};
 const flags={drum:false,quick:false,shower:false};
 const BUFFN={rush:'Sugar rush',storm:'Click storm'};
 function syncSets(){upSet=new Set(S.ups);achSet=new Set(S.ach)}
-function recalc(){
-  const bm=B.map(()=>1);let flav=1,click=1,clickPct=0,sf=1,sl=1,sd=1;
+function effects(){
+  const E={tier:B.map(()=>1),flav:1,click:1,clickPct:0,sf:1,sl:1,sd:1,fing:0,fingMul:1,bakers:[],syn:[]};
   for(const id of S.ups){const u=UID[id];if(!u)continue;
-    if(u.kind==='b'){bm[u.b]*=2;if(u.b===0&&u.k<3)click*=2}
-    else if(u.kind==='f')flav*=1+u.pct/100;
-    else if(u.kind==='m'){if(u.t===0)click*=2;else clickPct+=.01}
-    else if(u.kind==='s'){if(u.k===0)sf=2;if(u.k===1)sl=2;if(u.k===2)sd=2}}
-  const glob=flav*(1+S.ach.length*.01)*(1+S.heir*.02);
-  let raw=0;for(let i=0;i<B.length;i++)raw+=S.owned[i]*B[i].cps*bm[i]*glob;
-  M={raw,bm,glob,flav,click,clickPct,sf,sl,sd};
+    switch(u.kind){
+      case 'b':E.tier[u.b]*=2;if(u.b===0&&u.k<3)E.click*=2;break;
+      case 'f':E.flav*=1+u.pct/100;break;
+      case 'm':if(u.t===0)E.click*=2;else E.clickPct+=.01;break;
+      case 's':if(u.k===0)E.sf=2;if(u.k===1)E.sl=2;if(u.k===2)E.sd=2;break;
+      case 'w':if(u.k===0)E.fing=.1;else E.fingMul*=u.mult;break;
+      case 'g':E.tier[1]*=2;E.bakers.push(u.b);break;
+      case 'y':E.syn.push(u);break;
+    }}
+  E.glob=E.flav*(1+S.ach.length*.01)*(1+S.heir*.02);
+  return E;
 }
-const per=i=>B[i].cps*M.bm[i]*M.glob;
+function prod(E,owned){
+  const n=B.length,bonus=new Array(n).fill(0);
+  for(const i of E.bakers)bonus[i]+=owned[1]*.01/(i-1);
+  for(const y of E.syn){bonus[y.a]+=.05*owned[y.bb];bonus[y.bb]+=.001*owned[y.a]}
+  let non=0;for(let i=1;i<n;i++)non+=owned[i];
+  const add=E.fing*E.fingMul*non,per=new Array(n),cpsB=new Array(n);let raw=0;
+  for(let i=0;i<n;i++){per[i]=(B[i].cps*E.tier[i]+(i===0?add:0))*(1+bonus[i])*E.glob;cpsB[i]=per[i]*owned[i];raw+=cpsB[i]}
+  return{per,cpsB,raw,bonus,add};
+}
+function recalc(){const E=effects();M=Object.assign(E,prod(E,S.owned));M.clickBase=E.click+M.add}
+function marginal(i,n){const o=S.owned.slice();o[i]+=n;return prod(M,o).raw-M.raw}
+function produce(sec,rm){if(!(M.raw>0))return;const m=(rm===undefined?(buffs.rush?buffs.rush.mult:1):rm)*sec;earn(M.raw*m);for(let i=0;i<B.length;i++)if(M.cpsB[i])S.made[i]+=M.cpsB[i]*m}
+const per=i=>M.per[i];
+const pctTxt=p=>p<=0?'0%':p<.1?'<0.1%':p<10?p.toFixed(1)+'%':Math.round(p).toLocaleString('en-US')+'%';
 const cpsNow=()=>M.raw*(buffs.rush?buffs.rush.mult:1);
-const clickPower=()=>(M.click+M.clickPct*cpsNow())*(buffs.storm?buffs.storm.mult:1);
+const clickPower=()=>(M.clickBase+M.clickPct*cpsNow())*(buffs.storm?buffs.storm.mult:1);
 const costOf=(i,n=1)=>Math.ceil(B[i].cost*Math.pow(1.15,S.owned[i])*(Math.pow(1.15,n)-1)/.15);
 const earn=n=>{S.cookies+=n;S.baked+=n;S.lifetime+=n};
 const highest=()=>{for(let i=B.length-1;i>=0;i--)if(S.owned[i]>0)return i;return -1};
 const known=i=>i===0||S.owned[i]>0||S.lifetime>=B[i].cost*.5;
 const HEIR=1e10;
-const heirPending=()=>Math.max(0,Math.floor(Math.cbrt(S.lifetime/HEIR))-S.heir);
+const heirTotal=()=>Math.floor(Math.cbrt(S.lifetime/HEIR)+1e-9);
+const heirPending=()=>Math.max(0,heirTotal()-S.heir);
+recalc();
 
 /* ---------- saving ---------- */
 const KEY='cookie-cosmos:v1';
@@ -418,6 +501,7 @@ function sanitize(o){
   d.owned=B.map((_,i)=>Math.max(0,Math.floor(+(Array.isArray(o.owned)?o.owned[i]:0)||0)));
   d.ups=[...new Set(Array.isArray(o.ups)?o.ups.filter(x=>typeof x==='string'&&UID[x]):[])];
   d.ach=[...new Set(Array.isArray(o.ach)?o.ach.filter(x=>typeof x==='string'&&AID[x]):[])];
+  d.made=B.map((_,i)=>{const v=+(Array.isArray(o.made)?o.made[i]:0);return isFinite(v)&&v>0?v:0});
   if(![1,10,100].includes(d.buy))d.buy=1;
   if(!isFinite(d.vol))d.vol=.8;d.vol=clamp(d.vol,0,1);
   return d;
@@ -457,7 +541,7 @@ async function cloudInit(){
 }
 function adopt(s,offline){
   S=s;syncSets();recalc();welcome=null;
-  if(offline){const away=(Date.now()-S.t)/1000;if(away>90&&M.raw>0){const g=M.raw*Math.min(away,259200)*.5;earn(g);welcome={away,g}}}
+  if(offline){const away=(Date.now()-S.t)/1000;if(away>90&&M.raw>0){const sec=Math.min(away,259200)*.5,g=M.raw*sec;produce(sec,1);welcome={away,g}}}
 }
 
 /* ---------- sound ---------- */
@@ -667,7 +751,7 @@ function makeRays(n,seed,w0,w1){
 function makeFlare(){const D=128,c=cnv(D,D),g=c.getContext('2d');g.globalCompositeOperation='lighter';for(const rot of [0,Math.PI/2]){g.save();g.translate(64,64);g.rotate(rot);g.scale(1,.08);const gr=g.createRadialGradient(0,0,0,0,0,64);gr.addColorStop(0,'rgba(255,250,230,1)');gr.addColorStop(.3,'rgba(255,230,160,.5)');gr.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,64,0,TAU);g.fill();g.restore()}return c}
 
 /* ---------- stage ---------- */
-const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),glaze=$('#glaze'),countEl=$('#count'),cpsEl=$('#cps'),hint=$('#hint'),toasts=$('#toasts'),buffsEl=$('#buffs'),newsEl=$('#news'),blds=$('#blds'),ups=$('#ups'),tip=$('#tip'),modal=$('#modal'),sheet=$('#sheet'),bakeBtn=$('#bake'),btnTro=$('#btnTro'),btnSnd=$('#btnSnd'),btnMenu=$('#btnMenu'),upN=$('#upN'),seg=$('.seg');
+const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),glaze=$('#glaze'),countEl=$('#count'),cpsEl=$('#cps'),hint=$('#hint'),toasts=$('#toasts'),buffsEl=$('#buffs'),newsEl=$('#news'),blds=$('#blds'),ups=$('#ups'),tip=$('#tip'),modal=$('#modal'),sheet=$('#sheet'),bakeBtn=$('#bake'),btnTro=$('#btnTro'),btnSnd=$('#btnSnd'),btnMenu=$('#btnMenu'),btnStats=$('#btnStats'),btnLeg=$('#btnLeg'),legFill=$('#legFill'),legPct=$('#legPct'),legGain=$('#legGain'),upN=$('#upN'),seg=$('.seg');
 let W=320,H=320,DPR=1,R=100,CX=160,CY=160,BAND=92;
 let ckSpr=null,ckR=0,ckD=0,mini=[],crumbSpr=[],starSpr=null,starR=30,raysA=null,raysB=null,shadowSpr=null,flareSpr=null;const GL={};
 const MINI=22;
@@ -781,7 +865,7 @@ function catchDrop(i){
 }
 function doRebake(){const p=heirPending();if(p<1)return;closeModal();rebake={t:0,p,done:false};Sfx.whoosh();hideTip()}
 function performReset(p){
-  S.heir+=p;S.rebakes++;S.cookies=0;S.baked=0;S.clicks=0;S.hand=0;S.stars=0;S.owned=B.map(()=>0);S.ups=[];S.start=Date.now();
+  S.heir+=p;S.rebakes++;S.cookies=0;S.baked=0;S.clicks=0;S.hand=0;S.stars=0;S.owned=B.map(()=>0);S.made=B.map(()=>0);S.ups=[];S.start=Date.now();
   syncSets();buffs={};stars.length=0;drops.length=0;shower=null;RAIN.length=0;recalc();refreshAll();saveLocal();cloudMark(1000);
   toast('A new universe',`+${fmt(p)} heirloom recipe${p===1?'':'s'}. Production is up ${S.heir*2}% for good.`,'b13','#ffb59a');
 }
@@ -789,7 +873,7 @@ function celebrate(){sparks(CX,CY,40,GL.gold,1.8);crumbs(CX,CY,22,1.4);ring(CX,C
 
 /* ---------- update ---------- */
 function update(dt,t){
-  const c=cpsNow();if(c>0)earn(c*dt);
+  produce(dt);const c=cpsNow();
   for(const k in buffs){buffs[k].t-=dt;if(buffs[k].t<=0){delete buffs[k];buffSig='?';Sfx.buffEnd()}}
   if(!rebake&&!stars.length){starT-=dt;if(starT<=0){spawnStar();starT=nextStar()}}
   for(let i=stars.length-1;i>=0;i--){const s=stars[i];s.age+=dt;s.a=Math.max(0,Math.min(1,s.age/.6,(s.life-s.age)/1.5));s.x=s.bx+Math.sin(s.age*.8+s.ph)*16;s.y=s.by+Math.cos(s.age*1.05+s.ph)*11;s.rot=Math.sin(s.age*1.3+s.ph)*.22;s.tw-=dt;if(s.tw<=0&&s.a>.5){s.tw=1.7;Sfx.twinkle(s.x/W*2-1)}s.sp-=dt;if(s.sp<=0&&S.fx){s.sp=.13;P.push({k:1,x:s.x+R_(-starR,starR),y:s.y+R_(-starR,starR),vx:R_(-18,18),vy:R_(-40,-10),g:0,life:0,max:R_(.5,.9),spr:GL.gold,sz:R_(8,16)})}if(s.age>=s.life)stars.splice(i,1)}
@@ -880,19 +964,20 @@ function render(t){
 /* ---------- interface ---------- */
 let rows=[],upKey='',upTiles=[],buffSig='',tipFor=null,tipAnchor=null,lastTip='',mTab=null,rbConfirm=false,lastP=-1,stT=0,lpT=0,lpFired=false;
 function buildStore(){
-  blds.innerHTML=B.map(b=>`<button class="b" data-i="${b.i}" style="--c:${b.color}"><span class="ic"><svg><use href="#b${b.i}"/></svg></span><span class="nm"></span><span class="co"><svg class="ckc"><use href="#ck"/></svg><span class="cv"></span><span class="ea"><span class="ev"></span><span class="ech"> each</span></span></span><span class="ow"></span></button>`).join('');
-  rows=[...blds.children].map(el=>({el,nm:el.querySelector('.nm'),cv:el.querySelector('.cv'),ea:el.querySelector('.ea'),ev:el.querySelector('.ev'),ow:el.querySelector('.ow'),st:''}));
+  blds.innerHTML=B.map(b=>`<button class="b" data-i="${b.i}" style="--c:${b.color}"><span class="ic"><svg><use href="#b${b.i}"/></svg></span><span class="nm"></span><span class="co"><svg class="ckc"><use href="#ck"/></svg><span class="cv"></span><span class="ea"><span class="ev"></span><span class="ech"> each</span></span><span class="bvp" hidden>Best buy</span></span><span class="ow"></span><span class="pc"></span><span class="sh" hidden><i></i></span></button>`).join('');
+  rows=[...blds.children].map(el=>({el,nm:el.querySelector('.nm'),cv:el.querySelector('.cv'),ea:el.querySelector('.ea'),ev:el.querySelector('.ev'),ow:el.querySelector('.ow'),pc:el.querySelector('.pc'),sh:el.querySelector('.sh'),bar:el.querySelector('.sh i'),bv:el.querySelector('.bvp'),st:''}));
 }
 function updStore(force){
   for(let i=0;i<B.length;i++){
     const r=rows[i];
     const kn=known(i),vis=kn||known(i-1);
     if(!vis){if(r.st!=='h'){r.st='h';r.el.hidden=true}continue}
-    const c=costOf(i,S.buy),ok=S.cookies>=c,pe=kn?per(i):0,st=`${kn?1:0}${ok?1:0}|${c}|${S.owned[i]}|${pe}|${S.buy}`;
+    const c=costOf(i,S.buy),ok=S.cookies>=c,pe=kn?per(i):0,shr=M.raw>0&&S.owned[i]?M.cpsB[i]/M.raw*100:0,bst=kn&&bestI===i,st=`${kn?1:0}${ok?1:0}|${c}|${S.owned[i]}|${pe}|${S.buy}|${shr.toFixed(1)}|${bst?1:0}`;
     if(st===r.st&&!force)continue;r.st=st;r.el.hidden=false;
     r.el.classList.toggle('mys',!kn);r.el.classList.toggle('ok',ok);r.el.classList.toggle('no',!ok);
     r.nm.textContent=kn?B[i].name:'???';r.cv.textContent=fmtS(c);r.ea.hidden=!kn;r.ev.textContent=kn?`+${fmtS(pe,1)}/s`:'';r.ow.textContent=S.owned[i]?fmtS(S.owned[i]):'';
-    r.el.setAttribute('aria-label',kn?`${B[i].name}: buy ${S.buy} for ${fmt(c)} cookies. You own ${S.owned[i]}.`:`Unknown building, ${fmt(c)} cookies`);
+    r.pc.textContent=S.owned[i]?pctTxt(shr):'';r.sh.hidden=!S.owned[i];r.bar.style.width=Math.min(100,shr).toFixed(1)+'%';r.el.classList.toggle('best',bst);r.bv.hidden=!bst;
+    r.el.setAttribute('aria-label',kn?`${B[i].name}: buy ${S.buy} for ${fmt(c)} cookies. You own ${S.owned[i]}${S.owned[i]?`, making ${pctTxt(shr)} of production`:''}.${bst?' Best buy right now.':''}`:`Unknown building, ${fmt(c)} cookies`);
   }
 }
 function updUps(force){
@@ -901,7 +986,7 @@ function updUps(force){
   const key=av.map(u=>u.id).join(',');
   if(key!==upKey||force){
     upKey=key;
-    ups.innerHTML=av.length?av.map(u=>`<button class="u" data-u="${u.id}" style="--t:${u.tile};${u.vars||''}" aria-label="${esc(u.name)}, ${fmt(u.cost)} cookies"><svg><use href="#${u.icon}"/></svg></button>`).join(''):'<p class="empty">New upgrades show up here as your bakery grows.</p>';
+    ups.innerHTML=av.length?av.map(u=>`<button class="u" data-u="${u.id}" style="--t:${u.tile};${u.vars||''}" aria-label="${esc(u.name)}, ${fmt(u.cost)} cookies"><svg><use href="#${u.icon}"/></svg>${u.badge?`<span class="mini"><svg><use href="#${u.badge}"/></svg></span>`:''}</button>`).join(''):'<p class="empty">New upgrades show up here as your bakery grows.</p>';
     upTiles=[...ups.querySelectorAll('.u')].map(el=>({el,u:UID[el.dataset.u],ok:null}));
     upN.textContent=av.length?`${av.length} ready`:'';
     if(tipFor&&tipFor.k==='u'&&!tipAnchor.isConnected)hideTip();
@@ -912,11 +997,27 @@ function tipHTML(f){
   if(f.k==='b'){
     const i=f.i,b=B[i],c=costOf(i,S.buy),buy=f.card?`<button class="btn gold buy" data-buyb="${i}">Buy ${S.buy}</button>`:'';
     if(!known(i))return `<div class="th"><h4>???</h4><span class="cost">${fmt(c)}</span></div><p>Keep baking to discover this building.</p>${buy}`;
-    const pe=per(i),n=S.owned[i],tot=pe*n,sh=M.raw>0?tot/M.raw*100:0;
-    return `<div class="th"><h4>${b.name}</h4><span class="cost">${fmt(c)}</span></div><p class="q">${b.desc}</p><p>Each ${b.lower} bakes <b>${fmt(pe,1)}</b> per second.</p>${n?`<p>Your ${fmt(n)} ${n===1?b.lower:b.plural} bake <b>${fmt(tot,1)}</b> per second, ${sh<1?'under 1':Math.round(sh)}% of production.</p>`:''}${buy}`;
+    const pe=per(i),n=S.owned[i],tot=M.cpsB[i],sh=M.raw>0?tot/M.raw*100:0,g=marginal(i,S.buy),bo=boostList(i);
+    return `<div class="th"><h4>${b.name}</h4><span class="cost">${fmt(c)}</span></div><p class="q">${b.desc}</p><p>Each ${b.lower} bakes <b>${fmt(pe,1)}</b> per second.</p>${n?`<p>Your ${fmt(n)} ${n===1?b.lower:b.plural} bake <b>${fmt(tot,1)}</b> per second, <b>${pctTxt(sh)}</b> of production. They have baked <b>${fmt(S.made[i])}</b> this universe.</p>`:''}${bo.length?`<p>Boosted by ${bo.join(', ')}.</p>`:''}${i===1&&M.bakers.length?`<p>Their specialties boost ${M.bakers.length} other building${M.bakers.length===1?'':'s'}.</p>`:''}${g>0?`<p>Buying ${S.buy} adds <b>${fmt(g,1)}</b> per second and pays for itself in ${dur(c/g)}.</p>`:''}${buy}`;
   }
   const u=UID[f.id],ok=S.cookies>=u.cost;
   return `<div class="th"><h4>${esc(u.name)}</h4><span class="cost">${fmt(u.cost)}</span></div><p>${u.desc}</p>${u.q?`<p class="q">${u.q}</p>`:''}${f.card?`<button class="btn gold buy" data-buyu="${u.id}"${ok?'':' disabled'}>${ok?'Buy upgrade':'Not enough cookies yet'}</button>`:''}`;
+}
+function boostList(i){
+  const o=[],t=M.tier[i];if(t>1)o.push(`upgrades ×${fmtS(t)}`);
+  if(M.bakers.includes(i)&&S.owned[1])o.push(`bakers +${pctTxt(S.owned[1]/(i-1))}`);
+  for(const y of M.syn){if(y.a===i&&S.owned[y.bb])o.push(`${B[y.bb].plural} +${pctTxt(5*S.owned[y.bb])}`);if(y.bb===i&&S.owned[y.a])o.push(`${B[y.a].plural} +${pctTxt(.1*S.owned[y.a])}`)}
+  if(i===0&&M.add)o.push(`Thousand whisks +${fmtS(M.add,1)} each`);
+  return o;
+}
+let bestI=-1,bestT=0,legKey='';
+function updBest(){let bi=-1,bv=Infinity,cand=0;for(let i=0;i<B.length;i++){if(!known(i))continue;const g=marginal(i,S.buy);if(!(g>0))continue;cand++;const v=costOf(i,S.buy)/g;if(v<bv){bv=v;bi=i}}bestI=cand>1?bi:-1}
+function legInfo(){const tot=heirTotal(),p=Math.max(0,tot-S.heir),lo=Math.pow(tot,3)*HEIR,hi=Math.pow(tot+1,3)*HEIR;return{tot,p,hi,f:clamp((S.lifetime-lo)/(hi-lo),0,1)}}
+function updLegacy(){
+  const L=legInfo(),key=(L.f*1000|0)+'|'+L.p;if(key===legKey)return;legKey=key;
+  legFill.style.width=(L.f*100).toFixed(1)+'%';legPct.textContent=Math.floor(L.f*100)+'%';
+  legGain.hidden=L.p<1;legGain.textContent='+'+fmtS(L.p);legPct.hidden=L.p>=1&&innerWidth<=640;btnLeg.classList.toggle('ready',L.p>=1);
+  btnLeg.setAttribute('aria-label',L.p>=1?`Legacy: rebake now for ${fmt(L.p)} heirloom recipe${L.p===1?'':'s'}`:`Legacy: ${Math.floor(L.f*100)}% of the way to your next heirloom recipe`);
 }
 function showTip(f,anchor){tipFor=f;tipAnchor=anchor;lastTip=tipHTML(f);tip.innerHTML=lastTip;tip.classList.add('on');tip.classList.toggle('card',!!f.card);posTip()}
 function posTip(){
@@ -947,27 +1048,28 @@ function updBuffs(){
 }
 function updSnd(){btnSnd.querySelector('use').setAttribute('href',S.snd?'#i-snd':'#i-mute');btnSnd.setAttribute('aria-pressed',S.snd);btnSnd.setAttribute('aria-label',S.snd?'Mute sound':'Turn sound on')}
 function updSeg(){for(const x of seg.children)x.setAttribute('aria-pressed',+x.dataset.n===S.buy)}
-function refreshAll(){updStore(true);updUps(true);updSnd();updSeg();updDot();hideTip();const e=ERAS[eraOf()];bgC=e.slice(0,3).map(a=>a.slice());starA=e[3];nebA=e[4];hintOn=S.clicksAll===0;hint.style.opacity=hintOn?1:0}
+function refreshAll(){recalc();legKey='';updBest();updLegacy();updStore(true);updUps(true);updSnd();updSeg();updDot();hideTip();const e=ERAS[eraOf()];bgC=e.slice(0,3).map(a=>a.slice());starA=e[3];nebA=e[4];hintOn=S.clicksAll===0;hint.style.opacity=hintOn?1:0}
 let lastCount='',lastPs='';
 function uiTick(dt){
   const s=fmt(S.cookies);if(s!==lastCount){lastCount=s;countEl.textContent=s;countEl.classList.toggle('long',s.length>13)}
   const c=cpsNow(),ps=(c<1e6?fmt(c,1):fmt(c))+' per second'+(buffs.rush?' ×7':'');if(ps!==lastPs){lastPs=ps;cpsEl.textContent=ps;cpsEl.classList.toggle('hot',!!buffs.rush)}
-  uiT-=dt;if(uiT<=0){uiT=.15;updStore();updUps();updBuffs();refreshTip()}
+  bestT-=dt;if(bestT<=0){bestT=.5;updBest()}
+  uiT-=dt;if(uiT<=0){uiT=.15;updStore();updUps();updBuffs();updLegacy();refreshTip()}
   newsT-=dt;if(newsT<=0){newsT=11;const h=highest(),pool=NEWS.filter(n=>n[0]<=h),fresh=pool.filter(n=>n[0]>=h-2),src=fresh.length&&Math.random()<.7?fresh:pool,pick=src[Math.random()*src.length|0][1];newsEl.style.opacity=0;setTimeout(()=>{newsEl.textContent=pick;newsEl.style.opacity=1},500)}
-  if(mTab==='stats'){stT-=dt;if(stT<=0){stT=1;const dl=$('#stl');if(dl)dl.innerHTML=statRows();const p=heirPending();if(p!==lastP&&!rbConfirm)renderRebake()}}
+  if(mTab==='stats'||mTab==='legacy'){stT-=dt;if(stT<=0){stT=1;if(mTab==='stats'){const b=$('#stbody');if(b)b.innerHTML=statsInner()}else{const li=$('#legInfo');if(li)li.innerHTML=legInfoHTML();if(heirPending()!==lastP&&!rbConfirm)renderRebake()}}}
 }
 let uiT=0;
 
 /* ---------- menu ---------- */
 function openMenu(tab){
   hideTip();mTab=tab;rbConfirm=false;
-  sheet.innerHTML=`<div class="tabs" role="tablist">${[['trophies','Trophies'],['stats','Stats'],['options','Options']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}<button class="x" id="mx" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div class="body" id="mbody"></div>`;
+  sheet.innerHTML=`<div class="tabs" role="tablist">${[['trophies','Trophies'],['stats','Stats'],['legacy','Legacy'],['options','Options']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}<button class="x" id="mx" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div class="body" id="mbody"></div>`;
   sheet.classList.add('tabbed');renderTab();modal.classList.add('on');if(tab==='trophies'){newAch=0;updDot()}
   const sel=sheet.querySelector('[aria-selected=true]');if(sel)sel.focus({preventScroll:true});
 }
 function openSheet(html){hideTip();mTab='sheet';sheet.classList.remove('tabbed');sheet.innerHTML=html;modal.classList.add('on')}
 function closeModal(){modal.classList.remove('on');mTab=null;sheet.innerHTML=''}
-function renderTab(){const b=$('#mbody');if(!b)return;b.innerHTML=mTab==='trophies'?trophiesHTML():mTab==='stats'?statsHTML():optsHTML();if(mTab==='stats'){lastP=heirPending();renderRebake()}}
+function renderTab(){const b=$('#mbody');if(!b)return;stT=1;b.innerHTML=mTab==='trophies'?trophiesHTML():mTab==='stats'?statsHTML():mTab==='legacy'?legacyHTML():optsHTML();if(mTab==='legacy'){lastP=heirPending();renderRebake()}}
 function trophiesHTML(){
   return `<p class="sum">You've earned <b>${S.ach.length}</b> of ${A.length} trophies. Each one adds 1% to production.</p><div class="tdet" id="tdet">${FINE?'Point at':'Tap'} a trophy to see how to earn it.</div><div class="tgrid">${A.map(a=>`<button class="tb${achSet.has(a.id)?' got':''}" data-a="${a.id}" style="--m:${a.col}" aria-label="${esc(a.name)}"><svg><use href="#${a.icon}"/></svg></button>`).join('')}</div>`;
 }
@@ -977,17 +1079,36 @@ function selA(id,el){
   d.querySelector('b').textContent=a.name;d.querySelector('small').textContent=a.desc;
   for(const x of sheet.querySelectorAll('.tb.sel'))x.classList.remove('sel');if(el)el.classList.add('sel');
 }
+function clickRate(){const now=performance.now();let n=0;for(const t of clickTimes)if(t>now-3000)n++;return n/3}
 function statRows(){
   const own=S.owned.reduce((a,b)=>a+b,0);
-  const rows=[['Cookies in the jar',fmt(S.cookies)],['Baked this universe',fmt(S.baked)],['Baked in all universes',fmt(S.lifetime)],['Production',fmt(cpsNow(),1)+' per second'],['Per click',fmt(clickPower(),1)],['Cookie clicks',fmt(S.clicks)+(S.clicksAll>S.clicks?` (${fmt(S.clicksAll)} all time)`:'')],['Handmade cookies',fmt(S.hand)],['Star cookies caught',fmt(S.starsAll)],['Buildings',fmt(own)],['Upgrades',`${S.ups.length} of ${U.length}`],['Trophies',`${S.ach.length} of ${A.length}, +${S.ach.length}%`],['Heirloom recipes',`${fmt(S.heir)}, +${fmt(S.heir*2)}%`],['Universe age',dur((Date.now()-S.start)/1000)]];
+  const rows=[['Cookies in the jar',fmt(S.cookies)],['Baked this universe',fmt(S.baked)],['Baked in all universes',fmt(S.lifetime)],['Cookie clicks',fmt(S.clicks)+(S.clicksAll>S.clicks?` (${fmt(S.clicksAll)} all time)`:'')],['Handmade cookies',fmt(S.hand)],['Star cookies caught',fmt(S.starsAll)],['Buildings',fmt(own)],['Upgrades',`${S.ups.length} of ${U.length}`],['Trophies',`${S.ach.length} of ${A.length}`],['Universe age',dur((Date.now()-S.start)/1000)]];
   return rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
-function statsHTML(){return `<dl class="stats" id="stl">${statRows()}</dl><section class="rebake"><div class="rb-pic"><svg><use href="#b13"/></svg></div><div id="rbBox"></div></section>`}
+function statsInner(){
+  const rm=buffs.rush?buffs.rush.mult:1,cps=M.raw*rm,cp=clickPower(),cr=clickRate();
+  const kpi=(l,v,e)=>`<div class="kpi"><small>${l}</small><b>${v}</b>${e?`<em>${e}</em>`:''}</div>`;
+  let h=`<div class="kpis">${kpi('Per second',fmtS(cps,1),buffs.rush?'Sugar rush ×7':'')}${kpi('Per click',fmtS(cp,1),buffs.storm?'Click storm ×77':'')}${kpi('Your clicking',cr?fmtS(cr*cp,1)+'/s':'Idle',cr?cr.toFixed(1)+' clicks a second':'')}${kpi('Global boost','×'+(M.glob<1e3?M.glob.toFixed(2):fmtS(M.glob)),'')}</div>`;
+  const list=B.map((b,i)=>({b,i,c:M.cpsB[i]})).filter(x=>S.owned[x.i]>0).sort((a,b)=>b.c-a.c);
+  h+=`<h3 class="sec">Where your cookies come from</h3>`;
+  h+=list.length?list.map(x=>{const p=M.raw>0?x.c/M.raw*100:0,n=S.owned[x.i];return `<div class="br" style="--c:${x.b.color}"><span class="bi"><svg><use href="#b${x.i}"/></svg></span><span class="bn">${fmt(n)} ${n===1?x.b.lower:x.b.plural}<small>${fmtS(S.made[x.i])} baked</small></span><span class="bv">${pctTxt(p)}</span><span class="bb"><i style="width:${Math.min(100,p).toFixed(1)}%"></i></span><span class="bc">${fmtS(x.c*rm,1)}/s</span></div>`}).join(''):'<p>Buy a building and its share of production shows up here.</p>';
+  const mr=[['Flavor upgrades','×'+M.flav.toFixed(2)],['Trophies',`+${S.ach.length}%`],['Heirloom recipes',`+${fmt(S.heir*2)}%`]];if(buffs.rush)mr.push(['Sugar rush','×7']);
+  for(let i=0;i<B.length;i++)if(M.bonus[i]>0&&S.owned[i])mr.push([`${cap(B[i].plural)} from bakers and synergies`,'+'+pctTxt(M.bonus[i]*100)]);
+  if(M.add)mr.push(['Thousand whisks, per whisk and click','+'+fmtS(M.add,1)]);
+  h+=`<h3 class="sec">Multipliers</h3><dl class="stats">${mr.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3 class="sec">Totals</h3><dl class="stats">${statRows()}</dl>`;
+  return h;
+}
+function statsHTML(){return `<div id="stbody">${statsInner()}</div>`}
+function legInfoHTML(){
+  const L=legInfo();
+  return `<div class="lmeter"><div class="lrow"><span>Heirloom recipe ${fmt(L.tot+1)}</span><b>${Math.floor(L.f*100)}%</b></div><span class="lbar"><i style="width:${(L.f*100).toFixed(1)}%"></i></span><div class="lrow"><span>${fmt(L.hi-S.lifetime)} more cookies</span><span>at ${nice(L.hi)} baked in total</span></div></div><dl class="stats"><div><dt>Heirloom recipes</dt><dd>${fmt(S.heir)}, +${fmt(S.heir*2)}%</dd></div><div><dt>Ready to collect</dt><dd>${L.p?'+'+fmt(L.p):'None yet'}</dd></div><div><dt>Baked in all universes</dt><dd>${fmt(S.lifetime)}</dd></div><div><dt>Universes rebaked</dt><dd>${fmt(S.rebakes)}</dd></div></dl>`;
+}
+function legacyHTML(){return `<div class="lhead"><div class="rb-pic"><svg><use href="#b13"/></svg></div><div><h3>Legacy</h3><p>Every cookie you have ever baked counts toward heirloom recipes. Rebake the universe to collect them. Each recipe adds 2% to production forever.</p></div></div><div id="legInfo">${legInfoHTML()}</div><section class="rebake" style="grid-template-columns:minmax(0,1fr)"><div id="rbBox"></div></section>`}
 function renderRebake(){
   const box=$('#rbBox');if(!box)return;const p=heirPending();lastP=p;
   if(rbConfirm&&p>=1){box.innerHTML=`<h3>Rebake now?</h3><p>Your cookies, buildings and upgrades go into the crunch. You keep trophies and gain <b>${fmt(p)}</b> heirloom recipe${p===1?'':'s'}.</p><div class="btns"><button class="btn gold" id="rbYes">Rebake the universe</button><button class="btn" id="rbNo">Keep baking</button></div>`;return}
   const need=Math.pow(S.heir+p+1,3)*HEIR-S.lifetime;
-  box.innerHTML=`<h3>Rebake the universe</h3><p>Start again in a fresh universe. Trophies and heirloom recipes carry over, and every recipe adds 2% to production forever.</p><p>${p>=1?`Rebaking now earns <b>${fmt(p)}</b> recipe${p===1?'':'s'}.`:`Bake ${fmt(need)} more cookies to earn ${S.heir?'another':'your first'} recipe.`}</p><button class="btn gold" id="rbGo"${p<1?' disabled':''}>${p>=1?`Rebake for ${fmt(p)} recipe${p===1?'':'s'}`:'Not ready yet'}</button>`;
+  box.innerHTML=`<h3>Rebake the universe</h3><p>Start again in a fresh universe. Your cookies, buildings and upgrades reset. Trophies and heirloom recipes carry over.</p><p>${p>=1?`Rebaking now earns <b>${fmt(p)}</b> recipe${p===1?'':'s'}.`:`Bake ${fmt(need)} more cookies to earn ${S.heir?'another':'your first'} recipe.`}</p><button class="btn gold" id="rbGo"${p<1?' disabled':''}>${p>=1?`Rebake for ${fmt(p)} recipe${p===1?'':'s'}`:'Not ready yet'}</button>`;
 }
 const saveStatus=()=>!storeOK&&!cloud.ref?'This viewer blocks saving, so progress is only kept until you close it. Open the game in a web browser, or copy your save code to keep it.':cloud.ref?'Saved on this device and to your Claude account, so you can carry on from any device.':'Saved automatically in this browser. Copy your save code to keep a backup.';
 function optsHTML(){
@@ -1031,7 +1152,9 @@ const blurTip=()=>{if(tipFor&&!tipFor.card)hideTip()};blds.addEventListener('foc
 blds.addEventListener('scroll',()=>{if(tipFor)hideTip()},{passive:true});ups.addEventListener('scroll',()=>{if(tipFor)hideTip()},{passive:true});
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Sfx.tick();S.buy=+b.dataset.n;updSeg();updStore(true);refreshTip()});
 btnTro.addEventListener('click',()=>{Sfx.tick();openMenu('trophies')});
-btnMenu.addEventListener('click',()=>{Sfx.tick();openMenu('stats')});
+btnMenu.addEventListener('click',()=>{Sfx.tick();openMenu('options')});
+btnStats.addEventListener('click',()=>{Sfx.tick();openMenu('stats')});
+btnLeg.addEventListener('click',()=>{Sfx.tick();openMenu('legacy')});
 btnSnd.addEventListener('click',()=>{S.snd=!S.snd;updSnd();if(S.snd){Sfx.unlock();Sfx.pop(4)}saveLocal()});
 modal.addEventListener('click',e=>{
   if(e.target===modal){if(mTab==='sheet')celebrate();closeModal();return}
@@ -1066,7 +1189,7 @@ let last=0,booted=false;
 function frame(now){
   requestAnimationFrame(frame);
   let dt=(now-last)/1000;last=now;
-  if(dt>1.5){const away=dt;earn(M.raw*away);for(const k in buffs)buffs[k].t-=away;starT-=away;dt=.016}
+  if(dt>1.5){const away=dt;produce(away,1);for(const k in buffs)buffs[k].t-=away;starT-=away;dt=.016}
   dt=clamp(dt,0,.05);const t=now/1000;
   update(dt,t);render(t);uiTick(dt);
 }
@@ -1075,7 +1198,10 @@ function start(hot){
   let s=null,fromHot=false;
   if(hot&&typeof hot==='object'&&hot.v===1){s=sanitize(hot);fromHot=!!s}
   if(!s){s=loadLocal();if(s)localT=s.t}
+  const hadSave=!!s;
   if(s)adopt(s,!fromHot);else{S=DEF();syncSets();recalc()}
+  if(hadSave&&!S.news2)setTimeout(()=>toast('Fresh update!','Bakers learn specialties, buildings team up, plus live stats and a Legacy bar.','b1','#ffa676'),2200);
+  S.news2=true;
   buildStatic();buildStore();layout();if(!ckSpr)buildSprites();
   refreshAll();hint.textContent=(FINE?'Click':'Tap')+' the cookie';
   starT=S.starsAll?nextStar():28;
@@ -1086,7 +1212,7 @@ function start(hot){
   cloudInit();
   if(!storeOK)setTimeout(()=>{if(!cloud.ref)toast('Progress won\u2019t be kept here','Open the game in a web browser, or copy your save code in Options.','ck','#ff9db3')},2500);
 }
-window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},buff(k,d){addBuff(k,d||20,k==='rush'?7:77)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,layout};
+window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},buff(k,d){addBuff(k,d||20,k==='rush'?7:77)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,m:()=>M,up(id){S.cookies+=UID[id].cost;buyU(id)},layout};
 const HOT=window.claude&&window.claude.hot;
 try{if(HOT&&typeof HOT.ready==='function')HOT.ready(start);else start(HOT&&HOT.data||{})}catch(e){start({})}
 setTimeout(()=>start({}),1500);
