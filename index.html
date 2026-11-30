@@ -110,10 +110,9 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .b .ic{grid-area:ic;width:3.375rem;height:3.375rem;padding:0.3125rem;border-radius:0.875rem;background:var(--c);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 48%,#fff),var(--c) 52%,color-mix(in srgb,var(--c) 62%,#2b1710));box-shadow:inset 0 0.125rem 0 rgba(255,255,255,.45),inset 0 -0.1875rem 0 rgba(0,0,0,.22)}
 .b .nm{grid-area:nm;align-self:end;font:800 1.125rem/1.1 var(--d);font-variation-settings:"SOFT" 100;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b .co{grid-area:co;align-self:start;display:flex;align-items:center;gap:0.3125rem;font:800 0.9375rem/1.1 var(--u);color:var(--gold);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
-.b.wr .co{flex-wrap:wrap;row-gap:0.1875rem}
-.b.wr .cv{flex:1 1 0;min-width:0}
-.b.wp .cv{white-space:normal;line-height:1.15}
-.b.wr .ea{flex:1 0 100%;margin-left:0}
+.b .cv{flex:none}
+.b.ne .ech,.b.nr .ea,#blds.ne .ech,#blds.nr .ea{display:none}
+.b.cut .cv{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .b .ckc{width:1rem;height:1rem;flex:none}
 .b .ea{margin-left:0.375rem;color:var(--ink3);font-weight:700;font-size:.867em;overflow:hidden;text-overflow:ellipsis}
 .b .ow{grid-area:ow;align-self:end;font:800 1.75rem/1 var(--d);font-variation-settings:"SOFT" 100;color:rgba(255,241,220,.88);font-variant-numeric:tabular-nums;text-align:right}
@@ -306,16 +305,16 @@ html.nw .uall:disabled{filter:saturate(.25) brightness(.6)}
 #blds.cmp .lv{left:0.05rem;bottom:0.05rem;height:0.95rem;min-width:0.95rem;padding:0 0.22rem;justify-content:center;font-size:0.625rem}
 #blds.cmp .lv svg{display:none}
 .mgs{position:absolute;left:0.75rem;top:calc(var(--band) + 2.75rem);z-index:4;display:flex;flex-direction:column;gap:0.6rem;align-items:flex-start}
-.clumpb{position:relative;width:3.25rem;height:3.25rem;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 40% 35%,#4a2a1c,#24120a);box-shadow:0 0.3rem 0.8rem rgba(0,0,0,.45),inset 0 0.1rem 0 rgba(255,214,170,.2)}
+.clumpb{position:relative;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:1rem;cursor:pointer;background:none}
 .clumpb[hidden],.gbtn[hidden]{display:none}
-.clumpb .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.clumpb .ring circle{fill:none;stroke:rgba(255,214,170,.15);stroke-width:2.6}
-.clumpb .ring .rf{stroke:var(--c2,#ff9ad5);stroke-linecap:round;stroke-dasharray:122.5;stroke-dashoffset:122.5;transition:stroke-dashoffset .6s}
-.clumpb .cs{position:absolute;left:18%;top:16%;width:64%;height:64%;transform:scale(var(--g,.5));transform-origin:50% 70%;transition:transform .6s}
-.clumpb.mat .cs{filter:drop-shadow(0 0 0.3rem var(--c2,#ff9ad5))}
-.clumpb.ripe{animation:cpulse 1.6s ease-in-out infinite}
-@keyframes cpulse{50%{box-shadow:0 0 0 0.2rem var(--c2,#ff9ad5),0 0 1.2rem var(--c2,#ff9ad5)}}
-.clumpb b{position:absolute;right:-0.35rem;bottom:-0.2rem;min-width:1.4rem;height:1.4rem;padding:0 0.35rem;border-radius:0.7rem;background:var(--c1,#ffd9ef);color:var(--choc);font:900 0.8rem/1.4rem var(--u);text-align:center;box-shadow:0 0 0 0.12rem #1b0c06}
+.clumpb .cs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0.15rem 0.2rem rgba(0,0,0,.55));transform-origin:50% 92%;transition:transform .2s}
+.clumpb.mat .cs{filter:drop-shadow(0 0.15rem 0.2rem rgba(0,0,0,.55)) drop-shadow(0 0 0.35rem var(--c2,#ff9ad5))}
+.clumpb.ripe .cs{animation:cripe 2.2s ease-in-out infinite}
+@keyframes cripe{50%{transform:scale(1.06) translateY(-0.06rem)}}
+.clumpb.pop .cs{animation:cpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cpop{0%{transform:scale(.78)}100%{transform:scale(1)}}
+@media (hover:hover){.clumpb:hover .cs{transform:scale(1.07)}}
+.clumpb b{position:absolute;right:-0.8rem;bottom:-0.3rem;min-width:1.4rem;height:1.4rem;padding:0 0.35rem;border-radius:0.7rem;background:var(--c1,#ffd9ef);color:var(--choc);font:900 0.8rem/1.4rem var(--u);text-align:center;box-shadow:0 0 0 0.12rem #1b0c06}
 .gbtn{display:flex;align-items:center;gap:0.4rem;height:2.6rem;padding:0 0.85rem 0 0.35rem;border:0;border-radius:1.3rem;cursor:pointer;background:linear-gradient(#5aa84a,#3f8a3a);color:#f4ffe8;font:800 0.875rem/1 var(--u);box-shadow:0 0.3rem 0.8rem rgba(0,0,0,.4),inset 0 0.1rem 0 rgba(255,255,255,.3)}
 .gbtn svg{width:2rem;height:2rem;flex:none}
 html.nw .mgs{left:0.5rem;top:calc(var(--band) + 2.25rem);gap:0.5rem}
@@ -399,7 +398,7 @@ html.nw .gtick{min-width:6.5rem;font-size:0.8rem}
 html.nw .gplot{width:auto;padding:0.45rem;gap:0.25rem}
 html.nw .gseeds{grid-template-columns:repeat(6,minmax(0,1fr))}
 
-@media (prefers-reduced-motion:reduce){.clumpb.ripe{animation:none}#hint{animation:none}.toast,.sheet{animation:none}.score .cl.rec{animation:none}}
+@media (prefers-reduced-motion:reduce){.clumpb.ripe .cs,.clumpb.pop .cs{animation:none}#hint{animation:none}.toast,.sheet{animation:none}.score .cl.rec{animation:none}}
 </style>
 <script>(function(){var u=1;try{var j=JSON.parse(localStorage.getItem('cookie-cosmos:v1')||'null');if(j&&+j.ui>=.8&&+j.ui<=1.3)u=+j.ui}catch(e){}var d=document.documentElement,w=innerWidth/u,h=innerHeight/u;d.style.fontSize=16*u+'px';d.style.setProperty('--ui',u);d.classList.toggle('nw',w<=640);d.classList.toggle('xn',w<340);d.classList.toggle('mw',w>640&&w<=1120);d.classList.toggle('sh',w>640&&h<=520);d.classList.toggle('wd',w>=700)})()</script>
 </head>
@@ -516,6 +515,13 @@ html.nw .gseeds{grid-template-columns:repeat(6,minmax(0,1fr))}
 <symbol id="fs1" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#7a5a44" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 56v-4a3 3 0 0 1 6 0v4ZM35 56v-6a3.5 3.5 0 0 1 7 0v6Z" fill="#f4e6d0" stroke="#2b1710" stroke-width="1.8"/></symbol>
 <symbol id="fs2" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#7a5a44" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 56V44h6v12Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="2"/><path d="M20 45C20 36 26 31 32 31C38 31 44 36 44 45C40 47 24 47 20 45Z" fill="var(--pc,#d9a05a)" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/></symbol>
 <symbol id="clump" viewBox="0 0 64 64"><path d="M10 50L18 26L30 20L36 34L28 54Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M24 52L30 14L44 8L54 24L48 50Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M30 14L40 26L48 50M40 26L54 24" stroke="#2b1710" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 14L40 26L28 52Z" fill="#fff" fill-opacity=".45"/><path d="M40 52L46 36L56 38L58 54Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M33 18L36 26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="cl1" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="10" ry="1.6" fill="#000" fill-opacity=".28"/><path d="M24.0 58.0L24.5 52.0L28.8 46.4L35.5 46.0L40.0 51.8L39.4 58.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="2.1" stroke-linejoin="round"/><path d="M33.0 50.8L35.5 46.0L40.0 51.8L39.4 58.0L32.3 58.0Z" fill="var(--c2,#ff9ad5)"/><path d="M32.3 58.0L33.0 50.8L40.0 51.8L39.4 58.0Z" fill="#4a1430" fill-opacity="0.12"/><path d="M24.0 58.0L24.5 52.0L28.8 46.4L35.5 46.0L40.0 51.8L39.4 58.0Z" fill="none" stroke="#2b1710" stroke-width="2.1" stroke-linejoin="round"/><path d="M28.8 46.4L33.0 50.8L32.3 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.55" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.2 51.8L29.4 47.7L31.4 50.6L28.2 53.7Z" fill="#fff" fill-opacity="0.6"/></symbol>
+<symbol id="cl2" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="14" ry="2.2" fill="#000" fill-opacity=".28"/><path d="M34.0 58.0L34.3 54.0L37.5 50.2L41.7 50.0L44.0 53.8L43.6 58.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="1.9" stroke-linejoin="round"/><path d="M39.9 53.2L41.7 50.0L44.0 53.8L43.6 58.0L39.2 58.0Z" fill="var(--c2,#ff9ad5)"/><path d="M39.2 58.0L39.9 53.2L44.0 53.8L43.6 58.0Z" fill="#4a1430" fill-opacity="0.12"/><path d="M34.0 58.0L34.3 54.0L37.5 50.2L41.7 50.0L44.0 53.8L43.6 58.0Z" fill="none" stroke="#2b1710" stroke-width="1.9" stroke-linejoin="round"/><path d="M37.5 50.2L39.9 53.2L39.2 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.55" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.4 53.8L37.9 51.1L38.9 53.0L36.6 55.1Z" fill="#fff" fill-opacity="0.6"/><path d="M20.0 58.0L20.6 50.5L25.7 43.5L33.7 43.0L39.0 50.2L38.2 58.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M30.6 49.0L33.7 43.0L39.0 50.2L38.2 58.0L29.9 58.0Z" fill="var(--c2,#ff9ad5)"/><path d="M29.9 58.0L30.6 49.0L39.0 50.2L38.2 58.0Z" fill="#4a1430" fill-opacity="0.12"/><path d="M20.0 58.0L20.6 50.5L25.7 43.5L33.7 43.0L39.0 50.2L38.2 58.0Z" fill="none" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M25.7 43.5L30.6 49.0L29.9 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.55" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.7 50.2L26.5 45.1L28.7 48.7L24.9 52.6Z" fill="#fff" fill-opacity="0.6"/></symbol>
+<symbol id="cl3" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="17" ry="2.7" fill="#000" fill-opacity=".28"/><path d="M29.5 44.5L30.2 38.3L34.7 34.5L34.7 39.0L33.9 44.5Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M33.9 44.5L34.7 39.0L34.7 34.5L38.2 37.5L37.5 44.5Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M33.9 44.5L34.7 39.0L34.7 34.5L38.2 37.5L37.5 44.5Z" fill="#4a1430" fill-opacity="0.16"/><path d="M29.5 44.5L30.2 38.3L34.7 34.5L38.2 37.5L37.5 44.5Z" fill="none" stroke="#2b1710" stroke-width="2" stroke-linejoin="round"/><path d="M34.7 34.5L34.7 39.0L33.9 44.5" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.6 43.7L31.3 38.7L34.1 36.5L33.6 40.0Z" fill="#fff" fill-opacity="0.42"/><path d="M18.0 58.0L18.8 49.0L25.5 40.5L36.0 40.0L43.0 48.6L42.0 58.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="2.3" stroke-linejoin="round"/><path d="M32.0 47.2L36.0 40.0L43.0 48.6L42.0 58.0L31.0 58.0Z" fill="var(--c2,#ff9ad5)"/><path d="M31.0 58.0L32.0 47.2L43.0 48.6L42.0 58.0Z" fill="#4a1430" fill-opacity="0.12"/><path d="M18.0 58.0L18.8 49.0L25.5 40.5L36.0 40.0L43.0 48.6L42.0 58.0Z" fill="none" stroke="#2b1710" stroke-width="2.3" stroke-linejoin="round"/><path d="M25.5 40.5L32.0 47.2L31.0 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.55" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 48.6L26.5 42.5L29.5 46.8L24.5 51.5Z" fill="#fff" fill-opacity="0.6"/><path d="M36.5 58.0L36.8 53.8L40.4 49.8L45.0 49.5L47.5 53.6L47.1 58.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="1.9" stroke-linejoin="round"/><path d="M42.9 52.9L45.0 49.5L47.5 53.6L47.1 58.0L42.2 58.0Z" fill="var(--c2,#ff9ad5)"/><path d="M42.2 58.0L42.9 52.9L47.5 53.6L47.1 58.0Z" fill="#4a1430" fill-opacity="0.12"/><path d="M36.5 58.0L36.8 53.8L40.4 49.8L45.0 49.5L47.5 53.6L47.1 58.0Z" fill="none" stroke="#2b1710" stroke-width="1.9" stroke-linejoin="round"/><path d="M40.4 49.8L42.9 52.9L42.2 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.55" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.0 53.6L40.8 50.7L41.8 52.7L39.4 54.9Z" fill="#fff" fill-opacity="0.6"/></symbol>
+<symbol id="cl4" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="18" ry="2.9" fill="#000" fill-opacity=".28"/><path d="M22.0 44.0L20.9 35.9L24.5 31.0L26.2 36.9L26.9 44.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M26.9 44.0L26.2 36.9L24.5 31.0L29.9 34.9L31.0 44.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M22.0 44.0L20.9 35.9L24.5 31.0L26.2 36.9L26.9 44.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M22.0 44.0L20.9 35.9L24.5 31.0L29.9 34.9L31.0 44.0Z" fill="none" stroke="#2b1710" stroke-width="2.1" stroke-linejoin="round"/><path d="M24.5 31.0L26.2 36.9L26.9 44.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.302" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.3 43.0L22.2 36.5L23.8 33.6L25.0 38.1Z" fill="#fff" fill-opacity="0.3"/><path d="M31.0 44.0L31.8 33.5L37.5 27.0L37.5 34.6L36.5 44.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M36.5 44.0L37.5 34.6L37.5 27.0L41.8 32.1L41.0 44.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M36.5 44.0L37.5 34.6L37.5 27.0L41.8 32.1L41.0 44.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M31.0 44.0L31.8 33.5L37.5 27.0L41.8 32.1L41.0 44.0Z" fill="none" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M37.5 27.0L37.5 34.6L36.5 44.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.364" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.4 42.6L33.2 34.1L36.7 30.4L36.1 36.4Z" fill="#fff" fill-opacity="0.42"/><path d="M17.5 58.0L19.2 47.5L26.5 41.0L36.0 42.0L43.3 46.1L45.5 58.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.3" stroke-linejoin="round"/><path d="M32.9 58.0L34.9 49.5L43.3 46.1L45.5 58.0Z" fill="#4a1430" fill-opacity="0.2"/><path d="M20.3 49.5L25.9 43.4L30.4 44.7L25.3 50.9Z" fill="#fff" fill-opacity="0.35"/><path d="M26.5 41.0L34.9 49.5L32.9 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.5" stroke-width="1.265" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cl5" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="21" ry="3.4" fill="#000" fill-opacity=".28"/><path d="M18.5 41.0L16.9 31.1L21.0 25.0L23.4 32.2L24.6 41.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M24.6 41.0L23.4 32.2L21.0 25.0L27.9 29.8L29.5 41.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M18.5 41.0L16.9 31.1L21.0 25.0L23.4 32.2L24.6 41.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M18.5 41.0L16.9 31.1L21.0 25.0L27.9 29.8L29.5 41.0Z" fill="none" stroke="#2b1710" stroke-width="2.3" stroke-linejoin="round"/><path d="M21.0 25.0L23.4 32.2L24.6 41.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.426" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.0 39.7L18.4 31.7L20.1 28.2L21.8 33.8Z" fill="#fff" fill-opacity="0.3"/><path d="M38.5 46.0L40.1 39.2L46.0 35.0L45.2 40.0L43.5 46.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M43.5 46.0L45.2 40.0L46.0 35.0L49.1 38.3L47.5 46.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M43.5 46.0L45.2 40.0L46.0 35.0L49.1 38.3L47.5 46.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M38.5 46.0L40.1 39.2L46.0 35.0L49.1 38.3L47.5 46.0Z" fill="none" stroke="#2b1710" stroke-width="2.1" stroke-linejoin="round"/><path d="M46.0 35.0L45.2 40.0L43.5 46.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.302" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.8 45.1L41.4 39.6L45.3 37.2L44.0 41.1Z" fill="#fff" fill-opacity="0.42"/><path d="M28.0 41.0L28.6 26.7L35.0 18.0L35.5 28.4L34.6 41.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M34.6 41.0L35.5 28.4L35.0 18.0L40.5 24.9L40.0 41.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M34.6 41.0L35.5 28.4L35.0 18.0L40.5 24.9L40.0 41.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M28.0 41.0L28.6 26.7L35.0 18.0L40.5 24.9L40.0 41.0Z" fill="none" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M35.0 18.0L35.5 28.4L34.6 41.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.488" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.7 39.2L30.2 27.7L34.0 22.6L33.8 30.7Z" fill="#fff" fill-opacity="0.42"/><path d="M15.5 58.0L17.5 45.6L26.4 38.0L37.9 39.2L46.8 44.0L49.5 58.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M34.2 58.0L36.6 48.0L46.8 44.0L49.5 58.0Z" fill="#4a1430" fill-opacity="0.2"/><path d="M18.9 48.0L25.7 40.8L31.1 42.4L25.0 49.6Z" fill="#fff" fill-opacity="0.35"/><path d="M26.4 38.0L36.6 48.0L34.2 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.5" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cl6" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="24" ry="3.8" fill="#000" fill-opacity=".28"/><path d="M15.0 39.0L12.8 27.2L17.5 20.0L20.5 28.5L22.1 39.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M22.1 39.0L20.5 28.5L17.5 20.0L25.8 25.7L28.0 39.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M15.0 39.0L12.8 27.2L17.5 20.0L20.5 28.5L22.1 39.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M15.0 39.0L12.8 27.2L17.5 20.0L25.8 25.7L28.0 39.0Z" fill="none" stroke="#2b1710" stroke-width="2.5" stroke-linejoin="round"/><path d="M17.5 20.0L20.5 28.5L22.1 39.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.8 37.5L14.6 28.0L16.5 23.8L18.7 30.4Z" fill="#fff" fill-opacity="0.3"/><path d="M39.5 43.0L41.7 34.3L49.0 29.0L47.9 35.3L45.5 43.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M45.5 43.0L47.9 35.3L49.0 29.0L52.7 33.2L50.5 43.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M45.5 43.0L47.9 35.3L49.0 29.0L52.7 33.2L50.5 43.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M39.5 43.0L41.7 34.3L49.0 29.0L52.7 33.2L50.5 43.0Z" fill="none" stroke="#2b1710" stroke-width="2.3" stroke-linejoin="round"/><path d="M49.0 29.0L47.9 35.3L45.5 43.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.426" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.0 41.9L43.2 34.9L48.1 31.8L46.3 36.7Z" fill="#fff" fill-opacity="0.42"/><path d="M26.0 38.0L26.3 20.0L33.5 9.0L34.4 22.0L33.7 38.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M33.7 38.0L34.4 22.0L33.5 9.0L40.3 17.7L40.0 38.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M33.7 38.0L34.4 22.0L33.5 9.0L40.3 17.7L40.0 38.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M26.0 38.0L26.3 20.0L33.5 9.0L40.3 17.7L40.0 38.0Z" fill="none" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M33.5 9.0L34.4 22.0L33.7 38.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.612" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.0 35.7L28.2 21.2L32.4 14.8L32.4 24.9Z" fill="#fff" fill-opacity="0.42"/><path d="M12.5 58.0L14.9 43.7L25.3 35.0L38.9 36.4L49.3 41.9L52.5 58.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M34.5 58.0L37.3 46.5L49.3 41.9L52.5 58.0Z" fill="#4a1430" fill-opacity="0.2"/><path d="M16.5 46.5L24.5 38.2L30.9 40.1L23.7 48.3Z" fill="#fff" fill-opacity="0.35"/><path d="M25.3 35.0L37.3 46.5L34.5 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.5" stroke-width="1.4300000000000002" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.0 16.4L51.1 18.9L53.6 20.0L51.1 21.1L50.0 23.6L48.9 21.1L46.4 20.0L48.9 18.9Z" fill="#fff" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+<symbol id="cl7" viewBox="0 0 64 64"><ellipse cx="32" cy="59.5" rx="27" ry="4.3" fill="#000" fill-opacity=".28"/><path d="M12.0 37.0L9.2 24.0L14.0 16.0L17.6 25.4L19.7 37.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M19.7 37.0L17.6 25.4L14.0 16.0L23.2 22.3L26.0 37.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M12.0 37.0L9.2 24.0L14.0 16.0L17.6 25.4L19.7 37.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M12.0 37.0L9.2 24.0L14.0 16.0L23.2 22.3L26.0 37.0Z" fill="none" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.0 16.0L17.6 25.4L19.7 37.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.612" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.0 35.3L11.2 24.8L12.9 20.2L15.7 27.6Z" fill="#fff" fill-opacity="0.3"/><path d="M41.0 41.0L43.8 30.5L52.5 24.0L51.0 31.6L48.1 41.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M48.1 41.0L51.0 31.6L52.5 24.0L56.8 29.1L54.0 41.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M48.1 41.0L51.0 31.6L52.5 24.0L56.8 29.1L54.0 41.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M41.0 41.0L43.8 30.5L52.5 24.0L56.8 29.1L54.0 41.0Z" fill="none" stroke="#2b1710" stroke-width="2.5" stroke-linejoin="round"/><path d="M52.5 24.0L51.0 31.6L48.1 41.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.8 39.6L45.6 31.1L51.5 27.4L49.2 33.4Z" fill="#fff" fill-opacity="0.42"/><path d="M35.0 36.0L36.4 24.8L42.5 18.0L42.0 26.1L40.5 36.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M40.5 36.0L42.0 26.1L42.5 18.0L46.4 23.4L45.0 36.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M35.0 36.0L36.4 24.8L42.5 18.0L42.0 26.1L40.5 36.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M35.0 36.0L36.4 24.8L42.5 18.0L46.4 23.4L45.0 36.0Z" fill="none" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M42.5 18.0L42.0 26.1L40.5 36.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.488" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.4 34.6L37.8 25.6L41.7 21.6L40.6 27.9Z" fill="#fff" fill-opacity="0.3"/><path d="M23.0 34.0L22.7 14.8L30.0 3.0L31.4 16.9L31.2 34.0Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M31.2 34.0L31.4 16.9L30.0 3.0L37.7 12.3L38.0 34.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="0" stroke-linejoin="round"/><path d="M31.2 34.0L31.4 16.9L30.0 3.0L37.7 12.3L38.0 34.0Z" fill="#4a1430" fill-opacity="0.16"/><path d="M23.0 34.0L22.7 14.8L30.0 3.0L37.7 12.3L38.0 34.0Z" fill="none" stroke="#2b1710" stroke-width="2.7" stroke-linejoin="round"/><path d="M30.0 3.0L31.4 16.9L31.2 34.0" fill="none" stroke="#2b1710" stroke-opacity="0.7" stroke-width="1.6740000000000002" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.1 31.5L24.8 16.0L28.8 9.2L29.3 20.1Z" fill="#fff" fill-opacity="0.42"/><path d="M9.5 58.0L12.3 41.9L24.2 32.0L39.9 33.6L51.8 39.8L55.5 58.0Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.7" stroke-linejoin="round"/><path d="M34.8 58.0L38.0 45.0L51.8 39.8L55.5 58.0Z" fill="#4a1430" fill-opacity="0.2"/><path d="M14.1 45.0L23.3 35.6L30.7 37.7L22.4 47.1Z" fill="#fff" fill-opacity="0.35"/><path d="M24.2 32.0L38.0 45.0L34.8 58.0" fill="none" stroke="#2b1710" stroke-opacity="0.5" stroke-width="1.4850000000000003" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.0 11.6L53.3 14.7L56.4 16.0L53.3 17.3L52.0 20.4L50.7 17.3L47.6 16.0L50.7 14.7Z" fill="#fff" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/><path d="M11.0 23.0L11.9 25.1L14.0 26.0L11.9 26.9L11.0 29.0L10.1 26.9L8.0 26.0L10.1 25.1Z" fill="#fff" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/><path d="M44.0 4.4L44.8 6.2L46.6 7.0L44.8 7.8L44.0 9.6L43.2 7.8L41.4 7.0L43.2 6.2Z" fill="#fff" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/></symbol>
 <symbol id="i-sprout" viewBox="0 0 64 64"><path d="M8 56C12 46 52 46 56 56Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 50C32 40 31 32 32 24" fill="none" stroke="#2b1710" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 50C32 40 31 32 32 24" fill="none" stroke="#5fbf4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 30C24 30 14 26 12 16C22 14 30 20 32 30Z" fill="#7fdc6a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 26C38 24 48 18 50 8C40 8 33 16 32 26Z" fill="#5fcf5a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 18c3 0 6 2 8 4" stroke="#fff" stroke-opacity="0.7" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-rows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="10" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="16" width="18" height="4" rx="1.5" fill="currentColor"/></symbol>
 <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="18" height="8" rx="2" fill="currentColor"/></symbol>
@@ -535,7 +541,7 @@ html.nw .gseeds{grid-template-columns:repeat(6,minmax(0,1fr))}
     <div id="hint">Tap the cookie</div>
     <div id="toasts" aria-live="polite"></div>
     <div id="buffs"></div>
-    <div class="mgs" id="mgs"><button class="clumpb" id="clumpBtn" hidden aria-label="Sugar clumps"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><circle class="rf" cx="22" cy="22" r="19.5"/></svg><svg class="cs" aria-hidden="true"><use href="#clump"/></svg><b id="clumpN">0</b></button><button class="gbtn" id="gardenBtn" hidden aria-label="Open the Garden"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Garden</span></button></div>
+    <div class="mgs" id="mgs"><button class="clumpb" id="clumpBtn" hidden aria-label="Sugar clumps"><svg class="cs" viewBox="0 0 64 64" aria-hidden="true"><use href="#cl1"/></svg><b id="clumpN">0</b></button><button class="gbtn" id="gardenBtn" hidden aria-label="Open the Garden"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Garden</span></button></div>
     <p id="news"></p>
   </main>
   <aside class="store" aria-label="Shop">
@@ -911,8 +917,8 @@ let GE=GZ();
 const GDIM=[[0,0],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4],[5,5],[6,5],[6,6]];
 const NB=Array.from({length:36},(_,i)=>{const x=i%6,y=i/6|0,o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<6&&Y>=0&&Y<6)o.push(Y*6+X)}return o});
 function gDef(){return{plot:Array.from({length:36},()=>[0,0]),soil:0,soilT:0,next:0,frozen:false,seeds:['moonwheat'],harv:0,weeds:0,planted:0,resets:0,seen:false}}
-let fitGen=0;const fitQ=[],FIT=[[0,0,0,0],[1,0,0,0],[1,1,0,0],[1,1,0,.9],[0,0,1,0],[1,0,1,0],[1,1,1,0],[1,1,1,.9],[1,1,1,.8],[1,1,1,.7],[1,1,1,.8,1],[1,1,1,.7,1],[1,1,1,.6,1],[1,1,1,.5,1]];
-let legFitK='',legFitM=0,gOpen=false,gSel=-1,gFocus=-1,gHover=-1,gConfirm='',gConfirmT=0,gTiles=[],gSeedEls=[],gMsgT=0,gSig='',secT=0,upOk=-1,clumpKey='',legTxt='';
+let fitGen=0;const fitQ=[],FIT=[[0,0],[0,1],[0,3],[1,3],[1,3,1]];
+let legFitK='',legFitM=0,gOpen=false,gSel=-1,gFocus=-1,gHover=-1,gConfirm='',gConfirmT=0,gTiles=[],gSeedEls=[],gMsgT=0,gSig='',secT=0,upOk=-1,clumpKey='',clumpG=0,legTxt='';
 
 /* ---------- state & economy ---------- */
 const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef()});
@@ -1459,7 +1465,7 @@ function render(t){
 let rows=[],upKey='',upTiles=[],buffSig='',tipFor=null,tipAnchor=null,lastTip='',mTab=null,rbConfirm=false,lastP=-1,stT=0,lpT=0,lpFired=false;
 function buildStore(){
   blds.innerHTML=B.map(b=>`<div class="bw"><button class="b" data-i="${b.i}" style="--c:${b.color}"><span class="ic"><svg><use href="#b${b.i}"/></svg></span><span class="nm"></span><span class="co"><svg class="ckc"><use href="#ck"/></svg><span class="cv"></span><span class="ea"><span class="ev"></span><span class="ech"> each</span></span></span><span class="ow"></span><span class="pc"></span><span class="sh" hidden><i></i></span></button><button class="lv" data-lv="${b.i}" hidden><svg aria-hidden="true"><use href="#clump"/></svg><span></span></button></div>`).join('');
-  rows=[...blds.children].map(w=>({w,el:w.firstElementChild,co:w.querySelector('.co'),fk:'',fm:0,fz:0,fzg:-1,fc:null,fcg:-1,c:0,pe:0,kn:false,lv:w.querySelector('.lv'),lvn:w.querySelector('.lv span'),lst:'',nm:w.querySelector('.nm'),cv:w.querySelector('.cv'),ea:w.querySelector('.ea'),ev:w.querySelector('.ev'),ow:w.querySelector('.ow'),pc:w.querySelector('.pc'),sh:w.querySelector('.sh'),bar:w.querySelector('.sh i'),st:''}));
+  rows=[...blds.children].map(w=>({w,el:w.firstElementChild,co:w.querySelector('.co'),fk:'',fm:0,fc:null,fcg:-1,c:0,pe:0,kn:false,lv:w.querySelector('.lv'),lvn:w.querySelector('.lv span'),lst:'',nm:w.querySelector('.nm'),cv:w.querySelector('.cv'),ea:w.querySelector('.ea'),ev:w.querySelector('.ev'),ow:w.querySelector('.ow'),pc:w.querySelector('.pc'),sh:w.querySelector('.sh'),bar:w.querySelector('.sh i'),st:''}));
 }
 function updStore(force){
   for(let i=0;i<B.length;i++){
@@ -1471,7 +1477,7 @@ function updStore(force){
     const c=costOf(i,S.buy),ok=S.cookies>=c,pe=kn?per(i):0,shr=M.raw>0&&S.owned[i]?M.cpsB[i]/M.raw*100:0,st=`${kn?1:0}${ok?1:0}|${c}|${S.owned[i]}|${pe}|${S.buy}|${shr.toFixed(1)}`;
     if(st===r.st&&!force)continue;r.st=st;r.w.hidden=false;
     r.el.classList.toggle('mys',!kn);r.el.classList.toggle('ok',ok);r.el.classList.toggle('no',!ok);
-    r.nm.textContent=kn?B[i].name:'???';r.c=c;r.pe=pe;r.kn=kn;r.ea.hidden=!kn;r.ow.textContent=S.owned[i]?fullNum(S.owned[i]):'';
+    r.nm.textContent=kn?B[i].name:'???';r.c=c;r.pe=pe;r.kn=kn;r.ea.hidden=!kn;r.ow.textContent=S.owned[i]?nameNum(S.owned[i]):'';
     r.pc.textContent=S.owned[i]?pctTxt(shr):'';r.sh.hidden=!S.owned[i];r.bar.style.width=Math.min(100,shr).toFixed(1)+'%';
     r.el.setAttribute('aria-label',kn?`${B[i].name}: buy ${S.buy} for ${fmt(c)} cookies. You own ${S.owned[i]}${S.owned[i]?`, making ${pctTxt(shr)} of production`:''}.`:`Unknown building, ${fmt(c)} cookies`);
     fitQ.push(r);
@@ -1504,10 +1510,10 @@ function tipHTML(f){
   return `<div class="th"><h4>${esc(u.name)}</h4><span class="cost">${fmt(u.cost)}</span></div><p>${u.desc}</p>${u.q?`<p class="q">${u.q}</p>`:''}${f.card?`<button class="btn gold buy" data-buyu="${u.id}"${ok?'':' disabled'}>${ok?'Buy upgrade':'Not enough cookies yet'}</button>`:''}`;
 }
 function boostList(i){
-  const o=[],t=M.tier[i];if(t>1)o.push(`upgrades ×${fullNum(t)}`);
+  const o=[],t=M.tier[i];if(t>1)o.push(`upgrades ×${nameNum(t)}`);
   if(M.bakers.includes(i)&&S.owned[1])o.push(`bakers +${pctTxt(S.owned[1]/(i-1))}`);
   for(const y of M.syn){if(y.a===i&&S.owned[y.bb])o.push(`${B[y.bb].plural} +${pctTxt(5*S.owned[y.bb])}`);if(y.bb===i&&S.owned[y.a])o.push(`${B[y.a].plural} +${pctTxt(.1*S.owned[y.a])}`)}
-  if(i===0&&M.add)o.push(`Thousand whisks +${fullNum(M.add,1)} each`);
+  if(i===0&&M.add)o.push(`Thousand whisks +${nameNum(M.add,1)} each`);
   return o;
 }
 let legKey='';
@@ -1605,10 +1611,10 @@ function statsInner(){
   let h=`<div class="kpis">${kpi('Per second',fmtS(cps,1),buffs.rush?'Sugar rush ×7':'')}${kpi('Per click',fmtS(cp,1),rushM()*clickBuffM()>1?`Buffs ×${fmt(rushM()*clickBuffM())}`:'')}${kpi('Fastest clicking',S.cpsBest?S.cpsBest+(S.cpsBest===1?' click/s':' clicks/s'):'Not yet',S.cpsBest?'':'Click fast to set a record')}${kpi('Global boost','×'+(M.glob<1e3?M.glob.toFixed(2):fmtS(M.glob)),'')}</div>`;
   const list=B.map((b,i)=>({b,i,c:M.cpsB[i]})).filter(x=>S.owned[x.i]>0).sort((a,b)=>b.c-a.c);
   h+=`<h3 class="sec">Where your cookies come from</h3>`;
-  h+=list.length?list.map(x=>{const p=M.raw>0?x.c/M.raw*100:0,n=S.owned[x.i];return `<div class="br" style="--c:${x.b.color}"><span class="bi"><svg><use href="#b${x.i}"/></svg></span><span class="bn">${fullNum(n)} ${n===1?x.b.lower:x.b.plural}</span><span class="bv">${pctTxt(p)}</span><span class="bb"><i style="width:${Math.min(100,p).toFixed(1)}%"></i></span><span class="bs"><span><span class="fn" data-n="${S.made[x.i]}">${fullNum(S.made[x.i])}</span> baked</span><span class="bc"><span class="fn" data-n="${x.c*rm}" data-d="1">${fullNum(x.c*rm,1)}</span>/s</span></span></div>`}).join(''):'<p>Buy a building and its share of production shows up here.</p>';
+  h+=list.length?list.map(x=>{const p=M.raw>0?x.c/M.raw*100:0,n=S.owned[x.i];return `<div class="br" style="--c:${x.b.color}"><span class="bi"><svg><use href="#b${x.i}"/></svg></span><span class="bn">${nameNum(n)} ${n===1?x.b.lower:x.b.plural}</span><span class="bv">${pctTxt(p)}</span><span class="bb"><i style="width:${Math.min(100,p).toFixed(1)}%"></i></span><span class="bs"><span><span class="fn">${nameNum(S.made[x.i])}</span> baked</span><span class="bc"><span class="fn">${nameNum(x.c*rm,1)}</span>/s</span></span></div>`}).join(''):'<p>Buy a building and its share of production shows up here.</p>';
   const mr=[['Flavor upgrades','×'+M.flav.toFixed(2)],['Trophies',`+${S.ach.length}%`],['Heirloom recipes',`+${fmtL(S.heir*2)}%`]];if(buffs.rush)mr.push(['Sugar rush','×7']);
   for(let i=0;i<B.length;i++)if(M.bonus[i]>0&&S.owned[i])mr.push([`${cap(B[i].plural)} from bakers and synergies`,'+'+pctTxt(M.bonus[i]*100)]);
-  if(M.add)mr.push(['Thousand whisks, per whisk and click','+'+fullNum(M.add,1)]);
+  if(M.add)mr.push(['Thousand whisks, per whisk and click','+'+nameNum(M.add,1)]);
   for(let i=0;i<B.length;i++)if(S.lvl[i])mr.push([`${cap(B[i].plural)}, level ${S.lvl[i]}`,`+${S.lvl[i]}%`]);
   for(const k in EFF)if(Math.abs(GE[k])>1e-9)mr.push([`Garden: ${EFF[k][0].toLowerCase()}`,effVal(k,GE[k])]);
   h+=`<h3 class="sec">Multipliers</h3><dl class="stats">${mr.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3 class="sec">Totals</h3><dl class="stats">${statRows()}</dl>`;
@@ -1639,7 +1645,7 @@ function wipe(){gSel=-1;S=DEF();syncSets();recalc();buffs={};stars.length=0;drop
 function showWelcome(){if(!welcome)return;const w=welcome;welcome=null;openSheet(`<div class="wb"><div class="wb-pic"><svg><use href="#b1"/></svg></div><h2>Welcome back</h2><p>Your bakery kept baking at half speed for ${dur(w.away)} while you were away.</p><p class="big">+${fmt(w.g)} cookies</p><button class="btn gold" id="wbOk">Collect</button></div>`);const b=$('#wbOk');if(b)b.focus({preventScroll:true})}
 
 /* ---------- sugar clumps ---------- */
-const clumpBtn=$('#clumpBtn'),clumpNEl=$('#clumpN'),clumpRing=$('#clumpBtn .rf'),gardenBtn=$('#gardenBtn'),gardenEl=$('#garden'),gPlotEl=$('#gPlot'),gSeedsEl=$('#gSeeds'),cmpBtn=$('#cmpBtn'),buyAllBtn=$('#buyAll');
+const clumpBtn=$('#clumpBtn'),clumpNEl=$('#clumpN'),clumpUse=$('#clumpBtn .cs use'),gardenBtn=$('#gardenBtn'),gardenEl=$('#garden'),gPlotEl=$('#gPlot'),gSeedsEl=$('#gSeeds'),cmpBtn=$('#cmpBtn'),buyAllBtn=$('#buyAll');
 function clumpAge(){return S.lumpT?Date.now()-S.lumpT:0}
 function clumpStage(){const a=clumpAge();return a>=CL_RIPE?2:a>=CL_MAT?1:0}
 function rollClump(){const r=Math.random();return r<.003?3:r<.023?2:r<.123?1:0}
@@ -1662,20 +1668,21 @@ function doClumpHarvest(){
   else{Sfx.deny();toast('The clump crumbled','Unripe clumps come up empty about half the time.','clump','#c9a8b8')}
   updClump(true);updStore(true);checkAch();cloudMark();saveLocal();
 }
+/* seven looks: five while growing (a sugar pebble to a crystal lump), then mature, then ripe */
+function clumpGrowth(){const a=clumpAge();return a>=CL_RIPE?7:a>=CL_MAT?6:1+Math.min(4,Math.floor(a/(CL_MAT/5)))}
 function updClump(force){
   const on=S.lumpT>0;clumpBtn.hidden=!on;gardenBtn.hidden=!gOn();
-  if(!on)return;
-  const age=clumpAge(),st=clumpStage(),T=CLT[S.lumpType]||CLT[0],key=`${S.lumps}|${S.lumpType}|${st}|${Math.round(Math.min(1,age/CL_RIPE)*240)}`;
+  if(!on){clumpG=0;return}
+  const st=clumpStage(),g=clumpGrowth(),T=CLT[S.lumpType]||CLT[0],key=`${S.lumps}|${S.lumpType}|${g}`;
   if(key===clumpKey&&!force)return;clumpKey=key;
   clumpNEl.textContent=S.lumps;clumpBtn.style.setProperty('--c1',T[1]);clumpBtn.style.setProperty('--c2',T[2]);
-  clumpBtn.style.setProperty('--g',(.58+.42*Math.min(1,age/CL_MAT)).toFixed(3));
+  if(g!==clumpG){clumpUse.setAttribute('href','#cl'+g);if(clumpG&&!REDUCE){clumpBtn.classList.remove('pop');void clumpBtn.offsetWidth;clumpBtn.classList.add('pop');setTimeout(()=>clumpBtn.classList.remove('pop'),600)}clumpG=g}
   clumpBtn.classList.toggle('mat',st>=1);clumpBtn.classList.toggle('ripe',st===2);
-  clumpRing.style.strokeDashoffset=(122.5*(1-Math.min(1,age/CL_RIPE))).toFixed(1);
-  clumpBtn.setAttribute('aria-label',`Sugar clumps: ${S.lumps}. The growing clump is ${st===2?'ripe':st===1?'mature':'still growing'}.`);
+  clumpBtn.setAttribute('aria-label',`Sugar clumps: ${S.lumps}. The growing clump is ${st===2?'ripe':st===1?'mature':`at stage ${g} of 7`}.`);
 }
 function clumpTipHTML(f){
   const age=clumpAge(),st=clumpStage(),T=CLT[S.lumpType]||CLT[0],left=ms=>dur(Math.max(0,ms)/1000);
-  const line=st===2?`Ripe! Pick it now, or it falls by itself in ${left(CL_FALL-age)}.`:st===1?`Mature. You can pick it now, but unripe clumps come up empty half the time. Ripe in ${left(CL_RIPE-age)}.`:`Growing. Mature in ${left(CL_MAT-age)}, ripe in ${left(CL_RIPE-age)}.`;
+  const line=st===2?`Ripe! Pick it now, or it falls by itself in ${left(CL_FALL-age)}.`:st===1?`Mature. You can pick it now, but unripe clumps come up empty half the time. Ripe in ${left(CL_RIPE-age)}.`:`Growing, stage ${clumpGrowth()} of 7. Mature in ${left(CL_MAT-age)}, ripe in ${left(CL_RIPE-age)}.`;
   return `<div class="th"><h4>Sugar clumps</h4><span class="cost">${fmt(S.lumps)}</span></div><p><b>${T[0]}</b>${T[3]?'. '+T[3]:''}</p><p>${line}</p><p>Spend clumps to level up buildings: tap the level badge on a building. Each level adds 1% to that building's production.</p>${S.bless>Date.now()?`<p>Sugar blessing: star cookies appear 10% more often for another ${left(S.bless-Date.now())}.</p>`:''}${f.card?`<button class="btn gold buy" data-clh="1"${st?'':' disabled'}>${st===2?'Harvest it':st===1?'Pick it early':'Still growing'}</button>`:''}`;
 }
 
@@ -1705,63 +1712,61 @@ function buyAll(){
 function applyCompact(){const on=!!S.compact;if(blds.classList.contains('cmp')!==on){blds.classList.toggle('cmp',on);fitGen++;if(rows.length)updStore(true)}cmpBtn.setAttribute('aria-pressed',on)}
 
 /* ---------- legacy numbers ---------- */
-function fmtL(n,max){n=Math.floor(Math.max(0,+n||0));if(n<1e21){const s=digits(n);if(s.length<=(max||19))return s}return named2(n)}
+function fmtL(n){return named2(Math.floor(Math.max(0,+n||0)))}
 function named2(n){if(n<1e6)return Math.floor(n).toLocaleString('en-US');let e=Math.floor(Math.log10(n)/3),m=n/Math.pow(10,e*3);if(m>=999.995){e++;m/=1000}const i=e-2;if(i>=WORDS.length)return n.toExponential(2).replace('+','');return m.toFixed(2)+' '+WORDS[i]}
 /* full figures: every digit (one decimal under 1,000 when asked), named past 21 digits */
-function digits(n){if(n<1e15)return Math.floor(n+1e-7).toLocaleString('en-US');const [m,e]=n.toExponential(14).split('e');return (m.replace('.','')+'0'.repeat(Math.max(0,+e-14))).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-function fullNum(n,dec){if(!isFinite(n))return '∞';if(n<0)n=0;if(n<1e3&&dec){const v=Math.floor(n*10+1e-7)/10;return v%1?v.toFixed(1):String(v)}return n<1e21?digits(n):named2(n)}
-/* the fallback when a figure would clip: "2.35 quintillion" */
-function nameNum(n,dec){return isFinite(n)&&n>=1e6?named2(n):fullNum(n,dec)}
+/* building numbers: digits under a million, then "171.21 quadrillion" */
+function nameNum(n,dec){if(!isFinite(n))return '∞';if(n<0)n=0;if(n<1e3&&dec){const v=Math.floor(n*10+1e-7)/10;return v%1?v.toFixed(1):String(v)}return n<1e6?Math.floor(n+1e-7).toLocaleString('en-US'):named2(n)}
+/* short of room: the word hides its "illion" ("150.00 unduodec…") */
+const cutNum=t=>t.replace(/illion$/,'…');
 const shapeOf=t=>t.replace(/\d/g,'0');
-/* store rows: price and rate in full digits; a row that would clip names its price, then its rate, then wraps, then shrinks */
-function rowPut(r,m){const f=FIT[m];r.cv.textContent=f[0]?nameNum(r.c):fullNum(r.c);r.ev.textContent=r.kn?'+'+(f[1]?nameNum(r.pe,1):fullNum(r.pe,1))+'/s':'';r.el.classList.toggle('wr',!!f[2]);r.el.classList.toggle('wp',!!f[4]);r.co.style.fontSize=f[3]?(r.fz*f[3]).toFixed(2)+'px':''}
-const rowClips=r=>r.co.scrollWidth>r.co.clientWidth||(!r.ea.hidden&&r.ea.scrollWidth>r.ea.clientWidth);
+/* a row that is short of room gives way in this order: " each", the rate, then the price's "illion" */
+function rowPut(r,m){const f=FIT[m],p=nameNum(r.c),q=r.kn?nameNum(r.pe,1):'';r.cv.textContent=f[0]?cutNum(p):p;r.ev.textContent=r.kn?'+'+q+'/s':'';r.el.classList.toggle('ne',f[1]>=1);r.el.classList.toggle('nr',f[1]>=3);r.el.classList.toggle('cut',!!f[2])}
+const rateOn=r=>r.kn&&!r.ea.hidden&&r.ea.offsetParent!==null;
+const rowClips=r=>r.co.scrollWidth>r.co.clientWidth||(rateOn(r)&&r.ea.scrollWidth>r.ea.clientWidth);
 function fitRows(list){
   let todo=[];
   for(const r of list){
     if(r.fcg!==fitGen){r.fc=new Map();r.fcg=fitGen}
-    const k=`${shapeOf(fullNum(r.c))}|${shapeOf(nameNum(r.c))}|${r.kn?shapeOf(fullNum(r.pe,1))+'|'+shapeOf(nameNum(r.pe,1)):''}|${r.ow.textContent.length}|${r.pc.textContent.length}`,known=r.fc.get(k);
+    const k=`${shapeOf(nameNum(r.c))}|${r.kn?shapeOf(nameNum(r.pe,1)):''}|${r.ow.textContent.length}|${r.pc.textContent.length}`,known=r.fc.get(k);
     r.fk=k;if(known!==undefined){r.fm=known;rowPut(r,known);continue}
     r.fm=0;rowPut(r,0);todo.push(r);
   }
-  while(todo.length){
-    const next=[];
-    for(const r of todo){
-      const cw=r.co.clientWidth;if(!cw)continue;
-      const sw=r.co.scrollWidth,ev=!r.ea.hidden&&r.ea.offsetParent!==null,ew=ev?r.ea.clientWidth:1,es=ev?r.ea.scrollWidth:1;
-      if((sw<=cw&&es<=ew)||r.fm>=FIT.length-1){if(r.fc.size>48)r.fc.clear();r.fc.set(r.fk,r.fm);continue}
-      /* skip text sizes that cannot be enough, judging by how far over the row is */
-      const ratio=Math.min(cw/sw,es?ew/es:1),c=FIT[r.fm];let m=r.fm+1;
-      while(m<FIT.length-1){const f=FIT[m];if(f[0]===c[0]&&f[1]===c[1]&&f[2]===c[2]&&!f[4]===!c[4]&&(f[3]||1)/(c[3]||1)>ratio*1.02)m++;else break}
-      next.push([r,m]);
+  if(todo.length){
+    blds.classList.remove('ne','nr');   /* measure each row on its own; the shared look goes back on below */
+    while(todo.length){
+      const next=[];
+      for(const r of todo){
+        if(!r.co.clientWidth)continue;
+        if(!rowClips(r)||r.fm>=FIT.length-1){if(r.fc.size>48)r.fc.clear();r.fc.set(r.fk,r.fm);continue}
+        next.push(r);
+      }
+      for(const r of next){r.fm=rateOn(r)?r.fm+1:Math.max(r.fm+1,3);rowPut(r,r.fm)}
+      todo=next;
     }
-    for(const [r,m] of next){if(FIT[m][3]&&r.fzg!==fitGen){r.co.style.fontSize='';r.fz=parseFloat(getComputedStyle(r.co).fontSize)||15;r.fzg=fitGen}r.fm=m;rowPut(r,m)}
-    todo=next.map(x=>x[0]);
   }
+  /* one look for the whole list: "each" goes from every row once any row needs the room; if most rows can't fit a rate, no row shows one */
+  let n=0,tight=false,noRate=0;
+  for(const r of rows){if(r.w.hidden||!r.kn)continue;n++;if(r.fm>=1)tight=true;if(r.fm>=2)noRate++}
+  blds.classList.toggle('ne',tight);blds.classList.toggle('nr',n>0&&noRate*2>n);
 }
-/* lines of text holding .fn figures (data-n, data-d): name the longest figure that would clip, then let the line wrap */
+/* Stats lines: full words; a line short of room wraps, then gets a little smaller */
 function fitLines(lines){
-  let todo=[...lines];const clips=l=>l.clientWidth>0&&l.scrollWidth>l.clientWidth;
-  for(let k=0;k<3&&todo.length;k++){
-    todo=todo.filter(clips);
-    for(const l of todo){const f=[...l.querySelectorAll('.fn:not(.nmd)')].filter(e=>+e.dataset.n>=1e6).sort((a,b)=>b.textContent.length-a.textContent.length)[0];if(f){f.classList.add('nmd');f.textContent=nameNum(+f.dataset.n,+f.dataset.d||0)}}
-  }
-  todo=todo.filter(clips);for(const l of todo)l.classList.add('wrap');
+  const clips=l=>l.clientWidth>0&&l.scrollWidth>l.clientWidth;
+  let todo=[...lines].filter(clips);for(const l of todo)l.classList.add('wrap');
   const base=new Map();
   for(const x of [.9,.8,.7]){todo=todo.filter(clips);if(!todo.length)break;for(const l of todo){if(!base.has(l))base.set(l,parseFloat(getComputedStyle(l).fontSize)||13);l.style.fontSize=(base.get(l)*x).toFixed(2)+'px'}}
   for(const l of todo.filter(clips))l.classList.add('brk');
 }
 function refitAll(){fitGen++;if(rows.length)updStore(true);legKey='';legTxt='';legFitK='';updLegacy();if(mTab==='stats'){const b=$('#stbody');if(b)fitLines(b.querySelectorAll('.bs'))}}
 function fitLegGain(p){
-  /* full digits first; if they clip, the named form ("2.35 quintillion"); then smaller type; then two lines */
-  const full='+'+fmtL(p,99),nm=named2(p),sp=nm.indexOf(' '),two=sp>0&&/\d/.test(nm),
-    k=full.length<=22&&!/[a-z]/.test(full)?'d'+full.length:'n'+nm.replace(/[\d.,]/g,'')+nm.length;
-  const put=m=>{if(m<2)legGain.textContent=m?'+'+nm:full;else legGain.innerHTML=`<b>+${nm.slice(0,sp)}</b> <small>${nm.slice(sp+1)}</small>`};
+  /* "+171.21 quadrillion"; if it clips, smaller type; then two lines (number above its word) */
+  const nm=named2(p),sp=nm.indexOf(' '),two=sp>0&&/\d/.test(nm),k=nm.replace(/\d/g,'0');
+  const put=m=>{if(m<2)legGain.textContent='+'+nm;else legGain.innerHTML=`<b>+${nm.slice(0,sp)}</b> <small>${nm.slice(sp+1)}</small>`};
   if(k===legFitK){put(legFitM);return}
   const over=()=>legGain.scrollWidth>legGain.clientWidth||btnLeg.scrollWidth>btnLeg.clientWidth,
     done=m=>{legFitK=k;legFitM=m};
   btnLeg.classList.remove('g2','g3');legGain.style.fontSize='';
-  put(0);if(!over())return done(0);
   put(1);if(!over())return done(1);
   const fs=parseFloat(getComputedStyle(legGain).fontSize),size=x=>legGain.style.fontSize=(fs*x).toFixed(1)+'px';
   for(const x of [.92,.84])if(size(x),!over())return done(1);
