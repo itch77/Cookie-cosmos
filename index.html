@@ -83,6 +83,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .legacy.g2 .lg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.0625rem;padding:0.2rem 0.55rem;border-radius:0.7rem;line-height:1}
 .legacy.g2 .lg b{font-weight:900}
 .legacy.g2 .lg small{font-size:.74em;font-weight:800;letter-spacing:-0.01em}
+.legacy.np .lp,.legacy.nb .lbar{display:none}
 .legacy.g3{justify-content:center}
 .legacy.g3 .li{display:none}
 .lt{flex:none;font:800 1rem/1 var(--d);font-variation-settings:"SOFT" 100;white-space:nowrap}
@@ -235,7 +236,6 @@ html.nw .tb2{width:2.5rem;height:2.5rem;padding:0.625rem}
 html.nw .legacy{flex:1;gap:0.5rem;height:2.5rem}
 html.nw .legacy .li{width:1.875rem;height:1.875rem}
 html.nw .legacy{min-width:0;overflow:hidden}
-html.nw .legacy.ready .lbar{display:none}
 html.nw .legacy .lg{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html.xn .top{gap:.375rem;padding:0 .5rem}
 html.xn .tb2{width:2.375rem;height:2.375rem;padding:.5625rem}
@@ -1871,7 +1871,8 @@ function legInfo(){const tot=heirTotal(),p=Math.max(0,tot-S.heir),lo=Math.pow(to
 function updLegacy(){
   const L=legInfo(),key=(L.f*1000|0)+'|'+L.p;if(key===legKey)return;legKey=key;
   legFill.style.width=(L.f*100).toFixed(1)+'%';legPct.textContent=Math.floor(L.f*100)+'%';
-  legGain.hidden=L.p<1;legPct.hidden=L.p>=1&&isNW();btnLeg.classList.toggle('ready',L.p>=1);if(L.p>=1&&legTxt!==String(L.p)){legTxt=String(L.p);fitLegGain(L.p)}
+  legGain.hidden=L.p<1;btnLeg.classList.toggle('ready',L.p>=1);
+  if(L.p>=1){if(legTxt!==String(L.p)){legTxt=String(L.p);fitLegGain(L.p)}}else if(legTxt){legTxt='';legFitK='';btnLeg.classList.remove('g2','g3','np','nb');legGain.style.fontSize=''}
   btnLeg.setAttribute('aria-label',L.p>=1?`Legacy: rebake now for ${fmtL(L.p)} heirloom recipe${L.p===1?'':'s'}`:`Legacy: ${Math.floor(L.f*100)}% of the way to your next heirloom recipe`);
 }
 function showTip(f,anchor){tipFor=f;tipAnchor=anchor;lastTip=tipHTML(f);tip.innerHTML=lastTip;tip.classList.add('on');tip.classList.toggle('card',!!f.card);posTip()}
@@ -2229,20 +2230,30 @@ function placeLv(){
 }
 function refitAll(){fitGen++;if(rows.length)updStore(true);legKey='';legTxt='';legFitK='';updLegacy();if(mTab==='stats'){const b=$('#stbody');if(b)fitLines(b.querySelectorAll('.bs'))}}
 function fitLegGain(p){
-  /* "+171.21 quadrillion"; if it clips, smaller type; then two lines (number above its word) */
-  const nm=named2(p),sp=nm.indexOf(' '),two=sp>0&&/\d/.test(nm),k=nm.replace(/\d/g,'0');
+  /* "+171.21 quadrillion" beside the progress bar. When space runs out, give up the percent first, then use smaller type,
+     then two lines (number above its word) or no icon, and only then the bar itself */
+  const nm=named2(p),sp=nm.indexOf(' '),two=sp>0&&/\d/.test(nm),k=nm.replace(/\d/g,'0'),bar=legFill.parentNode,cl=btnLeg.classList;
   const put=m=>{if(m<2)legGain.textContent='+'+nm;else legGain.innerHTML=`<b>+${nm.slice(0,sp)}</b> <small>${nm.slice(sp+1)}</small>`};
   if(k===legFitK){put(legFitM);return}
-  const over=()=>legGain.scrollWidth>legGain.clientWidth||btnLeg.scrollWidth>btnLeg.clientWidth,
+  const minBar=parseFloat(getComputedStyle(ROOT).fontSize)*1.75,
+    over=()=>legGain.scrollWidth>legGain.clientWidth||btnLeg.scrollWidth>btnLeg.clientWidth,
+    bad=()=>over()||(!cl.contains('nb')&&bar.clientWidth<minBar),
     done=m=>{legFitK=k;legFitM=m};
-  btnLeg.classList.remove('g2','g3');legGain.style.fontSize='';
-  put(1);if(!over())return done(1);
+  cl.remove('g2','g3','np','nb');legGain.style.fontSize='';
   const fs=parseFloat(getComputedStyle(legGain).fontSize),size=x=>legGain.style.fontSize=(fs*x).toFixed(1)+'px';
+  put(1);if(!bad())return done(1);
+  cl.add('np');if(!bad())return done(1);
+  for(const x of [.92,.84])if(size(x),!bad())return done(1);
+  legGain.style.fontSize='';
+  if(two){cl.add('g2');put(2);if(!bad())return done(2);cl.add('g3');if(!bad())return done(2);cl.remove('g2','g3');put(1)}
+  else{cl.add('g3');if(!bad())return done(1);for(const x of [.92,.84])if(size(x),!bad())return done(1);legGain.style.fontSize='';cl.remove('g3')}
+  /* no room for a useful bar: the badge on its own */
+  cl.add('nb');if(!over())return done(1);
   for(const x of [.92,.84])if(size(x),!over())return done(1);
   legGain.style.fontSize='';
   if(!two){for(const x of [.76,.68,.6,.52])if(size(x),!over())return done(1);return done(1)}
-  btnLeg.classList.add('g2');put(2);if(!over())return done(2);
-  btnLeg.classList.add('g3');if(!over())return done(2);
+  cl.add('g2');put(2);if(!over())return done(2);
+  cl.add('g3');if(!over())return done(2);
   for(const x of [.92,.84,.76,.68,.6])if(size(x),!over())return done(2);
   done(2);
 }
