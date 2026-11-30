@@ -1178,7 +1178,7 @@ const eclipseOn=()=>HE.eclipse&&!!S.eclipse;
 const legLife=()=>S.lifetime+(S.lifeAdj||0);
 
 /* ---------- state & economy ---------- */
-const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false,news10:false});
+const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false,news10:false,news11:false});
 let S=DEF(), upSet=new Set(), achSet=new Set(), M=null;
 let buffs={};
 const flags={drum:false,quick:false,shower:false,combo:false};
@@ -1641,7 +1641,8 @@ function hitStar(i){
   if(s.red){S.reds++;const d=Math.round(12*sdx());addBuff('crim',d,777);sparks(s.x,s.y,40,GL.red,2.2);Sfx.effect('crimson',px);toast('Crimson storm!',`Clicks ×777 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`,'star-r','#ff6b7a');cloudMark();return}
   const r=Math.random();let title,sub;
   if(r<.38){const d=Math.round(60*sdx());addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
-  else if(r<.73){const v=(Math.max(Math.min(S.cookies*.15,M.raw*900),M.raw*60)+13)*Math.max(0,1+GE.starGain/100)*(1+HE.lucky);earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
+  /* Lucky batch: 15% of the bank, capped at 15 minutes of production (at least 1 minute). Production counts Sugar rush, so a Lucky batch during a rush can pay up to 7 times as much */
+  else if(r<.73){const b=Math.max(0,1+GE.starGain/100)*(1+HE.lucky),lk=ps=>(Math.max(Math.min(S.cookies*.15,ps*900),ps*60)+13)*b,v=lk(cpsNow()),up=!!buffs.rush&&v>lk(M.raw)*1.01;earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.${up?' Boosted by Sugar rush!':''}`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
   else if(r<.85){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
   else if(r<.97){startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
   else{startAvalanche();Sfx.effect('avalanche',px);title='Cookie avalanche!';sub='A mountain of cookies is coming down. Catch all you can!'}
@@ -2716,6 +2717,7 @@ function start(hot){
   if(S.lumpT)upd('news8',['Sugar clumps, sweeter','Clumps now come in six kinds, and every clump you keep adds 1% production.','clump','#ff9ad5']);
   if(S.lumpT)upd('news9',['Sugar clumps, faster',`Clumps now ripen in ${Math.round(clRipe/HOUR)} hours. Every clump looks plain until late in its growth, and the rarer kinds give more.`,'clump','#ff9ad5']);
   upd('news10',['Golden cookies','Star cookies are now golden cookies, and the ×777 one is crimson. Watch for the rare cookie avalanche! Options can now download your save as a file.','star','#ffd157']);
+  upd('news11',['Lucky + Sugar rush','Lucky batches now count your Sugar rush, so one caught during a rush can pay up to 7 times as much.','star','#ffd157']);
   if(S.asc)setTimeout(()=>{if(S.asc&&!hvOpen)openHeaven(true)},350);
   clumpTick();recalc();{const grew=gardenTick();if(grew>2)setTimeout(()=>toast('Your garden kept growing',`${grew} garden ticks passed while you were away.`,'i-sprout','#a7dc80'),3400)}updClump(true);
   starT=S.starsAll?nextStar():28;
