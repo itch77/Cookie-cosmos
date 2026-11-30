@@ -79,6 +79,12 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .tb2 .dot{position:absolute;top:-0.3125rem;right:-0.375rem;min-width:1.375rem;height:1.375rem;padding:0 0.375rem;border-radius:0.6875rem;background:var(--rasp);color:var(--choc);font:900 0.8125rem/1.375rem var(--u);box-shadow:0 0 0 0.125rem #1b0c06}
 .legacy{flex:0 1 26.875rem;display:flex;align-items:center;gap:0.625rem;height:2.75rem;padding:0 0.5rem 0 0.375rem;border:0;border-radius:6.1875rem;cursor:pointer;color:var(--ink);background:#0e0603;box-shadow:inset 0 0.125rem 0.3125rem rgba(0,0,0,.7),0 0 0 0.0625rem rgba(255,214,170,.16);transition:box-shadow .3s}
 .legacy .li{flex:none;width:2.125rem;height:2.125rem}
+.legacy .lg{font-variant-numeric:tabular-nums}
+.legacy.g2 .lg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.0625rem;padding:0.2rem 0.55rem;border-radius:0.7rem;line-height:1}
+.legacy.g2 .lg b{font-weight:900}
+.legacy.g2 .lg small{font-size:.74em;font-weight:800;letter-spacing:-0.01em}
+.legacy.g3{justify-content:center}
+.legacy.g3 .li{display:none}
 .lt{flex:none;font:800 1rem/1 var(--d);font-variation-settings:"SOFT" 100;white-space:nowrap}
 .lbar{flex:1;display:block;position:relative;height:0.75rem;border-radius:6.1875rem;background:#2c170e;overflow:hidden;box-shadow:inset 0 0.0625rem 0.1875rem rgba(0,0,0,.7)}
 .lbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6.1875rem;background:#ffb85c;background:linear-gradient(90deg,#ff8a5c,#ffd36e);box-shadow:0 0 0.625rem rgba(255,190,90,.6)}
@@ -87,7 +93,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 .legacy.ready{box-shadow:inset 0 0.125rem 0.3125rem rgba(0,0,0,.7),0 0 0 0.125rem var(--gold),0 0 1.25rem rgba(255,198,90,.4)}
 .store{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ulab ulab" "ups ups" "blab seg" "blds blds";min-height:0;position:relative;z-index:1;background-color:#26140d;background-image:linear-gradient(rgba(0,0,0,.17) 0.125rem,transparent 0.125rem),linear-gradient(90deg,rgba(0,0,0,.17) 0.125rem,transparent 0.125rem),linear-gradient(rgba(255,214,170,.05) 0.0625rem,transparent 0.0625rem),linear-gradient(90deg,rgba(255,214,170,.05) 0.0625rem,transparent 0.0625rem);background-size:5.25rem 4rem;background-position:0 0,0 0,0.125rem 0.125rem,0.125rem 0.125rem;box-shadow:inset 0.0625rem 0 0 rgba(255,214,170,.08),-1rem 0 2rem rgba(0,0,0,.35)}
 .mark{display:none;grid-area:mark;align-self:center;padding:1.25rem 1.125rem 0.875rem;font:800 1.6875rem/1 var(--d);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg{grid-area:seg;align-self:center;margin:0.125rem 0.875rem 0.625rem 0;display:flex;padding:0.1875rem;border-radius:0.8125rem;background:rgba(0,0,0,.3);box-shadow:inset 0 0.0625rem 0.1875rem rgba(0,0,0,.45)}
+.seg{display:flex;padding:0.1875rem;border-radius:0.8125rem;background:rgba(0,0,0,.3);box-shadow:inset 0 0.0625rem 0.1875rem rgba(0,0,0,.45)}
 .ulab{grid-area:ulab;padding-top:1.125rem}.blab{grid-area:blab;align-self:center}
 #ups{grid-area:ups}#blds{grid-area:blds}
 .seg button{height:2.375rem;min-width:3rem;padding:0 0.625rem;border:0;border-radius:0.625rem;background:transparent;color:var(--ink3);font:900 0.9375rem/1 var(--u);cursor:pointer}
@@ -234,7 +240,7 @@ html.nw .tabs{overflow-x:auto;scrollbar-width:none}
 html.nw .tabs [role=tab]{flex:none;padding:0 0.6875rem;font-size:0.9375rem}
 html.nw .store{grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"mark seg" "ups ups" "blds blds";box-shadow:inset 0 0.0625rem 0 rgba(255,214,170,.1),0 -0.875rem 1.75rem rgba(0,0,0,.4)}
 html.nw .mark{display:block;padding:0.75rem 0.75rem 0.625rem;font-size:1.3125rem}
-html.nw .seg{margin:0.5rem 0.75rem 0.5rem 0}
+html.nw .sbar{margin:0.5rem 0.75rem 0.5rem 0}
 html.nw .lab{display:none}
 html.nw #ups{flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0.125rem 0.75rem 0.625rem;scrollbar-width:none}
 html.nw #ups::-webkit-scrollbar{display:none}
@@ -262,7 +268,129 @@ html.nw .rb-pic{width:3.5rem;height:3.5rem;padding:0.4375rem;border-radius:1rem}
 html.sh{--band:4.375rem}
 html.sh .score .n{font-size:2rem}
 html.sh #news{display:none}
-@media (prefers-reduced-motion:reduce){#hint{animation:none}.toast,.sheet{animation:none}.score .cl.rec{animation:none}}
+.bw{position:relative;flex:none}
+.lv{position:absolute;left:0.3rem;bottom:0.35rem;z-index:2;display:flex;align-items:center;gap:0.125rem;height:1.3rem;padding:0 0.4rem 0 0.15rem;border:0;border-radius:0.65rem;cursor:pointer;background:#2b1710;color:var(--ink);font:900 0.75rem/1 var(--u);font-variant-numeric:tabular-nums;box-shadow:0 0 0 0.1rem rgba(255,214,170,.28),0 0.1rem 0.3rem rgba(0,0,0,.4)}
+.lv[hidden]{display:none}
+.lv svg{width:1rem;height:1rem;flex:none}
+.lv.can{box-shadow:0 0 0 0.13rem #ff9ad5,0 0 0.7rem rgba(255,154,213,.65)}
+.sbar{grid-area:seg;align-self:center;display:flex;align-items:center;gap:0.45rem;margin:0.125rem 0.875rem 0.625rem 0}
+.cmpb{flex:none;width:2.375rem;height:2.375rem;padding:0.55rem;border:0;border-radius:0.7rem;background:rgba(0,0,0,.3);color:var(--ink3);cursor:pointer;box-shadow:inset 0 0.0625rem 0.1875rem rgba(0,0,0,.45)}
+.cmpb svg{display:block;width:100%;height:100%}
+.cmpb[aria-pressed=true]{background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);box-shadow:inset 0 0.0625rem 0 rgba(255,255,255,.55),0 0.125rem 0 rgba(0,0,0,.3)}
+.ur{display:flex;align-items:center;gap:0.6rem}
+.ball{border:0;border-radius:0.6rem;padding:0.4rem 0.65rem;background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);font:900 0.8125rem/1 var(--u);cursor:pointer;box-shadow:inset 0 0.06rem 0 rgba(255,255,255,.55),0 0.12rem 0 rgba(0,0,0,.3)}
+.ball[hidden]{display:none}
+.ball:disabled{filter:saturate(.25) brightness(.65);cursor:default}
+.uall{display:none}
+html.nw .uall{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:0.9375rem;cursor:pointer;background:var(--gold);background:linear-gradient(#ffd982,#ffb83c);color:var(--choc);font:900 0.75rem/1 var(--u);box-shadow:inset 0 0.12rem 0 rgba(255,255,255,.55),0 0.1875rem 0 rgba(0,0,0,.35)}
+html.nw .uall small{font:900 0.75rem/1 var(--u);opacity:.75}
+html.nw .uall:disabled{filter:saturate(.25) brightness(.6)}
+#blds.cmp{gap:0.3rem}
+#blds.cmp .b{min-height:0;grid-template-columns:2.25rem minmax(0,1fr) auto;grid-template-areas:"ic nm ow" "ic co ow";row-gap:0.0625rem;column-gap:0.6rem;padding:0.3rem 0.75rem 0.4rem 0.35rem;border-radius:0.75rem}
+#blds.cmp .b .ic{width:2.25rem;height:2.25rem;padding:0.2rem;border-radius:0.6rem}
+#blds.cmp .b .nm{font-size:0.95rem}
+#blds.cmp .b .co{font-size:0.8125rem}
+#blds.cmp .b .ckc{width:0.85rem;height:0.85rem}
+#blds.cmp .b .ea,#blds.cmp .b .pc{display:none}
+#blds.cmp .b .ow{align-self:center;font-size:1.35rem}
+#blds.cmp .b .sh{left:2.95rem;right:0.75rem;bottom:0.15rem;height:0.125rem}
+#blds.cmp .lv{left:0.05rem;bottom:0.05rem;height:0.95rem;min-width:0.95rem;padding:0 0.22rem;justify-content:center;font-size:0.625rem}
+#blds.cmp .lv svg{display:none}
+.mgs{position:absolute;left:0.75rem;top:calc(var(--band) + 2.75rem);z-index:4;display:flex;flex-direction:column;gap:0.6rem;align-items:flex-start}
+.clumpb{position:relative;width:3.25rem;height:3.25rem;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 40% 35%,#4a2a1c,#24120a);box-shadow:0 0.3rem 0.8rem rgba(0,0,0,.45),inset 0 0.1rem 0 rgba(255,214,170,.2)}
+.clumpb[hidden],.gbtn[hidden]{display:none}
+.clumpb .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.clumpb .ring circle{fill:none;stroke:rgba(255,214,170,.15);stroke-width:2.6}
+.clumpb .ring .rf{stroke:var(--c2,#ff9ad5);stroke-linecap:round;stroke-dasharray:122.5;stroke-dashoffset:122.5;transition:stroke-dashoffset .6s}
+.clumpb .cs{position:absolute;left:18%;top:16%;width:64%;height:64%;transform:scale(var(--g,.5));transform-origin:50% 70%;transition:transform .6s}
+.clumpb.mat .cs{filter:drop-shadow(0 0 0.3rem var(--c2,#ff9ad5))}
+.clumpb.ripe{animation:cpulse 1.6s ease-in-out infinite}
+@keyframes cpulse{50%{box-shadow:0 0 0 0.2rem var(--c2,#ff9ad5),0 0 1.2rem var(--c2,#ff9ad5)}}
+.clumpb b{position:absolute;right:-0.35rem;bottom:-0.2rem;min-width:1.4rem;height:1.4rem;padding:0 0.35rem;border-radius:0.7rem;background:var(--c1,#ffd9ef);color:var(--choc);font:900 0.8rem/1.4rem var(--u);text-align:center;box-shadow:0 0 0 0.12rem #1b0c06}
+.gbtn{display:flex;align-items:center;gap:0.4rem;height:2.6rem;padding:0 0.85rem 0 0.35rem;border:0;border-radius:1.3rem;cursor:pointer;background:linear-gradient(#5aa84a,#3f8a3a);color:#f4ffe8;font:800 0.875rem/1 var(--u);box-shadow:0 0.3rem 0.8rem rgba(0,0,0,.4),inset 0 0.1rem 0 rgba(255,255,255,.3)}
+.gbtn svg{width:2rem;height:2rem;flex:none}
+html.nw .mgs{left:0.5rem;top:calc(var(--band) + 2.25rem);gap:0.5rem}
+html.nw .gbtn{width:3.25rem;height:3.25rem;padding:0;justify-content:center;border-radius:50%}
+html.nw .gbtn span{display:none}
+html.nw .gbtn svg{width:2.2rem;height:2.2rem}
+#tip .buy+.buy{margin-top:0.5rem}
+#garden{position:fixed;inset:0;z-index:15;display:flex;justify-content:center;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;background:#151d0e;background:radial-gradient(ellipse at 50% -10%,#3d5f2a,#1b2812 55%,#120c07)}
+#garden[hidden]{display:none}
+.gwrap{width:min(70rem,100%);padding:1rem 1.25rem 2rem;display:flex;flex-direction:column;gap:1rem}
+.ghead{display:flex;align-items:center;gap:1rem}
+.gtitle{display:flex;align-items:center;gap:0.75rem;flex:1;min-width:0}
+.gtitle svg{width:3rem;height:3rem;flex:none}
+.gtitle h2{margin:0;font:800 1.75rem/1 var(--d);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.01em}
+.gtitle small{display:block;margin-top:0.3rem;font:700 0.875rem/1.25 var(--u);color:var(--ink3)}
+.gtick{flex:none;display:flex;flex-direction:column;gap:0.35rem;min-width:9rem;font:800 0.875rem/1 var(--u);color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.gbar{display:block;height:0.4rem;border-radius:1rem;background:rgba(0,0,0,.35);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;border-radius:1rem;background:linear-gradient(90deg,#7fdc6a,#d6ef8a)}
+#garden .x{flex:none;width:2.75rem;height:2.75rem;padding:0.75rem;border:0;border-radius:50%;background:rgba(255,214,170,.12);color:var(--ink);cursor:pointer}
+#garden .x svg{display:block;width:100%;height:100%}
+.gmain{display:grid;grid-template-columns:min-content minmax(0,1fr);grid-template-areas:"plot side" "info side";grid-template-rows:auto 1fr;gap:0.75rem 1.5rem;align-items:start}
+.gplotw{grid-area:plot}.ginfo{grid-area:info}.gside{grid-area:side}
+.gplotw{display:flex;flex-direction:column;gap:0.6rem}
+.gplot{width:clamp(18rem,min(calc(100vh - 23rem),52vw),36rem);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0.3rem;padding:0.6rem;border-radius:1.25rem;background:#3a2414;box-shadow:inset 0 0 0 0.2rem #6e4428,inset 0 0.3rem 0.6rem rgba(0,0,0,.45),0 0.8rem 2rem rgba(0,0,0,.45)}
+.gt{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:0.6rem;cursor:pointer;overflow:hidden;background:var(--soil);box-shadow:inset 0 -0.2rem 0 rgba(0,0,0,.28),inset 0 0.12rem 0 rgba(255,255,255,.08)}
+.gt.off{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 0.0625rem rgba(255,214,170,.05);cursor:default}
+.gt .gs{position:absolute;left:6%;top:4%;width:88%;height:88%;transition:transform .35s}
+.gt .gs.s3{transform:scale(.78) translateY(12%)}
+.gt .gs.s4{filter:drop-shadow(0 0 0.25rem rgba(255,240,190,.35))}
+.gt i{position:absolute;left:12%;bottom:5%;height:0.22rem;width:0;border-radius:1rem;background:#7fdc6a;box-shadow:0 0 0 0.06rem rgba(0,0,0,.35)}
+.gt i.ripe{background:#ffcf5a}
+.gt i[hidden]{display:none}
+.gt.foc{box-shadow:0 0 0 0.18rem var(--gold),inset 0 -0.2rem 0 rgba(0,0,0,.28)}
+@media (hover:hover){.gt:not(.off):hover{filter:brightness(1.12)}.gsd:hover{transform:translateY(-0.1rem)}}
+.gplot[data-soil=dirt]{--soil:radial-gradient(circle at 25% 30%,rgba(255,236,210,.08) 0 0.12rem,transparent 0.16rem) 0 0/0.9rem 0.9rem,radial-gradient(circle at 70% 65%,rgba(0,0,0,.22) 0 0.12rem,transparent 0.16rem) 0 0/0.7rem 0.7rem,#6b4428}
+.gplot[data-soil=compost]{--soil:radial-gradient(circle at 30% 40%,rgba(130,210,90,.4) 0 0.1rem,transparent 0.14rem) 0 0/0.8rem 0.8rem,radial-gradient(circle at 70% 60%,rgba(0,0,0,.3) 0 0.14rem,transparent 0.18rem) 0 0/0.6rem 0.6rem,#3f2a1a}
+.gplot[data-soil=clay]{--soil:radial-gradient(circle at 30% 30%,rgba(255,200,160,.18) 0 0.14rem,transparent 0.18rem) 0 0/0.9rem 0.9rem,linear-gradient(170deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),#9a4a2a}
+.gplot[data-soil=pebbles]{--soil:radial-gradient(circle at 30% 30%,#b8b0a8 0 0.22rem,transparent 0.26rem) 0 0/1rem 1rem,radial-gradient(circle at 75% 70%,#8e877f 0 0.18rem,transparent 0.22rem) 0 0/0.8rem 0.8rem,#5f4e3e}
+.gplot[data-soil=chips]{--soil:linear-gradient(35deg,transparent 42%,#d9984a 42% 58%,transparent 58%) 0 0/0.8rem 0.5rem,linear-gradient(-25deg,transparent 42%,#b8742a 42% 58%,transparent 58%) 0.3rem 0.2rem/0.7rem 0.55rem,#4f3420}
+.gplot.frz .gt:not(.off){filter:saturate(.35) brightness(1.15) hue-rotate(170deg)}
+.gmsg{min-height:1.25rem;margin:0;font:800 0.9rem/1.3 var(--u);color:#ffe0a8;text-align:center}
+.ginfo{min-height:8rem;padding:0.9rem 1rem;border-radius:1rem;background:rgba(18,10,4,.62);box-shadow:0 0 0 0.0625rem rgba(255,214,170,.12);font:600 0.9rem/1.45 var(--u);color:var(--ink2)}
+.ginfo .gih{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem}
+.ginfo .gih svg{width:2.75rem;height:2.75rem;flex:none}
+.ginfo .gih svg.lock{filter:brightness(0) opacity(.4)}
+.ginfo .gih b{display:block;color:var(--ink);font:800 1.1rem/1.1 var(--d);font-variation-settings:"SOFT" 100}
+.ginfo .gih small{font:700 0.8rem/1.2 var(--u);color:var(--ink3)}
+.ginfo p{margin:0.25rem 0}
+.ginfo p b{color:var(--ink)}
+.ginfo ul{margin:0.2rem 0;padding-left:1.1rem}
+.ginfo li b{color:#b8f0a0}
+.ginfo .q{font-style:italic;color:var(--ink3)}
+.ginfo .btn{margin-top:0.5rem}
+.gside{display:flex;flex-direction:column;gap:0.55rem;min-width:0}
+.gside h3{margin:0.5rem 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;font:800 1.0625rem/1 var(--d);font-variation-settings:"SOFT" 100}
+.gside h3:first-child{margin-top:0}
+.gside h3 small{font:800 0.8125rem/1 var(--u);color:var(--ink3)}
+.gseeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.1rem,1fr));gap:0.4rem}
+.gsd{position:relative;aspect-ratio:1;padding:0.2rem;border:0;border-radius:0.8rem;cursor:pointer;background:#e9d6b6;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--pc) 30%,#fff6e8),color-mix(in srgb,var(--pc) 50%,#b89a72));box-shadow:inset 0 0.12rem 0 rgba(255,255,255,.5),inset 0 -0.18rem 0 rgba(0,0,0,.22);transition:transform .1s}
+.gsd svg{display:block;width:100%;height:100%}
+.gsd.lock{background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 0.1rem rgba(255,214,170,.1)}
+.gsd.lock svg{filter:brightness(0) opacity(.32)}
+.gsd.no{filter:saturate(.5) brightness(.75)}
+.gsd.sel{box-shadow:0 0 0 0.2rem var(--gold),0 0 1rem rgba(255,198,90,.6);filter:none}
+.gtools,.gsoils{display:flex;flex-wrap:wrap;gap:0.4rem}
+.gtools .btn{min-height:2.5rem;padding:0 0.9rem;font-size:0.875rem}
+.gtools .btn[aria-pressed=true]{background:#2f6aa8;color:#e8f6ff}
+.gsl{flex:1 1 7.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.2rem;padding:0.55rem 0.7rem;border:0;border-radius:0.8rem;background:#3a2216;color:var(--ink);text-align:left;cursor:pointer;font:800 0.875rem/1.1 var(--u)}
+.gsl small{font:700 0.75rem/1.2 var(--u);color:var(--ink3)}
+.gsl.on{background:#4f2f1c;box-shadow:0 0 0 0.16rem var(--gold)}
+.gsl.lock{opacity:.5}
+.geffs{display:flex;flex-direction:column;gap:0.3rem;font:700 0.9rem/1.3 var(--u);color:var(--ink2)}
+.geffs b{color:#b8f0a0}
+.geffs .gsoilfx{margin-top:0.2rem;font-size:0.8rem;color:var(--ink3)}
+html.nw .gmain{grid-template-columns:minmax(0,1fr);grid-template-areas:"plot" "info" "side";grid-template-rows:auto;gap:0.75rem}
+html.nw .gwrap{padding:0.75rem 0.75rem 1.5rem;gap:0.75rem}
+html.nw .gtitle svg{width:2.5rem;height:2.5rem}
+html.nw .gtitle h2{font-size:1.4rem}
+html.nw .gtitle small{font-size:0.75rem}
+html.nw .gtick{min-width:6.5rem;font-size:0.8rem}
+html.nw .gplot{width:auto;padding:0.45rem;gap:0.25rem}
+html.nw .gseeds{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+@media (prefers-reduced-motion:reduce){.clumpb.ripe{animation:none}#hint{animation:none}.toast,.sheet{animation:none}.score .cl.rec{animation:none}}
 </style>
 <script>(function(){var u=1;try{var j=JSON.parse(localStorage.getItem('cookie-cosmos:v1')||'null');if(j&&+j.ui>=.8&&+j.ui<=1.3)u=+j.ui}catch(e){}var d=document.documentElement,w=innerWidth/u,h=innerHeight/u;d.style.fontSize=16*u+'px';d.style.setProperty('--ui',u);d.classList.toggle('nw',w<=640);d.classList.toggle('xn',w<340);d.classList.toggle('mw',w>640&&w<=1120);d.classList.toggle('sh',w>640&&h<=520);d.classList.toggle('wd',w>=700)})()</script>
 </head>
@@ -344,6 +472,44 @@ html.sh #news{display:none}
 <symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="p0" viewBox="0 0 64 64"><path d="M32 61C31 46 27 34 21 22" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C31 46 27 34 21 22" fill="none" stroke="#c9b26a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 44 32 30 33 16" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 44 32 30 33 16" fill="none" stroke="#c9b26a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C34 46 38 36 44 26" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C34 46 38 36 44 26" fill="none" stroke="#c9b26a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.8" cy="21.9" rx="1.7" ry="2.7" transform="rotate(-47 17.8 21.9)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="22.2" cy="20.1" rx="1.7" ry="2.7" transform="rotate(3 22.2 20.1)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="15.8" cy="17.1" rx="1.7" ry="2.7" transform="rotate(-47 15.8 17.1)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="20.3" cy="15.3" rx="1.7" ry="2.7" transform="rotate(3 20.3 15.3)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="13.9" cy="12.3" rx="1.7" ry="2.7" transform="rotate(-47 13.9 12.3)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="18.3" cy="10.5" rx="1.7" ry="2.7" transform="rotate(3 18.3 10.5)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="14.2" cy="6.5" rx="1.7" ry="2.7" transform="rotate(-22 14.2 6.5)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="30.6" cy="15.0" rx="1.7" ry="2.7" transform="rotate(-25 30.6 15.0)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="35.4" cy="15.0" rx="1.7" ry="2.7" transform="rotate(25 35.4 15.0)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="30.6" cy="9.8" rx="1.7" ry="2.7" transform="rotate(-25 30.6 9.8)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="35.4" cy="9.8" rx="1.7" ry="2.7" transform="rotate(25 35.4 9.8)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="30.6" cy="4.6" rx="1.7" ry="2.7" transform="rotate(-25 30.6 4.6)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="35.4" cy="4.6" rx="1.7" ry="2.7" transform="rotate(25 35.4 4.6)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="33.0" cy="-0.6" rx="1.7" ry="2.7" transform="rotate(0 33.0 -0.6)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="41.8" cy="24.0" rx="1.7" ry="2.7" transform="rotate(-1 41.8 24.0)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="46.2" cy="26.0" rx="1.7" ry="2.7" transform="rotate(49 46.2 26.0)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="43.9" cy="19.3" rx="1.7" ry="2.7" transform="rotate(-1 43.9 19.3)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="48.3" cy="21.2" rx="1.7" ry="2.7" transform="rotate(49 48.3 21.2)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="46.0" cy="14.5" rx="1.7" ry="2.7" transform="rotate(-1 46.0 14.5)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="50.4" cy="16.5" rx="1.7" ry="2.7" transform="rotate(49 50.4 16.5)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><ellipse cx="50.3" cy="10.7" rx="1.7" ry="2.7" transform="rotate(24 50.3 10.7)" fill="#ece6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M32.0 50.0Q27.7 44.4 20.7 43.5Q25.0 49.1 32.0 50.0Z" fill="#7fbf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 46.0Q38.5 45.2 42.4 40.0Q35.9 40.8 32.0 46.0Z" fill="#7fbf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M53 4a6.5 6.5 0 1 0 6 9a5 5 0 1 1-6-9Z" fill="#fff1b8" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="p1" viewBox="0 0 64 64"><path d="M32 10C40 10 42 22 41 36C40 46 37 52 32 52C27 52 24 46 23 36C22 22 24 10 32 10Z" fill="#ffd23f" stroke="#2b1710" stroke-width="2.8"/><rect x="25.0" y="14.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="14.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="14.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="19.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="19.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="19.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="24.8" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="24.8" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="24.8" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="30.2" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="30.2" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="30.2" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="35.6" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="35.6" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="35.6" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="41.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="41.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="41.0" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="25.0" y="46.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="29.6" y="46.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><rect x="34.2" y="46.4" width="3.6" height="4.4" rx="1.4" fill="#ffe680" stroke="#c98f1a" stroke-width="1"/><path d="M32 60C22 54 15 44 16 30C22 38 26 46 33 52Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 60C42 54 49 44 48 30C42 38 38 46 31 52Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 8a8 8 0 0 1 6 6M50 3a13 13 0 0 1 9 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-opacity=".9"/></symbol>
+<symbol id="p2" viewBox="0 0 64 64"><path d="M32 61C32 44 30 26 24 14" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 44 30 26 24 14" fill="none" stroke="#8fbf5a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C33 42 38 26 46 18" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C33 42 38 26 46 18" fill="none" stroke="#8fbf5a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 56.0Q22.7 49.4 11.3 48.5Q20.6 55.1 32.0 56.0Z" fill="#6fb04a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 54.0Q43.4 53.5 52.9 47.2Q41.5 47.7 32.0 54.0Z" fill="#6fb04a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="23" cy="18" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="20" cy="23" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="24" cy="26" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="18" cy="29" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="22" cy="32" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="47" cy="22" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="50" cy="27" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="46" cy="29" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="51" cy="33" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><ellipse cx="47" cy="35" rx="2.6" ry="3.8" fill="#fff4d6" stroke="#2b1710" stroke-width="1.5"/><rect x="25" y="44" width="16" height="5" rx="2.5" fill="#e8b87a" stroke="#2b1710" stroke-width="1.8" transform="rotate(-20 33 46)"/></symbol>
+<symbol id="p3" viewBox="0 0 64 64"><path d="M32 61V40" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61V40" fill="none" stroke="#8fbf5a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 52.0Q25.7 44.9 16.4 43.0Q22.7 50.1 32.0 52.0Z" fill="#7fbf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 50.0Q41.3 48.1 47.6 41.0Q38.3 42.9 32.0 50.0Z" fill="#7fbf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 6C40 8 42 20 41 30C40 38 36 42 32 42C28 42 24 38 23 30C22 20 24 8 32 6Z" fill="#ffcf5a" stroke="#2b1710" stroke-width="2.8"/><path d="M26 10.8L27.0 13.0L29.2 14L27.0 15.0L26 17.2L25.0 15.0L22.8 14L25.0 13.0Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M36 6.4L37.2 8.8L39.6 10L37.2 11.2L36 13.6L34.8 11.2L32.4 10L34.8 8.8Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M31 19L32.0 21.0L34 22L32.0 23.0L31 25L30.0 23.0L28 22L30.0 21.0Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M38 20.8L39.0 23.0L41.2 24L39.0 25.0L38 27.2L37.0 25.0L34.8 24L37.0 23.0Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M27 27L28.0 29.0L30 30L28.0 31.0L27 33L26.0 31.0L24 30L26.0 29.0Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M35 31.2L35.9 33.1L37.8 34L35.9 34.9L35 36.8L34.1 34.9L32.2 34L34.1 33.1Z" fill="#ffe680" stroke="#2b1710" stroke-width="1.1" stroke-linejoin="round"/><path d="M50 6L51.3 8.7L54 10L51.3 11.3L50 14L48.7 11.3L46 10L48.7 8.7Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 15L14.0 17.0L16 18L14.0 19.0L13 21L12.0 19.0L10 18L12.0 17.0Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="p4" viewBox="0 0 64 64"><path d="M32 61C32 52 31 44 32 34" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 52 31 44 32 34" fill="none" stroke="#5fbf4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(0) scale(1.25)" fill="#5fcf6a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(-100) scale(1.25)" fill="#5fcf6a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(100) scale(1.25)" fill="#5fcf6a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="34" r="2.4" fill="#3f9a4a" stroke="#2b1710" stroke-width="1.4"/><path d="M44 10.6L45.4 13.6L48.4 15L45.4 16.4L44 19.4L42.6 16.4L39.6 15L42.6 13.6Z" fill="#ffd157" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M32.0 54.0Q28.7 49.7 23.3 49.0Q26.6 53.3 32.0 54.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="p5" viewBox="0 0 64 64"><path d="M32 61C32 52 31 44 32 34" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 52 31 44 32 34" fill="none" stroke="#c9a03a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(0) scale(1.2)" fill="#ffcf3d" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(90) scale(1.2)" fill="#ffcf3d" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(180) scale(1.2)" fill="#ffcf3d" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0C-4 -4 -9 -6 -9 -11C-9 -15 -4 -17 0 -13C4 -17 9 -15 9 -11C9 -6 4 -4 0 0Z" transform="translate(32 34) rotate(270) scale(1.2)" fill="#ffcf3d" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="34" r="2.6" fill="#fff1b8" stroke="#2b1710" stroke-width="1.4"/><path d="M27 17c1-2 2.5-3 4-3" stroke="#fff" stroke-opacity="0.9" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M51 7.6L52.4 10.6L55.4 12L52.4 13.4L51 16.4L49.6 13.4L46.6 12L49.6 10.6Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 16.4L13.2 18.8L15.6 20L13.2 21.2L12 23.6L10.8 21.2L8.4 20L10.8 18.8Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M50 47L51.0 49.0L53 50L51.0 51.0L50 53L49.0 51.0L47 50L49.0 49.0Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="p6" viewBox="0 0 64 64"><path d="M30 61C28 40 30 18 44 8" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 61C28 40 30 18 44 8" fill="none" stroke="#5fbf4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 20C24 18 18 22 15 28" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 20C24 18 18 22 15 28" fill="none" stroke="#5fbf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 12C46 12 51 16 53 22" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 12C46 12 51 16 53 22" fill="none" stroke="#5fbf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(15 27) scale(0.95)"><path d="M0 0C-6 0 -8 6 -8 12C-8 15 -6 16 -4 15C-3 17 3 17 4 15C6 16 8 15 8 12C8 6 6 0 0 0Z" fill="#8fe3ff" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="0" cy="17.5" r="1.8" fill="#fff1b8" stroke="#2b1710" stroke-width="1.2"/><path d="M-4 5c0-2 1-3 2-3.5" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g transform="translate(53 21) scale(0.9)"><path d="M0 0C-6 0 -8 6 -8 12C-8 15 -6 16 -4 15C-3 17 3 17 4 15C6 16 8 15 8 12C8 6 6 0 0 0Z" fill="#8fe3ff" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="0" cy="17.5" r="1.8" fill="#fff1b8" stroke="#2b1710" stroke-width="1.2"/><path d="M-4 5c0-2 1-3 2-3.5" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g transform="translate(30 30) scale(1.05)"><path d="M0 0C-6 0 -8 6 -8 12C-8 15 -6 16 -4 15C-3 17 3 17 4 15C6 16 8 15 8 12C8 6 6 0 0 0Z" fill="#8fe3ff" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="0" cy="17.5" r="1.8" fill="#fff1b8" stroke="#2b1710" stroke-width="1.2"/><path d="M-4 5c0-2 1-3 2-3.5" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path d="M30.0 52.0Q25.2 47.6 18.7 47.9Q23.5 52.3 30.0 52.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 8.6L9.1 10.9L11.4 12L9.1 13.1L8 15.4L6.9 13.1L4.6 12L6.9 10.9Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M44 41L45.0 43.0L47 44L45.0 45.0L44 47L43.0 45.0L41 44L43.0 43.0Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="p7" viewBox="0 0 64 64"><path d="M14 61C18 56 20 50 20 40C20 30 16 22 20 16C24 11 30 14 32 18C34 12 42 10 45 16C48 22 44 30 44 40C44 50 46 56 50 61Z" fill="#9a6a44" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M26 30c2 6 1 14-1 20M38 28c-2 8-1 16 1 22" stroke="#6e4a2c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M25 40q3 2.5 6 0M34 40q3 2.5 6 0" stroke="#2b1710" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 61C10 58 7 60 4 62M50 61C54 58 57 60 60 62" stroke="#2b1710" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M18 18c3-4 8-5 12-2c-3 3-8 4-12 2Z" fill="#7fbf5a"/><path d="M40 13c3-3 8-3 10 0c-3 3-7 3-10 0Z" fill="#7fbf5a"/><path d="M32 18C32 12 34 7 38 5" fill="none" stroke="#2b1710" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18C32 12 34 7 38 5" fill="none" stroke="#5fbf4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.0 5.0Q42.4 5.5 45.5 2.3Q41.1 1.8 38.0 5.0Z" fill="#7fcf5a" stroke="#2b1710" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="p8" viewBox="0 0 64 64"><path d="M10 50C6 40 12 30 20 30C20 20 32 16 38 22C46 18 56 26 52 36C60 40 56 54 46 54H18C12 54 10 52 10 50Z" fill="#4faf5a" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M18 36c3-3 6-3 9-1M36 28c3-2 6-2 8 0M40 44c3-2 6-1 8 1" stroke="#2f8a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="22" cy="44" r="5.4" fill="#d9954c" stroke="#2b1710" stroke-width="1.8"/><circle cx="20.1" cy="42.6" r="1.2" fill="#6b3416"/><circle cx="23.9" cy="45.1" r="1.1" fill="#6b3416"/><circle cx="33" cy="34" r="5.8" fill="#d9954c" stroke="#2b1710" stroke-width="1.8"/><circle cx="31.0" cy="32.5" r="1.3" fill="#6b3416"/><circle cx="35.0" cy="35.2" r="1.2" fill="#6b3416"/><circle cx="44" cy="40" r="5.2" fill="#d9954c" stroke="#2b1710" stroke-width="1.8"/><circle cx="42.2" cy="38.7" r="1.1" fill="#6b3416"/><circle cx="45.8" cy="41.0" r="1.0" fill="#6b3416"/><circle cx="30" cy="48" r="4.6" fill="#d9954c" stroke="#2b1710" stroke-width="1.8"/><circle cx="28.4" cy="46.9" r="1.0" fill="#6b3416"/><circle cx="31.6" cy="48.9" r="0.9" fill="#6b3416"/><path d="M30 54V61M24 54l-2 7M38 54l2 7" stroke="#2b1710" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="p9" viewBox="0 0 64 64"><path d="M32.0 24.0Q31.0 15.3 24.0 10.1Q25.0 18.8 32.0 24.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 24.0Q39.3 18.4 40.5 9.3Q33.2 14.9 32.0 24.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 24.0Q35.0 17.5 32.0 11.0Q29.0 17.5 32.0 24.0Z" fill="#4faf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 22C46 22 54 32 52 44C50 55 41 61 32 61C23 61 14 55 12 44C10 32 18 22 32 22Z" fill="#7a4426" stroke="#2b1710" stroke-width="2.8"/><path d="M22 40q2-1 3 1M38 50q2-1 3 1M41 34q2-1 3 1M28 52q2-1 3 1" stroke="#4a2614" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19 36c2-6 6-9 11-10" stroke="#fff" stroke-opacity="0.55" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 60C14 52 50 52 54 60Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="p10" viewBox="0 0 64 64"><path d="M32.0 24.0Q31.0 15.3 24.0 10.1Q25.0 18.8 32.0 24.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 24.0Q39.3 18.4 40.5 9.3Q33.2 14.9 32.0 24.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 24.0Q35.0 17.5 32.0 11.0Q29.0 17.5 32.0 24.0Z" fill="#4faf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 22C46 22 54 32 52 44C50 55 41 61 32 61C23 61 14 55 12 44C10 32 18 22 32 22Z" fill="#f4e2b8" stroke="#2b1710" stroke-width="2.8"/><path d="M22 40q2-1 3 1M38 50q2-1 3 1M41 34q2-1 3 1M28 52q2-1 3 1" stroke="#c8a26a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19 36c2-6 6-9 11-10" stroke="#fff" stroke-opacity="0.9" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 60C14 52 50 52 54 60Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 20c4 6 4 14 1 22" stroke="#2b1710" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 20c4 6 4 14 1 22" stroke="#5a3a24" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p11" viewBox="0 0 64 64"><path d="M27 34L22 52L27 49L30 54L31 36Z" fill="#ef5d5d" stroke="#2b1710" stroke-width="2" stroke-linejoin="round"/><path d="M37 34L42 52L37 49L34 54L33 36Z" fill="#5f8cff" stroke="#2b1710" stroke-width="2" stroke-linejoin="round"/><ellipse cx="47.0" cy="24.0" rx="7" ry="5" transform="rotate(0 47.0 24.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="45.0" cy="31.5" rx="7" ry="5" transform="rotate(30 45.0 31.5)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="39.5" cy="37.0" rx="7" ry="5" transform="rotate(60 39.5 37.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="32.0" cy="39.0" rx="7" ry="5" transform="rotate(90 32.0 39.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="24.5" cy="37.0" rx="7" ry="5" transform="rotate(120 24.5 37.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="19.0" cy="31.5" rx="7" ry="5" transform="rotate(150 19.0 31.5)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="17.0" cy="24.0" rx="7" ry="5" transform="rotate(180 17.0 24.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="19.0" cy="16.5" rx="7" ry="5" transform="rotate(210 19.0 16.5)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="24.5" cy="11.0" rx="7" ry="5" transform="rotate(240 24.5 11.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="32.0" cy="9.0" rx="7" ry="5" transform="rotate(270 32.0 9.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="39.5" cy="11.0" rx="7" ry="5" transform="rotate(300 39.5 11.0)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><ellipse cx="45.0" cy="16.5" rx="7" ry="5" transform="rotate(330 45.0 16.5)" fill="#ff9c2e" stroke="#2b1710" stroke-width="2"/><circle cx="32" cy="24" r="10.5" fill="#ffd23f" stroke="#2b1710" stroke-width="2.6"/><circle cx="32" cy="24" r="6.5" fill="none" stroke="#c98f1a" stroke-width="1.8"/><path d="M32 20.6L33.1 22.9L35.4 24L33.1 25.1L32 27.4L30.9 25.1L28.6 24L30.9 22.9Z" fill="#fff8d0" stroke="#2b1710" stroke-width="1" stroke-linejoin="round"/><path d="M32 54V62" fill="none" stroke="#2b1710" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 54V62" fill="none" stroke="#5fbf4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="p12" viewBox="0 0 64 64"><path d="M30 22L4 4L8 14L2 16L26 28Z" fill="#ffd1e8" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round" opacity=".9"/><path d="M36 36C36 46 34 54 33 62" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 36C36 46 34 54 33 62" fill="none" stroke="#5fbf4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.0 48.0Q41.3 49.4 46.8 45.9Q40.5 44.5 35.0 48.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M34.0 54.0Q30.0 50.3 24.6 50.6Q28.6 54.3 34.0 54.0Z" fill="#4faf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="36" cy="26" r="13" fill="#ff5f8a" stroke="#2b1710" stroke-width="2.8"/><path d="M36 26c-3-2-1-6 2-6c4 0 6 4 4 8c-2 5-9 6-12 2c-3-4-1-10 3-12" stroke="#2b1710" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M31 18c-4 2-6 6-5 10" stroke="#ffd1e8" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M54 8.4L55.2 10.8L57.6 12L55.2 13.2L54 15.6L52.8 13.2L50.4 12L52.8 10.8Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="p13" viewBox="0 0 64 64"><path d="M32 61V40" fill="none" stroke="#2b1710" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61V40" fill="none" stroke="#5fbf4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 58.0Q30.8 48.9 25.8 41.1Q27.0 50.2 32.0 58.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 58.0Q37.0 50.2 38.2 41.1Q33.2 48.9 32.0 58.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 42C24 42 20 34 21 24C22 16 26 12 28 18C29 10 35 10 36 18C38 12 42 16 43 24C44 34 40 42 32 42Z" fill="#a87cff" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M28 18C29 28 31 34 32 40M36 18C35 28 33 34 32 40" stroke="#7a4ad0" stroke-width="1.8" fill="none"/><path d="M30 26c1 4 2 7 2 9" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0C-2 -2 -4.5 -2.5 -4.5 -5C-4.5 -7 -2 -8 0 -6C2 -8 4.5 -7 4.5 -5C4.5 -2.5 2 -2 0 0Z" transform="translate(12 20) scale(1)" fill="#ff9ab8" stroke="#2b1710" stroke-width="1.6"/><path d="M0 0C-2 -2 -4.5 -2.5 -4.5 -5C-4.5 -7 -2 -8 0 -6C2 -8 4.5 -7 4.5 -5C4.5 -2.5 2 -2 0 0Z" transform="translate(52 16) scale(1.1)" fill="#ff9ab8" stroke="#2b1710" stroke-width="1.6"/><path d="M0 0C-2 -2 -4.5 -2.5 -4.5 -5C-4.5 -7 -2 -8 0 -6C2 -8 4.5 -7 4.5 -5C4.5 -2.5 2 -2 0 0Z" transform="translate(50 36) scale(0.8)" fill="#ff9ab8" stroke="#2b1710" stroke-width="1.6"/></symbol>
+<symbol id="p14" viewBox="0 0 64 64"><path d="M27 61C29 52 28 40 30 30H35C36 40 35 52 38 61Z" fill="#9a6a44" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 22C10 10 22 4 32 4C42 4 54 10 54 22C54 28 48 30 32 30C16 30 10 28 10 22Z" fill="#5faf4a" stroke="#2b1710" stroke-width="2.6"/><path d="M16 17C14 26 12 36 11 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 17C14 26 12 36 11 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 16C20 26 20 36 19 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 16C20 26 20 36 19 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 15C27 26 27 36 27 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 15C27 26 27 36 27 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 15C37 26 37 36 37 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 15C37 26 37 36 37 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 16C44 26 44 36 45 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 16C44 26 44 36 45 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 17C50 26 52 36 53 46" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 17C50 26 52 36 53 46" fill="none" stroke="#7fcf5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 44q1.6 1.4 3 0M33.5 44q1.6 1.4 3 0" stroke="#2b1710" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M48 4h5l-5 5h5" stroke="#2b1710" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="p15" viewBox="0 0 64 64"><path d="M32.0 24.0Q30.7 15.2 22.8 10.9Q24.1 19.7 32.0 24.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 24.0Q40.2 19.3 41.8 10.1Q33.6 14.7 32.0 24.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 22C44 22 50 30 49 39C48 48 40 53 32 53C24 53 16 48 15 39C14 30 20 22 32 22Z" fill="#ef4f6a" stroke="#2b1710" stroke-width="2.8"/><path d="M32 53C31 56 31 59 32 62" stroke="#2b1710" stroke-width="3.4" stroke-linecap="round"/><path d="M32 53C31 56 31 59 32 62" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 34c1-4 4-7 8-8" stroke="#fff" stroke-opacity="0.75" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 22L23 12L28 16L32 9L36 16L41 12L40 22Z" fill="#ffd23f" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="17.5" r="1.6" fill="#ef4f6a"/></symbol>
+<symbol id="p16" viewBox="0 0 64 64"><path d="M32.0 26.0Q29.9 17.3 21.7 13.7Q23.8 22.4 32.0 26.0Z" fill="#3f8f4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 26.0Q40.5 22.1 42.9 13.0Q34.4 16.9 32.0 26.0Z" fill="#4f9f4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 24C45 24 51 34 49 44C47 54 38 59 32 62C26 59 17 54 15 44C13 34 19 24 32 24Z" fill="#b8306a" stroke="#2b1710" stroke-width="2.8"/><path d="M22 38c4 2 8 2 12 0M24 48c4 2 9 2 13-1" stroke="#7a1a44" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M26 24L29 15L33 19L37 12L40 22Z" fill="#ffd9ef" stroke="#2b1710" stroke-width="2" stroke-linejoin="round"/><path d="M33 19L37 12L38 20Z" fill="#ff9ad5"/><path d="M48 8.6L49.1 10.9L51.4 12L49.1 13.1L48 15.4L46.9 13.1L44.6 12L46.9 10.9Z" fill="#fff" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 36c1-4 3-6 6-7" stroke="#fff" stroke-opacity="0.55" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p17" viewBox="0 0 64 64"><path d="M20 20H44L42 8H22Z" fill="#3a2a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><rect x="16" y="18" width="32" height="5" rx="2" fill="#3a2a3a" stroke="#2b1710" stroke-width="2.4"/><rect x="22" y="12" width="20" height="3" fill="#ef5d5d"/><path d="M32 22C46 23 54 33 52 45C50 55 42 61 32 61C22 61 13 55 12 45C10 33 18 23 32 22Z" fill="#d9844a" stroke="#2b1710" stroke-width="2.8"/><circle cx="38" cy="36" r="5" fill="#dff3ff" fill-opacity=".6" stroke="#2b1710" stroke-width="2"/><path d="M43 37q3 6 1 12" stroke="#2b1710" stroke-width="1.4" fill="none"/><circle cx="26" cy="36" r="1.8" fill="#2b1710"/><circle cx="38" cy="36" r="1.6" fill="#2b1710"/><path d="M32 44c-3-3-9-2-11 1c3 1 7 1 11-1c4 2 8 2 11 1c-2-3-8-4-11-1Z" fill="#5a3a24" stroke="#2b1710" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 40c1-5 4-9 8-11" stroke="#fff" stroke-opacity="0.6" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M44.0 22.0Q49.1 21.0 50.9 16.2Q45.8 17.2 44.0 22.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="p18" viewBox="0 0 64 64"><path d="M20 50H44L41 61H23Z" fill="#c98b5a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><rect x="18" y="47" width="28" height="5" rx="2" fill="#b07440" stroke="#2b1710" stroke-width="2.2"/><path d="M30 47V36H34V47Z" fill="#8e5128" stroke="#2b1710" stroke-width="2"/><circle cx="32" cy="24" r="17" fill="#3faf5a" stroke="#2b1710" stroke-width="2.8"/><path d="M22 18l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 13l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 18l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 27l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 25l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 28l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 34l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 33l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 25l2.5-3l2.5 3" stroke="#2a8a44" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 16c2-4 6-7 10-7" stroke="#fff" stroke-opacity="0.7" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 61V50M6 53H14M58 61V50M58 53H50" stroke="#2b1710" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="p19" viewBox="0 0 64 64"><circle cx="32" cy="24" r="22" fill="none" stroke="#c9a8ff" stroke-width="2" stroke-dasharray="3 4" opacity=".9"/><path d="M32 40V62" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 40V62" fill="none" stroke="#5fbf4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 54.0Q28.1 48.8 21.6 48.0Q25.5 53.2 32.0 54.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.0 50.0Q38.5 49.2 42.4 44.0Q35.9 44.8 32.0 50.0Z" fill="#5fbf4a" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 24L49.9 21.8Q53.0 24.0 49.9 26.2Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L49.2 29.3Q51.2 32.5 47.4 33.3Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L45.6 35.8Q46.1 39.6 42.3 38.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L39.6 40.3Q38.5 44.0 35.4 41.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L32.3 42.0Q29.8 44.9 28.0 41.5Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L25.0 40.6Q21.5 42.2 21.2 38.4Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L18.8 36.3Q15.0 36.3 16.3 32.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L15.0 29.9Q11.5 28.4 14.1 25.6Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L14.1 22.4Q11.5 19.6 15.0 18.1Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L16.3 15.3Q15.0 11.7 18.8 11.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L21.2 9.6Q21.5 5.8 25.0 7.4Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L28.0 6.5Q29.8 3.1 32.3 6.0Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L35.4 6.3Q38.5 4.0 39.6 7.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L42.3 9.3Q46.1 8.4 45.6 12.2Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 24L47.4 14.7Q51.2 15.5 49.2 18.7Z" fill="#f4eaff" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><circle cx="32" cy="24" r="6.5" fill="#ffd23f" stroke="#2b1710" stroke-width="2.2"/><path d="M28.5 24c-1.4-1.6-3.6-1.6-3.6 0s2.2 1.6 3.6 0s3.6-1.6 3.6 0s-2.2 1.6-3.6 0Z" transform="translate(3.5 0)" fill="none" stroke="#a86a1a" stroke-width="1.4"/></symbol>
+<symbol id="p20" viewBox="0 0 64 64"><path d="M32 61C30 50 24 40 14 34" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C30 50 24 40 14 34" fill="none" stroke="#8a9a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C34 46 42 34 52 28" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C34 46 42 34 52 28" fill="none" stroke="#8a9a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 44 30 30 34 16" fill="none" stroke="#2b1710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61C32 44 30 30 34 16" fill="none" stroke="#8a9a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 38l-9 -2l4 -7Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 46l-10 2l2 -8Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M44 34l9 -4l-2 -6Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M38 44l10 0l-3 -7Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 28l-9 -3l5 -6Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M34 22l8 -3l-3 -6Z" fill="#9aa05a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="#b4a0c8" stroke="#2b1710" stroke-width="1.8"/><circle cx="14" cy="33" r="2.8" fill="#b4a0c8" stroke="#2b1710" stroke-width="1.6"/><circle cx="52" cy="27" r="3" fill="#b4a0c8" stroke="#2b1710" stroke-width="1.6"/></symbol>
+<symbol id="p21" viewBox="0 0 64 64"><path d="M26 40C26 50 25 56 23 61H41C39 56 38 50 38 40Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 40C8 24 20 14 32 14C44 14 56 24 56 40C50 43 14 43 8 40Z" fill="#d9a05a" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="30" r="2.4" fill="#7a4426"/><circle cx="30" cy="24" r="2" fill="#7a4426"/><circle cx="40" cy="28" r="2.6" fill="#7a4426"/><circle cx="46" cy="35" r="1.8" fill="#7a4426"/><circle cx="26" cy="36" r="1.8" fill="#7a4426"/><circle cx="36" cy="36" r="2" fill="#7a4426"/><path d="M15 30c2-6 7-10 12-11" stroke="#fff" stroke-opacity="0.7" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p22" viewBox="0 0 64 64"><path d="M8 56C6 36 18 20 32 20C46 20 58 36 56 56C46 60 18 60 8 56Z" fill="#e8a84a" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M14 40c8-6 28-6 36 0" stroke="#b8742a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="30" rx="1.6" ry="2.4" fill="#fff4d6" transform="rotate(-20 24 30)"/><ellipse cx="32" cy="28" rx="1.6" ry="2.4" fill="#fff4d6" transform="rotate(0 32 28)"/><ellipse cx="40" cy="30" rx="1.6" ry="2.4" fill="#fff4d6" transform="rotate(20 40 30)"/><ellipse cx="28" cy="46" rx="1.6" ry="2.4" fill="#fff4d6" transform="rotate(-10 28 46)"/><ellipse cx="38" cy="47" rx="1.6" ry="2.4" fill="#fff4d6" transform="rotate(10 38 47)"/><path d="M16 34c3-6 8-9 13-10" stroke="#fff" stroke-opacity="0.8" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="18" cy="12" r="2.2" fill="#fff4d6" stroke="#2b1710" stroke-width="1.2" opacity=".85"/><circle cx="28" cy="6" r="1.6" fill="#fff4d6" stroke="#2b1710" stroke-width="1.2" opacity=".85"/><circle cx="44" cy="9" r="2" fill="#fff4d6" stroke="#2b1710" stroke-width="1.2" opacity=".85"/><circle cx="52" cy="16" r="1.4" fill="#fff4d6" stroke="#2b1710" stroke-width="1.2" opacity=".85"/></symbol>
+<symbol id="p23" viewBox="0 0 64 64"><path d="M6 58C4 50 12 46 18 48C20 42 30 40 34 46C40 40 52 42 52 50C58 50 60 56 56 60H8Z" fill="#c8642a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 50V34" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 50V34" fill="none" stroke="#e08a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="34" r="3.4" fill="#ff9c52" stroke="#2b1710" stroke-width="1.6"/><path d="M26 50V26" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50V26" fill="none" stroke="#e08a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="26" r="4" fill="#ff9c52" stroke="#2b1710" stroke-width="1.6"/><path d="M36 50V32" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 50V32" fill="none" stroke="#e08a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="32" r="3.6" fill="#ff9c52" stroke="#2b1710" stroke-width="1.6"/><path d="M46 50V24" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 50V24" fill="none" stroke="#e08a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="24" r="4.2" fill="#ff9c52" stroke="#2b1710" stroke-width="1.6"/><path d="M52 50V38" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 50V38" fill="none" stroke="#e08a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="38" r="3" fill="#ff9c52" stroke="#2b1710" stroke-width="1.6"/><circle cx="14" cy="54" r="1.4" fill="#8a3a14"/><circle cx="24" cy="52" r="1.4" fill="#8a3a14"/><circle cx="34" cy="55" r="1.4" fill="#8a3a14"/><circle cx="44" cy="52" r="1.4" fill="#8a3a14"/><circle cx="50" cy="56" r="1.4" fill="#8a3a14"/></symbol>
+<symbol id="p24" viewBox="0 0 64 64"><path d="M6 58C4 50 12 46 18 48C20 42 30 40 34 46C40 40 52 42 52 50C58 50 60 56 56 60H8Z" fill="#cfe8ff" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 50V34" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 50V34" fill="none" stroke="#a8d4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="34" r="3.4" fill="#eaf6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M26 50V26" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50V26" fill="none" stroke="#a8d4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="26" r="4" fill="#eaf6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M36 50V32" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 50V32" fill="none" stroke="#a8d4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="32" r="3.6" fill="#eaf6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M46 50V24" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 50V24" fill="none" stroke="#a8d4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="24" r="4.2" fill="#eaf6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M52 50V38" fill="none" stroke="#2b1710" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 50V38" fill="none" stroke="#a8d4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="38" r="3" fill="#eaf6ff" stroke="#2b1710" stroke-width="1.6"/><path d="M22 14L27.0 14.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M22 14L24.5 18.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M22 14L19.5 18.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M22 14L17.0 14.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M22 14L19.5 9.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M22 14L24.5 9.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L48.0 10.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L46.0 13.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L42.0 13.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L40.0 10.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L42.0 6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 10L46.0 6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L15.0 22.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L13.5 24.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L10.5 24.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L9.0 22.0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L10.5 19.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22L13.5 19.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="p25" viewBox="0 0 64 64"><path d="M4 60C8 52 56 52 60 60Z" fill="#2f7a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 58L10 34L16 58Z" fill="#3f9f4a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 58L21 22L24 58Z" fill="#4faf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 58L28 14L32 58Z" fill="#5fbf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 58L37 18L40 58Z" fill="#4faf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M40 58L46 26L48 58Z" fill="#5fbf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M48 58L53 36L56 58Z" fill="#3f9f4a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 58L23 32L28 58Z" fill="#6fcf6a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M36 58L40 34L44 58Z" fill="#6fcf6a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 58L33 30L36 58Z" fill="#7fdc7a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M52 8.6L53.1 10.9L55.4 12L53.1 13.1L52 15.4L50.9 13.1L48.6 12L50.9 10.9Z" fill="#dfffe0" stroke="#2b1710" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="p26" viewBox="0 0 64 64"><path d="M6 58C2 48 10 40 20 42C22 32 36 30 40 38C48 34 60 40 56 50C60 54 58 60 52 60H10C8 60 6 59 6 58Z" fill="#8fe0c0" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="50" r="3" fill="#4fa88a"/><circle cx="26" cy="44" r="2.4" fill="#4fa88a"/><circle cx="36" cy="50" r="3.4" fill="#4fa88a"/><circle cx="46" cy="46" r="2.2" fill="#4fa88a"/><circle cx="50" cy="54" r="2" fill="#4fa88a"/><circle cx="24" cy="54" r="1.8" fill="#4fa88a"/><path d="M36.0 34.0Q42.5 27.9 41.5 19.0Q35.0 25.1 36.0 34.0Z" fill="#6fdcb0" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M36.0 34.0Q35.8 26.6 29.5 22.7Q29.7 30.1 36.0 34.0Z" fill="#5fcca0" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 50c1-3 3-5 6-6" stroke="#fff" stroke-opacity="0.7" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p27" viewBox="0 0 64 64"><path d="M27 38C27 48 26 55 24 61H40C38 55 37 48 37 38Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="22" ry="11" fill="#ffcf3d" stroke="#2b1710" stroke-width="2.8"/><ellipse cx="32" cy="27.5" rx="16" ry="6.5" fill="none" stroke="#c98f1a" stroke-width="2"/><path d="M28 27.5h8M32 24v7" stroke="#c98f1a" stroke-width="2.4" stroke-linecap="round"/><path d="M15 27c3-4 8-6 13-6" stroke="#fff" stroke-opacity="0.85" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M46 38l9 4l-3 9l-9-4Z" fill="#fff4e6" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><circle cx="47.5" cy="41" r="1.2" fill="#2b1710"/><path d="M43 36l3 4" stroke="#2b1710" stroke-width="1.4"/></symbol>
+<symbol id="p28" viewBox="0 0 64 64"><path d="M26 44C26 52 25 57 23 61H39C37 57 36 52 36 44Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 44V20C20 12 25 7 31 7C37 7 42 12 42 20V28L47 23C49 21 53 22 53 25C53 28 51 30 50 31L43 44Z" fill="#b07a4a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 18l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M28 15l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M34 18l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M22 25l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M28 22l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M34 25l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M25 31l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M31 29l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M37 31l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M28 36l3 -2l3 2l-0 3l-3 2l-3 -2Z" fill="#8a5a34" stroke="#5a3418" stroke-width="1"/><path d="M24 16c1-4 3-6 6-7" stroke="#fff" stroke-opacity="0.6" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p29" viewBox="0 0 64 64"><path d="M8 56C6 36 18 18 32 18C46 18 58 36 56 56C46 60 18 60 8 56Z" fill="#c4b0e8" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M22 38q3 3 6 0M36 38q3 3 6 0" stroke="#2b1710" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="27" y="45" width="3" height="7" rx="1" fill="#2b1710" opacity=".75"/><rect x="34" y="45" width="3" height="7" rx="1" fill="#2b1710" opacity=".75"/><path d="M15 34c3-7 8-10 13-11" stroke="#fff" stroke-opacity="0.75" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="#e8dcff" stroke="#2b1710" stroke-width="1.2" opacity=".85"/><circle cx="48" cy="8" r="2.2" fill="#e8dcff" stroke="#2b1710" stroke-width="1.2" opacity=".85"/><circle cx="56" cy="16" r="1.4" fill="#e8dcff" stroke="#2b1710" stroke-width="1.2" opacity=".85"/></symbol>
+<symbol id="sp1" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 55C32 50 32 47 32 44" fill="none" stroke="#2b1710" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 55C32 50 32 47 32 44" fill="none" stroke="#5fbf4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 45.0Q29.6 40.2 24.2 40.5Q26.6 45.3 32.0 45.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32.0 45.0Q37.4 45.3 39.8 40.5Q34.4 40.2 32.0 45.0Z" fill="#7fdc6a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="sp2" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 56C32 46 31 38 32 28" fill="none" stroke="#2b1710" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 56C32 46 31 38 32 28" fill="none" stroke="#5fbf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 48.0Q28.3 42.4 21.6 42.0Q25.3 47.6 32.0 48.0Z" fill="#6fcf5a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32.0 42.0Q38.7 41.6 42.4 36.0Q35.7 36.4 32.0 42.0Z" fill="#7fdc6a" stroke="#2b1710" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 18C37 20 38 26 32 30C26 26 27 20 32 18Z" fill="var(--pc,#ffd23f)" stroke="#2b1710" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="fs1" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#7a5a44" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 56v-4a3 3 0 0 1 6 0v4ZM35 56v-6a3.5 3.5 0 0 1 7 0v6Z" fill="#f4e6d0" stroke="#2b1710" stroke-width="1.8"/></symbol>
+<symbol id="fs2" viewBox="0 0 64 64"><path d="M10 60C14 52 50 52 54 60Z" fill="#7a5a44" stroke="#2b1710" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 56V44h6v12Z" fill="#fbe8cf" stroke="#2b1710" stroke-width="2"/><path d="M20 45C20 36 26 31 32 31C38 31 44 36 44 45C40 47 24 47 20 45Z" fill="var(--pc,#d9a05a)" stroke="#2b1710" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="clump" viewBox="0 0 64 64"><path d="M10 50L18 26L30 20L36 34L28 54Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M24 52L30 14L44 8L54 24L48 50Z" fill="var(--c1,#ffd9ef)" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M30 14L40 26L48 50M40 26L54 24" stroke="#2b1710" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 14L40 26L28 52Z" fill="#fff" fill-opacity=".45"/><path d="M40 52L46 36L56 38L58 54Z" fill="var(--c2,#ff9ad5)" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M33 18L36 26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 64 64"><path d="M8 56C12 46 52 46 56 56Z" fill="#8a5a3a" stroke="#2b1710" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 50C32 40 31 32 32 24" fill="none" stroke="#2b1710" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 50C32 40 31 32 32 24" fill="none" stroke="#5fbf4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 30C24 30 14 26 12 16C22 14 30 20 32 30Z" fill="#7fdc6a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 26C38 24 48 18 50 8C40 8 33 16 32 26Z" fill="#5fcf5a" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 18c3 0 6 2 8 4" stroke="#fff" stroke-opacity="0.7" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-rows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="10" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="16" width="18" height="4" rx="1.5" fill="currentColor"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="18" height="8" rx="2" fill="currentColor"/></symbol>
 </svg>
 
 <div id="app">
@@ -360,12 +526,13 @@ html.sh #news{display:none}
     <div id="hint">Tap the cookie</div>
     <div id="toasts" aria-live="polite"></div>
     <div id="buffs"></div>
+    <div class="mgs" id="mgs"><button class="clumpb" id="clumpBtn" hidden aria-label="Sugar clumps"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><circle class="rf" cx="22" cy="22" r="19.5"/></svg><svg class="cs" aria-hidden="true"><use href="#clump"/></svg><b id="clumpN">0</b></button><button class="gbtn" id="gardenBtn" hidden aria-label="Open the Garden"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Garden</span></button></div>
     <p id="news"></p>
   </main>
   <aside class="store" aria-label="Shop">
     <div class="mark">Cookie Cosmos</div>
-    <div class="seg" role="group" aria-label="How many to buy"><button data-n="1" aria-pressed="true">×1</button><button data-n="10" aria-pressed="false">×10</button><button data-n="100" aria-pressed="false">×100</button></div>
-    <div class="lab ulab"><span>Upgrades</span><span id="upN"></span></div>
+    <div class="sbar"><button class="cmpb" id="cmpBtn" aria-pressed="false" aria-label="Compact building list" title="Compact building list"><svg><use href="#i-rows"/></svg></button><div class="seg" role="group" aria-label="How many to buy"><button data-n="1" aria-pressed="true">×1</button><button data-n="10" aria-pressed="false">×10</button><button data-n="100" aria-pressed="false">×100</button></div></div>
+    <div class="lab ulab"><span>Upgrades</span><span class="ur"><button class="ball" id="buyAll" hidden>Buy all</button><span id="upN"></span></span></div>
     <div id="ups"></div>
     <div class="lab blab"><span>Buildings</span></div>
     <div id="blds"></div>
@@ -373,6 +540,7 @@ html.sh #news{display:none}
 </div>
 <div id="tip" role="tooltip"></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Bakery menu"><div class="sheet" id="sheet"></div></div>
+<div id="garden" hidden role="dialog" aria-modal="true" aria-label="Garden"><div class="gwrap"><header class="ghead"><div class="gtitle"><svg aria-hidden="true"><use href="#i-sprout"/></svg><div><h2>Garden</h2><small id="gSub"></small></div></div><div class="gtick"><span id="gTickT"></span><span class="gbar"><i id="gTickF"></i></span></div><button class="x" id="gClose" aria-label="Close the Garden"><svg><use href="#i-x"/></svg></button></header><div class="gmain"><section class="gplotw" aria-label="Plot"><div class="gplot" id="gPlot"></div><p class="gmsg" id="gMsg" aria-live="polite"></p></section><div class="ginfo" id="gInfo"></div><section class="gside"><h3>Seeds <small id="gSeedN"></small></h3><div class="gseeds" id="gSeeds"></div><h3>Tools</h3><div class="gtools" id="gTools"></div><h3>Soil</h3><div class="gsoils" id="gSoils"></div><h3>Garden effects</h3><div class="geffs" id="gEffs"></div></section></div></div></div>
 
 <script>
 {
@@ -399,7 +567,7 @@ const B=[
  ['Whisk','whisk','whisks',15,.1,'#86d6cb','An enchanted whisk that stirs dough all by itself.'],
  ['Baker','baker','bakers',120,1,'#ffa676','A cheerful baker who kneads from dawn till dusk. Bakers learn specialties that boost your other buildings.'],
  ['Bakery','bakery','bakeries',1400,9,'#ffd66e','A corner bakery with a line out the door.'],
- ['Cocoa grove','cocoa grove','cocoa groves',16e3,55,'#a7dc80','Trees that grow chocolate chips, pre-sorted by size.'],
+ ['Cocoa farm','cocoa farm','cocoa farms',16e3,55,'#a7dc80','Rows of cocoa trees that grow chocolate chips, pre-sorted by size. Level it up with sugar clumps to open the Garden.'],
  ['Windmill','windmill','windmills',19e4,320,'#94c8ff','Grinds fields of golden wheat into the finest flour.'],
  ['Factory','factory','factories',22e5,1800,'#c8b2ff','Conveyor belts, steam whistles and a lot of cookies.'],
  ['Zeppelin','zeppelin','zeppelins',28e6,1e4,'#ffa3c0','Airdrops warm cookies over sleepy towns.'],
@@ -527,6 +695,17 @@ addA('gr2','Guild of a thousand aprons','Teach your bakers 24 specialties in one
 addA('sy1','Everything is connected','Own 15 building synergies in one universe.','spark','#ffb8f0',()=>SYN.filter((x,k)=>upSet.has('y'+k)).length>=15);
 addA('wh0','Stir crazy','Buy Thousand whisks.','b0','#86d6cb',()=>upSet.has('w0'));
 addA('st4','Seeing red','Catch a red star cookie.','star-r','#ff6b7a',()=>S.reds>=1);
+addA('lp0','Sweet tooth','Harvest a sugar clump.','clump','#ff9ad5',()=>S.lumpsAll>=1);
+addA('lp1','Clump collector','Collect 10 sugar clumps.','clump','#ffd9ef',()=>S.lumpsAll>=10);
+addA('lp2','Crystal palace','Collect 100 sugar clumps.','clump','#d3f8ff',()=>S.lumpsAll>=100);
+addA('lv0','Level up','Level up a building with sugar clumps.','clump','#ffd157',()=>S.lvl.some(x=>x>=1));
+addA('lv1','Top of the class','Get a building to level 10.','clump','#ff9c52',()=>S.lvl.some(x=>x>=10));
+addA('gd0','Green thumb','Plant your first seed.','i-sprout','#a7dc80',()=>S.garden.planted>=1);
+addA('gd1','Seed library','Find 10 kinds of seed.','i-sprout','#7fd99a',()=>S.garden.seeds.length>=10);
+addA('gd2','Master gardener','Find every kind of seed.','i-sprout','#ffd157',()=>S.garden.seeds.length>=PLANTS.length);
+addA('gd3','Weed whacker','Pull out 50 weeds.','p20','#c8cc8a',()=>S.garden.weeds>=50);
+addA('gd4','Bumper crop','Harvest 100 mature plants.','p8','#ff9db3',()=>S.garden.harv>=100);
+addA('gd5','Fresh soil','Start your garden over for sugar clumps.','i-sprout','#c98b5a',()=>S.garden.resets>=1);
 addA('fn4','Perfect storm','Click the cookie while Sugar rush and a click storm are both running.','spark','#ff9c52',()=>flags.combo);
 
 const NEWS=[
@@ -539,7 +718,8 @@ const NEWS=[
  [1,'Fire department confirms: that is just the smell of cookies.'],
  [2,'Line outside your bakery is now visible from the next town.'],
  [2,'Food critic gives your cookies an alarming number of stars.'],
- [3,'Cocoa groves bloom early. Bees report a sugar high.'],
+ [3,'Cocoa farms bloom early. Bees report a sugar high.'],
+ [3,'Cocoa farmers spotted whispering to their seedlings. The seedlings whisper back.'],
  [3,'Scientists find chocolate chips grow faster when complimented.'],
  [3,'Bakers spotted picking cocoa pods. They call it research.'],
  [4,'Windmills spin so fast the wind files a complaint.'],
@@ -635,8 +815,97 @@ const NEWS=[
  [49,"The first cookie ever clicked releases a statement: \"Thanks for clicking.\""],
 ];
 
+/* ---------- sugar clumps & garden: data ---------- */
+const HOUR=36e5,CL_MAT=20*HOUR,CL_RIPE=23*HOUR,CL_FALL=24*HOUR,CL_UNLOCK=1e9;
+const CLT=[['Sugar clump','#ffd9ef','#ff9ad5',''],['Twin clump','#e6dcff','#a98cff','It split in two while growing, so it may give 2.'],['Caramel clump','#ffd0a0','#d9843a','Sticky and amber. It gives 1 to 3.'],['Golden clump','#ffe08a','#ffb82e','Very rare. It gives 2 to 7, plus a sugar blessing.']];
+const SOILS=[
+ {k:'dirt',n:'Garden soil',tick:5,eff:1,weed:1,mut:1,req:0,d:'Plain, dependable soil. The garden ticks every 5 minutes.'},
+ {k:'compost',n:'Compost',tick:3,eff:.75,weed:1.2,mut:1,req:50,d:'Ticks every 3 minutes, but plant effects are 25% weaker and weeds show up 20% more often.'},
+ {k:'clay',n:'Clay',tick:15,eff:1.25,weed:1,mut:1,req:100,d:'Ticks every 15 minutes, but plant effects are 25% stronger.'},
+ {k:'pebbles',n:'Pebbles',tick:5,eff:.25,weed:.1,mut:1,req:200,d:'Plant effects are 75% weaker and weeds 90% rarer. Mature plants that wither have a 35% chance to leave their seed.'},
+ {k:'chips',n:'Wood chips',tick:5,eff:.25,weed:.1,mut:3,req:300,d:'Plant effects are 75% weaker and weeds 90% rarer, but plants spread and cross-breed 3 times as often.'}
+];
+const PLANTS=[
+ {k:'moonwheat',n:'Moonwheat',t:'crop',c:'#ece6ff',cost:1,cm:30,at:7,ar:2,mat:35,e:{prod:1},q:'Grown by moonlight and ground into the softest flour.'},
+ {k:'tapcorn',n:'Tapcorn',t:'crop',c:'#ffd23f',cost:5,cm:100,at:6,ar:2,mat:20,e:{click:2},q:'Each kernel pops when you tap nearby.'},
+ {k:'kneadrice',n:'Kneadrice',t:'crop',c:'#fff4d6',cost:15,cm:250,at:.4,ar:.7,mat:55,e:{bakers:3},q:'Bakers swear it kneads itself.'},
+ {k:'starmillet',n:'Starmillet',t:'crop',c:'#ffcf5a',cost:15,cm:1500,at:2,ar:1.5,mat:40,e:{starGain:1,starDur:.1},q:'Every grain is a tiny shooting star.'},
+ {k:'luckleaf',n:'Luckleaf',t:'crop',c:'#5fcf6a',cost:25,cm:77777,at:1,ar:1.5,mat:35,e:{starFreq:1},q:'Three leaves, and every one of them lucky.'},
+ {k:'gildleaf',n:'Gilded luckleaf',t:'crop',c:'#ffcf3d',cost:125,cm:7.77e11,at:4,ar:12,mat:50,e:{starFreq:3},q:'Four golden leaves. Finding one is the lucky part.'},
+ {k:'glimmerbell',n:'Glimmerbell',t:'crop',c:'#8fe3ff',cost:60,cm:777777,at:5,ar:6,mat:70,e:{starGain:1,starFreq:1},q:'Rings softly whenever a star cookie is near.'},
+ {k:'oldroot',n:'Oldroot',t:'crop',c:'#9a6a44',cost:180,cm:1e8,at:.3,ar:.5,mat:90,imm:1,e:{bakers:1},aura:{age:1.03},q:'Older than the bakery. Possibly older than the oven.'},
+ {k:'crumbleberry',n:'Crumbleberry',t:'crop',c:'#d9954c',cost:45,cm:1e8,at:1,ar:1,mat:50,e:{prod:1},h:{bank:.03,min:30},q:'Berries that taste exactly like warm cookies.'},
+ {k:'fudgetuber',n:'Fudge tuber',t:'crop',c:'#7a4426',cost:15,cm:1e5,at:4,ar:0,mat:25,e:{prod:1},h:{bank:.03,min:3},q:'Dig it up, slice it, call it brownies.'},
+ {k:'vanillatuber',n:'Vanilla tuber',t:'crop',c:'#f4e2b8',cost:15,cm:1e5,at:4,ar:0,mat:25,e:{starGain:1},h:{bank:.03,min:3},q:'Smells like the inside of a bakery.'},
+ {k:'marigold',n:'Medal marigold',t:'crop',c:'#ff9c2e',cost:20,cm:1e6,at:2,ar:2,mat:60,e:{trophy:.2},q:'It wins every flower show it enters.'},
+ {k:'cometrose',n:'Comet rose',t:'crop',c:'#ff5f8a',cost:15,cm:242424,at:1,ar:1.5,mat:30,e:{redFreq:1},q:'Blooms with a tail, as if it is in a hurry.'},
+ {k:'crocus',n:'Caretaker crocus',t:'crop',c:'#a87cff',cost:40,cm:1e9,at:.5,ar:2,mat:60,e:{prod:-2},aura:{eff:1.2},q:'Fusses over every plant around it.'},
+ {k:'willow',n:'Sleepy willow',t:'crop',c:'#5faf4a',cost:90,cm:1e5,at:.05,ar:.1,mat:30,e:{prod:3,click:-5,starFreq:-10},q:'Makes the whole bakery feel like a nap.'},
+ {k:'radish',n:'Royal radish',t:'crop',c:'#ef4f6a',cost:90,cm:1e9,at:1,ar:.4,mat:80,e:{starDur:.3,prod:-2},h:{bank:.04,min:60},q:'Insists on being harvested with a bow.'},
+ {k:'clumpbeet',n:'Clumpbeet',t:'crop',c:'#b8306a',cost:120,cm:1e12,at:.04,ar:.08,mat:85,e:{prod:-10},aura:{eff:.8},h:{clump:1},q:'Takes days to ripen, with a sugar clump growing inside.'},
+ {k:'yam',n:'Baron yam',t:'crop',c:'#d9844a',cost:480,cm:1e12,at:.4,ar:.1,mat:95,h:{bank:.08,min:120},q:'Old money. Very old soil.'},
+ {k:'hedgewort',n:'Hedgewort',t:'crop',c:'#3faf5a',cost:90,cm:1e14,at:.5,ar:0,mat:40,aura:{block:2},q:'Keeps the garden tidy. Weeds do not dare.'},
+ {k:'aster',n:'Eternal aster',t:'crop',c:'#f4eaff',cost:180,cm:1e20,at:.3,ar:0,mat:75,imm:1,aura:{block:1},q:'Blooms forever and keeps weeds away from its neighbors.'},
+ {k:'pestweed',n:'Pestweed',t:'weed',c:'#9aa05a',cost:1,cm:10,at:10,ar:6,mat:50,h:{spore:.2},q:'Nobody planted it. It does not care.'},
+ {k:'crumbcap',n:'Crumbcap',t:'fungus',c:'#d9a05a',cost:1,cm:99,at:.3,ar:3,mat:65,h:{bank:.01,min:1,burst:1},q:'Bursts into crumbs when picked.'},
+ {k:'puffbun',n:'Puffbun',t:'fungus',c:'#e8a84a',cost:5,cm:999999,at:1,ar:2,mat:85,h:{bank:.03,min:5,burst:1},q:'A fungus that rises like dough and pops like a bun.'},
+ {k:'rustmold',n:'Rust mold',t:'fungus',c:'#c8642a',cost:20,cm:9999,at:8,ar:12,mat:70,e:{prod:-1},q:'Orange fuzz that spreads to its friends.'},
+ {k:'frostmildew',n:'Frost mildew',t:'fungus',c:'#cfe8ff',cost:20,cm:9999,at:8,ar:12,mat:70,e:{prod:1},q:'Keeps the soil cool and the cookies crisp.'},
+ {k:'sharpmoss',n:'Sharpmoss',t:'fungus',c:'#4faf5a',cost:50,cm:1e6,at:4,ar:5,mat:65,e:{shower:3},q:'Pointy enough to snag falling cookies.'},
+ {k:'mintrot',n:'Mint rot',t:'fungus',c:'#8fe0c0',cost:60,cm:1e6,at:12,ar:13,mat:60,e:{starDur:.5,starFreq:1,shower:1},q:'Rotten, but in a refreshing way.'},
+ {k:'thriftcap',n:'Thriftcap',t:'fungus',c:'#ffcf3d',cost:40,cm:1e5,at:6,ar:16,mat:40,e:{bldCost:.2},q:'Haggles with every builder in town.'},
+ {k:'mittmorel',n:'Mittmorel',t:'fungus',c:'#b07a4a',cost:30,cm:1e4,at:3,ar:18,mat:80,e:{click:4,whisks:1,prod:-1},q:'Grows in the shape of an oven mitt. Nobody knows why.'},
+ {k:'stillpuff',n:'Stillpuff',t:'fungus',c:'#c4b0e8',cost:120,cm:987654321,at:1,ar:1.5,mat:35,aura:{age:.5,eff:.5},q:'Everything near it slows down for a nap.'}
+];
+const PK={};PLANTS.forEach((p,i)=>{p.i=i;PK[p.k]=p});
+const MUTS=[
+ [{moonwheat:2},0,0,[['moonwheat',.2],['tapcorn',.05],['crumbleberry',.001]]],
+ [{moonwheat:1,tapcorn:1},0,0,[['kneadrice',.01]]],
+ [{tapcorn:2},0,0,[['tapcorn',.1],['moonwheat',.05]]],
+ [{kneadrice:1,tapcorn:1},0,0,[['starmillet',.03]]],
+ [{kneadrice:2},0,0,[['tapcorn',.02]]],
+ [{moonwheat:1,starmillet:1},0,0,[['luckleaf',.03],['gildleaf',.0007]]],
+ [{luckleaf:1,starmillet:1},0,0,[['glimmerbell',.02]]],
+ [{luckleaf:2},0,{luckleaf:4},[['luckleaf',.007],['gildleaf',.0007]]],
+ [{luckleaf:4},0,0,[['gildleaf',.0007]]],
+ [{glimmerbell:1,kneadrice:1},0,0,[['oldroot',.01]]],
+ [{moonwheat:1},{rustmold:1},0,[['fudgetuber',.1]]],
+ [{fudgetuber:1},{frostmildew:1},0,[['vanillatuber',.1]]],
+ [{frostmildew:1},0,{rustmold:1},[['rustmold',.5]]],
+ [{rustmold:1},0,{frostmildew:1},[['frostmildew',.5]]],
+ [{pestweed:1},0,{pestweed:3},[['pestweed',.15]]],
+ [{glimmerbell:1,vanillatuber:1},0,0,[['marigold',.01]]],
+ [{glimmerbell:1,marigold:1},0,0,[['cometrose',.05]]],
+ [{cometrose:2},0,0,[['cometrose',.005]]],
+ [{marigold:2},0,0,[['crocus',.05]]],
+ [{fudgetuber:1,sharpmoss:1},0,0,[['willow',.005]]],
+ [{mintrot:1,rustmold:1},0,0,[['sharpmoss',.1]]],
+ [{sharpmoss:1},0,{sharpmoss:1},[['sharpmoss',.05]]],
+ [{fudgetuber:1,crumbleberry:1},0,0,[['radish',.01]]],
+ [{radish:8},0,0,[['clumpbeet',.001]]],
+ [{radish:2},0,0,[['yam',.001]]],
+ [{crumbcap:1},0,{crumbcap:1},[['crumbcap',.07]]],
+ [{crumbcap:1,tapcorn:1},0,0,[['mittmorel',.02]]],
+ [{crumbcap:1,glimmerbell:1},0,0,[['thriftcap',.04]]],
+ [{crumbcap:2},0,0,[['puffbun',.005]]],
+ [{puffbun:1},0,{puffbun:1},[['puffbun',.07]]],
+ [{puffbun:2},0,0,[['crumbcap',.005]]],
+ [{frostmildew:1,luckleaf:1},0,0,[['mintrot',.05]]],
+ [{moonwheat:1,vanillatuber:1},0,0,[['hedgewort',.002]]],
+ [{hedgewort:3,oldroot:3},0,0,[['aster',.002]]],
+ [{oldroot:1,crumbcap:1},0,0,[['stillpuff',.002]]]
+];
+const RULES=MUTS.map(([m,a,x,out])=>({m:Object.entries(m).map(([k,n])=>[PK[k].i,n]),a:Object.entries(a||{}).map(([k,n])=>[PK[k].i,n]),x:Object.entries(x||{}).map(([k,n])=>[PK[k].i,n]),out:out.map(([k,c])=>[PK[k].i,c])}));
+const EFF={prod:['Production',1],click:['Clicking',1],bakers:['Bakers',1],whisks:['Whisks',1],starGain:['Star cookie payouts',1],starFreq:['Star cookie frequency',1],starDur:['Star cookie effect length',1],trophy:['Trophy bonus',1],bldCost:['Building prices',-1],redFreq:['Red star cookie chance',1],shower:['Cookie shower drops',1]};
+function GZ(){const z={};for(const k in EFF)z[k]=0;return z}
+let GE=GZ();
+const GDIM=[[0,0],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4],[5,5],[6,5],[6,6]];
+const NB=Array.from({length:36},(_,i)=>{const x=i%6,y=i/6|0,o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<6&&Y>=0&&Y<6)o.push(Y*6+X)}return o});
+function gDef(){return{plot:Array.from({length:36},()=>[0,0]),soil:0,soilT:0,next:0,frozen:false,seeds:['moonwheat'],harv:0,weeds:0,planted:0,resets:0,seen:false}}
+let legFitK='',legFitM=0,gOpen=false,gSel=-1,gFocus=-1,gHover=-1,gConfirm='',gConfirmT=0,gTiles=[],gSeedEls=[],gMsgT=0,gSig='',secT=0,upOk=-1,clumpKey='',legTxt='';
+
 /* ---------- state & economy ---------- */
-const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false});
+const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef()});
 let S=DEF(), upSet=new Set(), achSet=new Set(), M=null;
 let buffs={};
 const flags={drum:false,quick:false,shower:false,combo:false};
@@ -654,7 +923,8 @@ function effects(){
       case 'g':E.tier[1]*=2;E.bakers.push(u.b);break;
       case 'y':E.syn.push(u);break;
     }}
-  E.glob=E.flav*(1+S.ach.length*.01)*(1+S.heir*.02);
+  E.glob=E.flav*(1+S.ach.length*.01*(1+GE.trophy/100))*(1+S.heir*.02)*Math.max(.05,1+GE.prod/100);
+  E.gw=Math.max(0,1+GE.whisks/100);E.gb=Math.max(0,1+GE.bakers/100);E.gclick=Math.max(.05,1+GE.click/100);
   return E;
 }
 function prod(E,owned){
@@ -663,10 +933,10 @@ function prod(E,owned){
   for(const y of E.syn){bonus[y.a]+=.05*owned[y.bb];bonus[y.bb]+=.001*owned[y.a]}
   let non=0;for(let i=1;i<n;i++)non+=owned[i];
   const add=E.fing*E.fingMul*non,per=new Array(n),cpsB=new Array(n);let raw=0;
-  for(let i=0;i<n;i++){per[i]=(B[i].cps*E.tier[i]+(i===0?add:0))*(1+bonus[i])*E.glob;cpsB[i]=per[i]*owned[i];raw+=cpsB[i]}
+  for(let i=0;i<n;i++){per[i]=(B[i].cps*E.tier[i]+(i===0?add:0))*(1+bonus[i])*E.glob*(1+(S.lvl[i]||0)*.01)*(i===0?E.gw:i===1?E.gb:1);cpsB[i]=per[i]*owned[i];raw+=cpsB[i]}
   return{per,cpsB,raw,bonus,add};
 }
-function recalc(){const E=effects();M=Object.assign(E,prod(E,S.owned));M.clickBase=E.click+M.add}
+function recalc(){gEffects();const E=effects();M=Object.assign(E,prod(E,S.owned));M.clickBase=E.click+M.add}
 function marginal(i,n){const o=S.owned.slice();o[i]+=n;return prod(M,o).raw-M.raw}
 function produce(sec,rm){if(!(M.raw>0))return;const m=(rm===undefined?(buffs.rush?buffs.rush.mult:1):rm)*sec;earn(M.raw*m);for(let i=0;i<B.length;i++)if(M.cpsB[i])S.made[i]+=M.cpsB[i]*m}
 const per=i=>M.per[i];
@@ -674,8 +944,8 @@ const pctTxt=p=>p<=0?'0%':p<.1?'<0.1%':p<10?p.toFixed(1)+'%':Math.round(p).toLoc
 const cpsNow=()=>M.raw*(buffs.rush?buffs.rush.mult:1);
 const rushM=()=>buffs.rush?buffs.rush.mult:1;
 const clickBuffM=()=>(buffs.storm?buffs.storm.mult:1)*(buffs.crim?buffs.crim.mult:1);
-const clickPower=()=>(M.clickBase+M.clickPct*M.raw)*rushM()*clickBuffM();
-const costOf=(i,n=1)=>Math.ceil(B[i].cost*Math.pow(1.15,S.owned[i])*(Math.pow(1.15,n)-1)/.15);
+const clickPower=()=>(M.clickBase+M.clickPct*M.raw)*M.gclick*rushM()*clickBuffM();
+const costOf=(i,n=1)=>Math.ceil(B[i].cost*Math.pow(1.15,S.owned[i])*(Math.pow(1.15,n)-1)/.15*(1-Math.min(50,GE.bldCost)/100));
 const earn=n=>{S.cookies+=n;S.baked+=n;S.lifetime+=n};
 const highest=()=>{for(let i=B.length-1;i>=0;i--)if(S.owned[i]>0)return i;return -1};
 const known=i=>i===0||S.owned[i]>0||S.lifetime>=B[i].cost*.5;
@@ -696,11 +966,19 @@ function sanitize(o){
   d.ups=[...new Set(Array.isArray(o.ups)?o.ups.filter(x=>typeof x==='string'&&UID[x]):[])];
   d.ach=[...new Set(Array.isArray(o.ach)?o.ach.filter(x=>typeof x==='string'&&AID[x]):[])];
   d.made=B.map((_,i)=>{const v=+(Array.isArray(o.made)?o.made[i]:0);return isFinite(v)&&v>0?v:0});
+  d.lvl=B.map((_,i)=>Math.max(0,Math.floor(+(Array.isArray(o.lvl)?o.lvl[i]:0)||0)));
+  for(const k of ['lumps','lumpsAll','lumpT','bless'])if(!isFinite(d[k])||d[k]<0)d[k]=0;d.lumps=Math.floor(d.lumps);d.lumpsAll=Math.floor(d.lumpsAll);if(![0,1,2,3].includes(d.lumpType))d.lumpType=0;
+  d.garden=gSan(o.garden);
   if(![1,10,100].includes(d.buy))d.buy=1;
   if(!isFinite(d.vol))d.vol=.8;d.vol=clamp(d.vol,0,1);
   d.cpsBest=Math.floor(d.cpsBest);if(!isFinite(d.ui))d.ui=1;d.ui=Math.round(clamp(d.ui,.8,1.3)*10)/10;
   return d;
 }
+function gSan(o){const d=gDef();if(!o||typeof o!=='object')return d;
+  if(Array.isArray(o.plot)&&o.plot.length===36)d.plot=o.plot.map(t=>{const id=Math.floor(+(t&&t[0])||0),age=+(t&&t[1])||0;return id>=1&&id<=PLANTS.length&&isFinite(age)?[id,clamp(age,0,100)]:[0,0]});
+  if([0,1,2,3,4].includes(o.soil))d.soil=o.soil;for(const k of ['soilT','next','harv','weeds','planted','resets'])if(isFinite(o[k])&&o[k]>=0)d[k]=+o[k];
+  d.frozen=!!o.frozen;d.seen=!!o.seen;if(Array.isArray(o.seeds))d.seeds=[...new Set(['moonwheat',...o.seeds.filter(k=>typeof k==='string'&&PK[k])])];
+  return d}
 function parse(j){try{return sanitize(JSON.parse(j))}catch(e){return null}}
 const NAMEKEY='cookiecosmos:';
 const storeOK=(()=>{try{localStorage.setItem(KEY+':t','1');const ok=localStorage.getItem(KEY+':t')==='1';localStorage.removeItem(KEY+':t');return ok}catch(e){return false}})();
@@ -835,6 +1113,9 @@ const Sfx=(()=>{
     ach(){play(t=>{const b=bus(0,.45);brass(b,mf(67),t,.12,.08);brass(b,mf(72),t+.11,.12,.08);brass(b,mf(76),t+.22,.12,.08);[72,76,79,84].forEach(m=>brass(b,mf(m),t+.34,.75,.05));bell(b,mf(96),t+.34,.05,1.2,3.5,1.5);bell(b,mf(100),t+.42,.04,1.2,3.5,1.5)})},
     pop(n){play(t=>{const b=bus(0,.2),f=mf(72+PENT[n%5]+12*Math.min(2,Math.floor(n/5)));tone(b,f*.7,t,.08,'sine',.2,f*1.6);noise(b,t,.01,'highpass',4000,.7,.08)})},
     coins(){play(t=>coins(bus(0,.45),t,18))},
+    clump(){play(t=>{const b=bus(0,.6);[84,88,91,96,100].forEach((m,q)=>bell(b,mf(m),t+q*.05,.07,1.4,2.76,1.2));noise(b,t,.25,'highpass',6000,.6,.03,9000)})},
+    plant(){play(t=>{const b=bus(0,.15);noise(b,t,.07,'lowpass',700,.8,.22);tone(b,200,t,.09,'sine',.2,110);bell(b,mf(84),t+.03,.035,.25,2,.6)})},
+    harvest(){play(t=>{const b=bus(0,.3);noise(b,t,.04,'bandpass',3400,1.4,.14);tone(b,mf(76),t+.02,.1,'triangle',.07,mf(88));bell(b,mf(91),t+.06,.04,.35,2,1)})},
     buffEnd(){play(t=>{const b=bus(0,.5);bell(b,mf(79),t,.06,.8,3.5,1.2);bell(b,mf(74),t+.12,.05,.9,3.5,1.2)})},
     whoosh(){play(t=>{const b=bus(0,.4),s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;f.type='bandpass';f.Q.value=1.6;f.frequency.setValueAtTime(150,t);f.frequency.exponentialRampToValueAtTime(6000,t+1.1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+1.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);s.connect(f);f.connect(g);g.connect(b);s.start(t);s.stop(t+1.3);
       const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(700,t+1.1);og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.09,t+1.05);og.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(og);og.connect(b);o.start(t);o.stop(t+1.25)})},
@@ -1033,12 +1314,13 @@ function buyU(id){
   if(S.cookies<u.cost){Sfx.deny();return}
   S.cookies-=u.cost;S.ups.push(id);upSet.add(id);recalc();Sfx.up();hideTip();updUps(true);updStore(true);cloudMark();
 }
-const nextStar=()=>R_(55,150)/M.sf;
+const nextStar=()=>R_(55,150)/(M.sf*Math.max(.1,1+GE.starFreq/100)*(S.bless>Date.now()?1.1:1));
+const sdx=()=>M.sd*Math.max(.1,1+GE.starDur/100);
 function spawnStar(force){
   let x,y,tries=0;
   const y0=BAND+starR+52,y1=Math.max(y0+10,H-(W<520?80:150));
   do{x=R_(48,W-48);y=R_(y0,y1);tries++}while(tries<30&&Math.hypot(x-CX,y-CY)<R+starR+8);
-  const red=force===true||(force===undefined&&S.starsAll>0&&Math.random()<.04);
+  const red=force===true||(force===undefined&&S.starsAll>0&&Math.random()<.04*Math.max(0,1+GE.redFreq/100));
   stars.push({x,y,bx:x,by:y,age:0,life:13*M.sl,ph:R_(0,TAU),rot:0,a:0,sp:0,tw:1.4,red});
   Sfx.starOn(x/W*2-1,red);
   if(red&&!S.seenRed){S.seenRed=true;toast('A red star cookie!','They are rare. Catch it for clicks ×777.','star-r','#ff6b7a')}
@@ -1049,25 +1331,26 @@ function hitStar(i){
   const s=stars[i];stars.splice(i,1);
   S.stars++;S.starsAll++;if(s.age<1.2)flags.quick=true;
   sparks(s.x,s.y,28,s.red?GL.red:GL.gold,1.6);ring(s.x,s.y,10,95,s.red?'255,120,130':'255,214,120');const px=s.x/W*2-1;Sfx.starHit(px);buzz(20);
-  if(s.red){S.reds++;const d=Math.round(12*M.sd);addBuff('crim',d,777);sparks(s.x,s.y,40,GL.red,2.2);Sfx.effect('crimson',px);toast('Crimson storm!',`Clicks ×777 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`,'star-r','#ff6b7a');cloudMark();return}
+  if(s.red){S.reds++;const d=Math.round(12*sdx());addBuff('crim',d,777);sparks(s.x,s.y,40,GL.red,2.2);Sfx.effect('crimson',px);toast('Crimson storm!',`Clicks ×777 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`,'star-r','#ff6b7a');cloudMark();return}
   const r=Math.random();let title,sub;
-  if(r<.4){const d=Math.round(60*M.sd);addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
-  else if(r<.76){const v=Math.max(Math.min(S.cookies*.15,M.raw*900),M.raw*60)+13;earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
-  else if(r<.88){const d=Math.round(12*M.sd);addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
+  if(r<.4){const d=Math.round(60*sdx());addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
+  else if(r<.76){const v=(Math.max(Math.min(S.cookies*.15,M.raw*900),M.raw*60)+13)*Math.max(0,1+GE.starGain/100);earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
+  else if(r<.88){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
   else{startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
   toast(title,sub,'star','#ffd157');cloudMark();
 }
 function startShower(){shower={t:0,dur:6.5,n:0,max:26,caught:0,sum:0}}
 function catchDrop(i){
-  const d=drops[i];drops.splice(i,1);const v=Math.max(M.raw*rushM()*8,clickPower()*4,8);earn(v);
+  const d=drops[i];drops.splice(i,1);const v=Math.max(M.raw*rushM()*8,clickPower()*4,8)*Math.max(0,1+(GE.starGain+GE.shower)/100);earn(v);
   if(shower){shower.caught++;shower.sum+=v}
   crumbs(d.x,d.y,5);ftxt(d.x,d.y-6,'+'+fmtS(v),22,'#ffe39b');Sfx.pop(shower?shower.caught:0);buzz(8);
 }
 function doRebake(){const p=heirPending();if(p<1)return;closeModal();rebake={t:0,p,done:false};Sfx.whoosh();hideTip()}
 function performReset(p){
   S.heir+=p;S.rebakes++;S.cookies=0;S.baked=0;S.clicks=0;S.hand=0;S.stars=0;S.owned=B.map(()=>0);S.made=B.map(()=>0);S.ups=[];S.start=Date.now();
+  {const g=S.garden;g.plot=g.plot.map(()=>[0,0]);g.soil=0;g.soilT=0;g.frozen=false;g.next=gOn()?Date.now()+soilMs():0}
   syncSets();buffs={};stars.length=0;drops.length=0;shower=null;RAIN.length=0;recalc();refreshAll();saveLocal();cloudMark(1000);
-  toast('A new universe',`+${fmt(p)} heirloom recipe${p===1?'':'s'}. Production is up ${S.heir*2}% for good.`,'b13','#ffb59a');
+  toast('A new universe',`+${fmtL(p)} heirloom recipe${p===1?'':'s'}. Production is up ${fmtL(S.heir*2)}% for good.`,'b13','#ffb59a');
 }
 function celebrate(){sparks(CX,CY,40,GL.gold,1.8);crumbs(CX,CY,22,1.4);ring(CX,CY,R*.8,R*1.6,'255,214,120');Sfx.coins()}
 
@@ -1165,16 +1448,18 @@ function render(t){
 /* ---------- interface ---------- */
 let rows=[],upKey='',upTiles=[],buffSig='',tipFor=null,tipAnchor=null,lastTip='',mTab=null,rbConfirm=false,lastP=-1,stT=0,lpT=0,lpFired=false;
 function buildStore(){
-  blds.innerHTML=B.map(b=>`<button class="b" data-i="${b.i}" style="--c:${b.color}"><span class="ic"><svg><use href="#b${b.i}"/></svg></span><span class="nm"></span><span class="co"><svg class="ckc"><use href="#ck"/></svg><span class="cv"></span><span class="ea"><span class="ev"></span><span class="ech"> each</span></span></span><span class="ow"></span><span class="pc"></span><span class="sh" hidden><i></i></span></button>`).join('');
-  rows=[...blds.children].map(el=>({el,nm:el.querySelector('.nm'),cv:el.querySelector('.cv'),ea:el.querySelector('.ea'),ev:el.querySelector('.ev'),ow:el.querySelector('.ow'),pc:el.querySelector('.pc'),sh:el.querySelector('.sh'),bar:el.querySelector('.sh i'),st:''}));
+  blds.innerHTML=B.map(b=>`<div class="bw"><button class="b" data-i="${b.i}" style="--c:${b.color}"><span class="ic"><svg><use href="#b${b.i}"/></svg></span><span class="nm"></span><span class="co"><svg class="ckc"><use href="#ck"/></svg><span class="cv"></span><span class="ea"><span class="ev"></span><span class="ech"> each</span></span></span><span class="ow"></span><span class="pc"></span><span class="sh" hidden><i></i></span></button><button class="lv" data-lv="${b.i}" hidden><svg aria-hidden="true"><use href="#clump"/></svg><span></span></button></div>`).join('');
+  rows=[...blds.children].map(w=>({w,el:w.firstElementChild,lv:w.querySelector('.lv'),lvn:w.querySelector('.lv span'),lst:'',nm:w.querySelector('.nm'),cv:w.querySelector('.cv'),ea:w.querySelector('.ea'),ev:w.querySelector('.ev'),ow:w.querySelector('.ow'),pc:w.querySelector('.pc'),sh:w.querySelector('.sh'),bar:w.querySelector('.sh i'),st:''}));
 }
 function updStore(force){
   for(let i=0;i<B.length;i++){
     const r=rows[i];
     const kn=known(i),vis=kn||known(i-1);
-    if(!vis){if(r.st!=='h'){r.st='h';r.el.hidden=true}continue}
+    if(!vis){if(r.st!=='h'){r.st='h';r.w.hidden=true}continue}
+    const lvOn=S.lumpT>0&&S.owned[i]>0,lk=lvOn?`${S.lvl[i]}|${S.lumps>=S.lvl[i]+1}`:'';
+    if(lk!==r.lst){r.lst=lk;r.lv.hidden=!lvOn;if(lvOn){r.lvn.textContent=S.lvl[i];r.lv.classList.toggle('can',S.lumps>=S.lvl[i]+1);r.lv.setAttribute('aria-label',`${B[i].name}, level ${S.lvl[i]}. Level up for ${S.lvl[i]+1} sugar clump${S.lvl[i]?'s':''}.`)}}
     const c=costOf(i,S.buy),ok=S.cookies>=c,pe=kn?per(i):0,shr=M.raw>0&&S.owned[i]?M.cpsB[i]/M.raw*100:0,st=`${kn?1:0}${ok?1:0}|${c}|${S.owned[i]}|${pe}|${S.buy}|${shr.toFixed(1)}`;
-    if(st===r.st&&!force)continue;r.st=st;r.el.hidden=false;
+    if(st===r.st&&!force)continue;r.st=st;r.w.hidden=false;
     r.el.classList.toggle('mys',!kn);r.el.classList.toggle('ok',ok);r.el.classList.toggle('no',!ok);
     r.nm.textContent=kn?B[i].name:'???';r.cv.textContent=fmtS(c);r.ea.hidden=!kn;r.ev.textContent=kn?`+${fmtS(pe,1)}/s`:'';r.ow.textContent=S.owned[i]?fmtS(S.owned[i]):'';
     r.pc.textContent=S.owned[i]?pctTxt(shr):'';r.sh.hidden=!S.owned[i];r.bar.style.width=Math.min(100,shr).toFixed(1)+'%';
@@ -1187,14 +1472,16 @@ function updUps(force){
   const key=av.map(u=>u.id).join(',');
   if(key!==upKey||force){
     upKey=key;
-    ups.innerHTML=av.length?av.map(u=>`<button class="u" data-u="${u.id}" style="--t:${u.tile};${u.vars||''}" aria-label="${esc(u.name)}, ${fmt(u.cost)} cookies"><svg><use href="#${u.icon}"/></svg>${u.badge?`<span class="mini"><svg><use href="#${u.badge}"/></svg></span>`:''}</button>`).join(''):'<p class="empty">New upgrades show up here as your bakery grows.</p>';
+    ups.innerHTML=(av.length?'<button class="uall" aria-label="Buy every upgrade you can afford"><b>Buy all</b><small></small></button>':'')+(av.length?av.map(u=>`<button class="u" data-u="${u.id}" style="--t:${u.tile};${u.vars||''}" aria-label="${esc(u.name)}, ${fmt(u.cost)} cookies"><svg><use href="#${u.icon}"/></svg>${u.badge?`<span class="mini"><svg><use href="#${u.badge}"/></svg></span>`:''}</button>`).join(''):'<p class="empty">New upgrades show up here as your bakery grows.</p>');upOk=-1;
     upTiles=[...ups.querySelectorAll('.u')].map(el=>({el,u:UID[el.dataset.u],ok:null}));
     upN.textContent=av.length?`${av.length} ready`:'';
     if(tipFor&&tipFor.k==='u'&&!tipAnchor.isConnected)hideTip();
   }
-  for(const t of upTiles){const ok=S.cookies>=t.u.cost;if(ok!==t.ok){t.ok=ok;t.el.classList.toggle('ok',ok);t.el.classList.toggle('no',!ok)}}
+  let nOk=0;for(const t of upTiles){const ok=S.cookies>=t.u.cost;if(ok)nOk++;if(ok!==t.ok){t.ok=ok;t.el.classList.toggle('ok',ok);t.el.classList.toggle('no',!ok)}}
+  if(nOk!==upOk){upOk=nOk;buyAllBtn.hidden=!upTiles.length;buyAllBtn.disabled=!nOk;buyAllBtn.textContent=nOk?`Buy all (${nOk})`:'Buy all';const ta=ups.querySelector('.uall');if(ta){ta.disabled=!nOk;ta.querySelector('small').textContent=nOk||''}}
 }
 function tipHTML(f){
+  if(f.k==='lv')return lvTipHTML(f);if(f.k==='clump')return clumpTipHTML(f);
   if(f.k==='b'){
     const i=f.i,b=B[i],c=costOf(i,S.buy),buy=f.card?`<button class="btn gold buy" data-buyb="${i}">Buy ${S.buy}</button>`:'';
     if(!known(i))return `<div class="th"><h4>???</h4><span class="cost">${fmt(c)}</span></div><p>Keep baking to discover this building.</p>${buy}`;
@@ -1212,12 +1499,12 @@ function boostList(i){
   return o;
 }
 let legKey='';
-function legInfo(){const tot=heirTotal(),p=Math.max(0,tot-S.heir),lo=Math.pow(tot,3)*HEIR,hi=Math.pow(tot+1,3)*HEIR;return{tot,p,hi,f:clamp((S.lifetime-lo)/(hi-lo),0,1)}}
+function legInfo(){const tot=heirTotal(),p=Math.max(0,tot-S.heir),lo=Math.pow(tot,3)*HEIR,hi=Math.pow(tot+1,3)*HEIR;return{tot,p,hi,f:hi>lo?clamp((S.lifetime-lo)/(hi-lo),0,1):1}}
 function updLegacy(){
   const L=legInfo(),key=(L.f*1000|0)+'|'+L.p;if(key===legKey)return;legKey=key;
   legFill.style.width=(L.f*100).toFixed(1)+'%';legPct.textContent=Math.floor(L.f*100)+'%';
-  legGain.hidden=L.p<1;legGain.textContent='+'+fmtS(L.p);legPct.hidden=L.p>=1&&isNW();btnLeg.classList.toggle('ready',L.p>=1);
-  btnLeg.setAttribute('aria-label',L.p>=1?`Legacy: rebake now for ${fmt(L.p)} heirloom recipe${L.p===1?'':'s'}`:`Legacy: ${Math.floor(L.f*100)}% of the way to your next heirloom recipe`);
+  legGain.hidden=L.p<1;legPct.hidden=L.p>=1&&isNW();btnLeg.classList.toggle('ready',L.p>=1);if(L.p>=1&&legTxt!==String(L.p)){legTxt=String(L.p);fitLegGain(L.p)}
+  btnLeg.setAttribute('aria-label',L.p>=1?`Legacy: rebake now for ${fmtL(L.p)} heirloom recipe${L.p===1?'':'s'}`:`Legacy: ${Math.floor(L.f*100)}% of the way to your next heirloom recipe`);
 }
 function showTip(f,anchor){tipFor=f;tipAnchor=anchor;lastTip=tipHTML(f);tip.innerHTML=lastTip;tip.classList.add('on');tip.classList.toggle('card',!!f.card);posTip()}
 function posTip(){
@@ -1229,6 +1516,7 @@ function posTip(){
 function hideTip(){tipFor=null;tipAnchor=null;tip.classList.remove('on','card')}
 function refreshTip(){if(!tipFor)return;if(!tipAnchor||!tipAnchor.isConnected){hideTip();return}const h=tipHTML(tipFor);if(h!==lastTip){lastTip=h;tip.innerHTML=h;posTip()}}
 function toast(title,sub,icon,col){
+  if(gOpen)gMsg(sub?`${title} ${sub}`:title);
   const el=document.createElement('div');el.className='toast';
   el.innerHTML=`<span class="bd" style="--m:${col||'#ffd157'}"><svg><use href="#${icon||'star'}"/></svg></span><span><b></b><small></small></span>`;
   el.querySelector('b').textContent=title;el.querySelector('small').textContent=sub||'';
@@ -1250,9 +1538,9 @@ function updSnd(){btnSnd.querySelector('use').setAttribute('href',S.snd?'#i-snd'
 function updSeg(){for(const x of seg.children)x.setAttribute('aria-pressed',+x.dataset.n===S.buy)}
 const ROOT=document.documentElement;
 const isNW=()=>ROOT.classList.contains('nw');
-function applyUI(){const u=clamp(+S.ui||1,.8,1.3);ROOT.style.fontSize=16*u+'px';ROOT.style.setProperty('--ui',u);const w=innerWidth/u,h=innerHeight/u;ROOT.classList.toggle('nw',w<=640);ROOT.classList.toggle('xn',w<340);ROOT.classList.toggle('mw',w>640&&w<=1120);ROOT.classList.toggle('sh',w>640&&h<=520);ROOT.classList.toggle('wd',w>=700);legKey=''}
+function applyUI(){const u=clamp(+S.ui||1,.8,1.3);ROOT.style.fontSize=16*u+'px';ROOT.style.setProperty('--ui',u);const w=innerWidth/u,h=innerHeight/u;ROOT.classList.toggle('nw',w<=640);ROOT.classList.toggle('xn',w<340);ROOT.classList.toggle('mw',w>640&&w<=1120);ROOT.classList.toggle('sh',w>640&&h<=520);ROOT.classList.toggle('wd',w>=700);legKey='';legTxt='';legFitK=''}
 function setUI(v){S.ui=Math.round(clamp(v,.8,1.3)*10)/10;applyUI();layout();const o=$('#uiV'),dn=$('#uiDn'),up=$('#uiUp');if(o)o.textContent=Math.round(S.ui*100)+'%';if(dn)dn.disabled=S.ui<=.8;if(up)up.disabled=S.ui>=1.3;Sfx.tick();saveLocal();cloudMark()}
-function refreshAll(){applyUI();layout();recalc();legKey='';updLegacy();updStore(true);updUps(true);updSnd();updSeg();updDot();hideTip();const e=ERAS[eraOf()];bgC=e.slice(0,3).map(a=>a.slice());starA=e[3];nebA=e[4];hintOn=S.clicksAll===0;hint.style.opacity=hintOn?1:0}
+function refreshAll(){applyUI();layout();recalc();legKey='';updLegacy();updStore(true);updUps(true);updSnd();updSeg();updDot();hideTip();const e=ERAS[eraOf()];bgC=e.slice(0,3).map(a=>a.slice());starA=e[3];nebA=e[4];hintOn=S.clicksAll===0;hint.style.opacity=hintOn?1:0;applyCompact();updClump(true);if(gOpen){if(gOn()){gSig='';for(const T of gTiles)T.sig='';gRender()}else closeGarden()}}
 let lastCount='',lastPs='',lastClk=-1,fitK='',recT=0;
 function fitBand(force){
   const av=countEl.parentNode.clientWidth-32*S.ui;if(av<40)return;
@@ -1262,6 +1550,7 @@ function fitBand(force){
   row.style.fontSize='';const w2=row.scrollWidth;if(w2>av)row.style.fontSize=(parseFloat(getComputedStyle(row).fontSize)*av/w2).toFixed(2)+'px';
 }
 function uiTick(dt){
+  secT-=dt;if(secT<=0){secT=1;clumpTick();gardenTick();updClump();if(gOpen)gRender()}
   const s=fmt(S.cookies);if(s!==lastCount){lastCount=s;countEl.textContent=s;countEl.classList.toggle('long',s.length>13)}
   const c=cpsNow(),ps=(c<1e6?fmt(c,1):fmt(c))+' per second'+(buffs.rush?' ×7':'');if(ps!==lastPs){lastPs=ps;cpsEl.textContent=ps;cpsEl.classList.toggle('hot',!!buffs.rush)}
   const cn=clicksIn1s();if(cn!==lastClk){lastClk=cn;clkEl.textContent=cn+(cn===1?' click/s':' clicks/s');clkEl.classList.toggle('idle',!cn);clkEl.classList.toggle('fast',cn>=6&&cn<10);clkEl.classList.toggle('blaze',cn>=10)}
@@ -1295,6 +1584,7 @@ function clicksIn1s(){const now=performance.now();let n=0;for(let i=clickTimes.l
 function statRows(){
   const own=S.owned.reduce((a,b)=>a+b,0);
   const rows=[['Cookies in the jar',fmt(S.cookies)],['Baked this universe',fmt(S.baked)],['Baked in all universes',fmt(S.lifetime)],['Cookie clicks',fmt(S.clicks)+(S.clicksAll>S.clicks?` (${fmt(S.clicksAll)} all time)`:'')],['Handmade cookies',fmt(S.hand)],['Star cookies caught',fmt(S.starsAll)],['Buildings',fmt(own)],['Upgrades',`${S.ups.length} of ${U.length}`],['Trophies',`${S.ach.length} of ${A.length}`],['Universe age',dur((Date.now()-S.start)/1000)]];
+  if(S.lumpT)rows.push(['Sugar clumps',`${fmt(S.lumps)} (${fmt(S.lumpsAll)} collected)`]);if(gOn())rows.push(['Garden seeds found',`${S.garden.seeds.length} of ${PLANTS.length}`]);
   return rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 function statsInner(){
@@ -1304,35 +1594,324 @@ function statsInner(){
   const list=B.map((b,i)=>({b,i,c:M.cpsB[i]})).filter(x=>S.owned[x.i]>0).sort((a,b)=>b.c-a.c);
   h+=`<h3 class="sec">Where your cookies come from</h3>`;
   h+=list.length?list.map(x=>{const p=M.raw>0?x.c/M.raw*100:0,n=S.owned[x.i];return `<div class="br" style="--c:${x.b.color}"><span class="bi"><svg><use href="#b${x.i}"/></svg></span><span class="bn">${fmt(n)} ${n===1?x.b.lower:x.b.plural}<small>${fmtS(S.made[x.i])} baked</small></span><span class="bv">${pctTxt(p)}</span><span class="bb"><i style="width:${Math.min(100,p).toFixed(1)}%"></i></span><span class="bc">${fmtS(x.c*rm,1)}/s</span></div>`}).join(''):'<p>Buy a building and its share of production shows up here.</p>';
-  const mr=[['Flavor upgrades','×'+M.flav.toFixed(2)],['Trophies',`+${S.ach.length}%`],['Heirloom recipes',`+${fmt(S.heir*2)}%`]];if(buffs.rush)mr.push(['Sugar rush','×7']);
+  const mr=[['Flavor upgrades','×'+M.flav.toFixed(2)],['Trophies',`+${S.ach.length}%`],['Heirloom recipes',`+${fmtL(S.heir*2)}%`]];if(buffs.rush)mr.push(['Sugar rush','×7']);
   for(let i=0;i<B.length;i++)if(M.bonus[i]>0&&S.owned[i])mr.push([`${cap(B[i].plural)} from bakers and synergies`,'+'+pctTxt(M.bonus[i]*100)]);
   if(M.add)mr.push(['Thousand whisks, per whisk and click','+'+fmtS(M.add,1)]);
+  for(let i=0;i<B.length;i++)if(S.lvl[i])mr.push([`${cap(B[i].plural)}, level ${S.lvl[i]}`,`+${S.lvl[i]}%`]);
+  for(const k in EFF)if(Math.abs(GE[k])>1e-9)mr.push([`Garden: ${EFF[k][0].toLowerCase()}`,effVal(k,GE[k])]);
   h+=`<h3 class="sec">Multipliers</h3><dl class="stats">${mr.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3 class="sec">Totals</h3><dl class="stats">${statRows()}</dl>`;
   return h;
 }
 function statsHTML(){return `<div id="stbody">${statsInner()}</div>`}
 function legInfoHTML(){
   const L=legInfo();
-  return `<div class="lmeter"><div class="lrow"><span>Heirloom recipe ${fmt(L.tot+1)}</span><b>${Math.floor(L.f*100)}%</b></div><span class="lbar"><i style="width:${(L.f*100).toFixed(1)}%"></i></span><div class="lrow"><span>${fmt(L.hi-S.lifetime)} more cookies</span><span>at ${nice(L.hi)} baked in total</span></div></div><dl class="stats"><div><dt>Heirloom recipes</dt><dd>${fmt(S.heir)}, +${fmt(S.heir*2)}%</dd></div><div><dt>Ready to collect</dt><dd>${L.p?'+'+fmt(L.p):'None yet'}</dd></div><div><dt>Baked in all universes</dt><dd>${fmt(S.lifetime)}</dd></div><div><dt>Universes rebaked</dt><dd>${fmt(S.rebakes)}</dd></div></dl>`;
+  return `<div class="lmeter"><div class="lrow"><span>Heirloom recipe ${fmtL(L.tot+1)}</span><b>${Math.floor(L.f*100)}%</b></div><span class="lbar"><i style="width:${(L.f*100).toFixed(1)}%"></i></span><div class="lrow">${L.hi>S.lifetime?`<span>${fmtL(L.hi-S.lifetime)} more cookies</span><span>at ${fmtL(L.hi)} baked in total</span>`:`<span>Recipes now come faster than the meter can show</span>`}</div></div><dl class="stats"><div><dt>Heirloom recipes</dt><dd>${fmtL(S.heir)}, +${fmtL(S.heir*2)}%</dd></div><div><dt>Ready to collect</dt><dd>${L.p?'+'+fmtL(L.p):'None yet'}</dd></div><div><dt>Baked in all universes</dt><dd>${fmtL(S.lifetime)}</dd></div><div><dt>Universes rebaked</dt><dd>${fmtL(S.rebakes)}</dd></div></dl>`;
 }
 function legacyHTML(){return `<div class="lhead"><div class="rb-pic"><svg><use href="#b13"/></svg></div><div><h3>Legacy</h3><p>Every cookie you have ever baked counts toward heirloom recipes. Rebake the universe to collect them. Each recipe adds 2% to production forever.</p></div></div><div id="legInfo">${legInfoHTML()}</div><section class="rebake" style="grid-template-columns:minmax(0,1fr)"><div id="rbBox"></div></section>`}
 function renderRebake(){
   const box=$('#rbBox');if(!box)return;const p=heirPending();lastP=p;
-  if(rbConfirm&&p>=1){box.innerHTML=`<h3>Rebake now?</h3><p>Your cookies, buildings and upgrades go into the crunch. You keep trophies and gain <b>${fmt(p)}</b> heirloom recipe${p===1?'':'s'}.</p><div class="btns"><button class="btn gold" id="rbYes">Rebake the universe</button><button class="btn" id="rbNo">Keep baking</button></div>`;return}
+  if(rbConfirm&&p>=1){box.innerHTML=`<h3>Rebake now?</h3><p>Your cookies, buildings and upgrades go into the crunch. You keep trophies and gain <b>${fmtL(p)}</b> heirloom recipe${p===1?'':'s'}.</p><div class="btns"><button class="btn gold" id="rbYes">Rebake the universe</button><button class="btn" id="rbNo">Keep baking</button></div>`;return}
   const need=Math.pow(S.heir+p+1,3)*HEIR-S.lifetime;
-  box.innerHTML=`<h3>Rebake the universe</h3><p>Start again in a fresh universe. Your cookies, buildings and upgrades reset. Trophies and heirloom recipes carry over.</p><p>${p>=1?`Rebaking now earns <b>${fmt(p)}</b> recipe${p===1?'':'s'}.`:`Bake ${fmt(need)} more cookies to earn ${S.heir?'another':'your first'} recipe.`}</p><button class="btn gold" id="rbGo"${p<1?' disabled':''}>${p>=1?`Rebake for ${fmt(p)} recipe${p===1?'':'s'}`:'Not ready yet'}</button>`;
+  box.innerHTML=`<h3>Rebake the universe</h3><p>Start again in a fresh universe. Your cookies, buildings and upgrades reset. Trophies and heirloom recipes carry over.</p><p>${p>=1?`Rebaking now earns <b>${fmtL(p)}</b> recipe${p===1?'':'s'}.`:`Bake ${fmtL(need)} more cookies to earn ${S.heir?'another':'your first'} recipe.`}</p><button class="btn gold" id="rbGo"${p<1?' disabled':''}>${p>=1?`Rebake for ${fmtL(p)} recipe${p===1?'':'s'}`:'Not ready yet'}</button>`;
 }
 const saveStatus=()=>!storeOK&&!cloud.ref?'This viewer blocks saving, so progress is only kept until you close it. Open the game in a web browser, or copy your save code to keep it.':cloud.ref?'Saved on this device and to your Claude account, so you can carry on from any device.':'Saved automatically in this browser. Copy your save code to keep a backup.';
 function optsHTML(){
   const tg=(k,t,s)=>`<div class="opt"><div><b>${t}</b><small>${s}</small></div><button class="tg" data-o="${k}" aria-pressed="${S[k]}" aria-label="${t}"><i></i></button></div>`;
-  return `<div class="opt"><div><b>Interface size</b><small>Bigger or smaller buttons and text.</small></div><div class="step"><button class="stb" id="uiDn" aria-label="Smaller interface"${S.ui<=.8?' disabled':''}>−</button><output id="uiV">${Math.round(S.ui*100)}%</output><button class="stb" id="uiUp" aria-label="Bigger interface"${S.ui>=1.3?' disabled':''}>+</button></div></div>`+tg('shortNum','Short numbers','Names for big numbers, like 1.234 million. Turn off to see the exact figure.')+tg('snd','Sound','Crunches, chimes and fanfares. On iPhone, sound follows the silent switch.')+tg('mus','Music','A gentle music-box tune while you bake.')+`<div class="opt"><div><b>Volume</b><small>For sound effects and music.</small></div><input type="range" id="vol" min="0" max="100" step="1" value="${Math.round(S.vol*100)}" style="--p:${Math.round(S.vol*100)}%" aria-label="Volume"></div>`+tg('fx','Fancy effects','Light rays, falling cookies and steam. Turn off on slower phones.')+(navigator.vibrate?tg('vib','Vibration','A tiny buzz on every tap.'):'')+
+  return `<div class="opt"><div><b>Interface size</b><small>Bigger or smaller buttons and text.</small></div><div class="step"><button class="stb" id="uiDn" aria-label="Smaller interface"${S.ui<=.8?' disabled':''}>−</button><output id="uiV">${Math.round(S.ui*100)}%</output><button class="stb" id="uiUp" aria-label="Bigger interface"${S.ui>=1.3?' disabled':''}>+</button></div></div>`+tg('compact','Compact buildings','Slimmer building rows, so more fit on screen.')+tg('shortNum','Short numbers','Names for big numbers, like 1.234 million. Turn off to see the exact figure.')+tg('snd','Sound','Crunches, chimes and fanfares. On iPhone, sound follows the silent switch.')+tg('mus','Music','A gentle music-box tune while you bake.')+`<div class="opt"><div><b>Volume</b><small>For sound effects and music.</small></div><input type="range" id="vol" min="0" max="100" step="1" value="${Math.round(S.vol*100)}" style="--p:${Math.round(S.vol*100)}%" aria-label="Volume"></div>`+tg('fx','Fancy effects','Light rays, falling cookies and steam. Turn off on slower phones.')+(navigator.vibrate?tg('vib','Vibration','A tiny buzz on every tap.'):'')+
   `<h3>Your save</h3><p class="note" id="saveNote">${saveStatus()}</p><div class="btns"><button class="btn" id="svNow">Save now</button><button class="btn" id="svCopy">Copy save code</button><button class="btn" id="svLoadT">Load a save code</button></div><div id="svLoadBox" hidden><textarea id="svText" rows="3" placeholder="Paste a save code here" aria-label="Save code"></textarea><button class="btn gold" id="svLoad">Load this save</button></div><div class="danger"><button class="btn red" id="wipeT">Wipe save</button><div id="wipeBox" hidden><p>Wipe everything, including trophies and heirloom recipes? This can't be undone.</p><div class="btns"><button class="btn red" id="wipeGo">Wipe everything</button><button class="btn" id="wipeNo">Keep my save</button></div></div></div>`;
 }
 const note=t=>{const n=$('#saveNote');if(n)n.textContent=t};
 function copySave(){const code=enc(serialize());const fb=()=>{const b=$('#svLoadBox'),ta=$('#svText');if(!b||!ta)return;b.hidden=false;ta.value=code;ta.focus();ta.select();note('Copy the code in the box to keep it safe.')};try{navigator.clipboard.writeText(code).then(()=>note('Save code copied. Paste it somewhere safe.'),fb)}catch(e){fb()}}
 function loadCode(){const ta=$('#svText'),raw=dec(ta&&ta.value),s=raw&&parse(raw);if(!s){note('That code did not load. Check that you copied all of it.');return}adopt(s,false);refreshAll();saveLocal();cloudMark(1000);closeModal();toast('Save loaded','Welcome back to your bakery.','ck','#ffd157')}
-function wipe(){S=DEF();syncSets();recalc();buffs={};stars.length=0;drops.length=0;shower=null;P.length=0;RAIN.length=0;refreshAll();saveLocal();cloudMark(500);closeModal();ck.s=.5;toast('Fresh dough','Your save was wiped. Happy baking.','ck','#ffd157')}
+function wipe(){gSel=-1;S=DEF();syncSets();recalc();buffs={};stars.length=0;drops.length=0;shower=null;P.length=0;RAIN.length=0;refreshAll();saveLocal();cloudMark(500);closeModal();ck.s=.5;toast('Fresh dough','Your save was wiped. Happy baking.','ck','#ffd157')}
 function showWelcome(){if(!welcome)return;const w=welcome;welcome=null;openSheet(`<div class="wb"><div class="wb-pic"><svg><use href="#b1"/></svg></div><h2>Welcome back</h2><p>Your bakery kept baking at half speed for ${dur(w.away)} while you were away.</p><p class="big">+${fmt(w.g)} cookies</p><button class="btn gold" id="wbOk">Collect</button></div>`);const b=$('#wbOk');if(b)b.focus({preventScroll:true})}
+
+/* ---------- sugar clumps ---------- */
+const clumpBtn=$('#clumpBtn'),clumpNEl=$('#clumpN'),clumpRing=$('#clumpBtn .rf'),gardenBtn=$('#gardenBtn'),gardenEl=$('#garden'),gPlotEl=$('#gPlot'),gSeedsEl=$('#gSeeds'),cmpBtn=$('#cmpBtn'),buyAllBtn=$('#buyAll');
+function clumpAge(){return S.lumpT?Date.now()-S.lumpT:0}
+function clumpStage(){const a=clumpAge();return a>=CL_RIPE?2:a>=CL_MAT?1:0}
+function rollClump(){const r=Math.random();return r<.003?3:r<.023?2:r<.123?1:0}
+function harvestClump(auto){
+  if(!S.lumpT)return 0;const age=clumpAge();if(age<CL_MAT)return 0;
+  let n=age>=CL_RIPE?1:Math.random()<.5?1:0;const t=S.lumpType;
+  if(n){if(t===1)n=1+(Math.random()<.5?1:0);else if(t===2)n=1+(Math.random()*3|0);else if(t===3){n=2+(Math.random()*6|0);S.bless=Date.now()+24*HOUR}}
+  S.lumps+=n;S.lumpsAll+=n;S.lumpT=auto?S.lumpT+CL_FALL:Date.now();S.lumpType=rollClump();
+  return n;
+}
+function clumpTick(){
+  if(!S.lumpT){if(S.lifetime>=CL_UNLOCK){S.lumpT=Date.now();S.lumpType=0;toast('Sugar clumps!','A sugar clump is growing beside your cookie. It ripens in about a day.','clump','#ff9ad5');updClump(true);updStore(true);cloudMark()}return}
+  let got=0,n=0;while(Date.now()-S.lumpT>=CL_FALL&&n<5000){got+=harvestClump(true);n++}
+  if(n){toast(`+${got} sugar clump${got===1?'':'s'}`,'Ripe clumps fall on their own after a day.','clump','#ff9ad5');updClump(true);updStore(true);checkAch();cloudMark()}
+}
+function doClumpHarvest(){
+  if(!S.lumpT||clumpStage()<1){Sfx.deny();return}
+  const t=S.lumpType,n=harvestClump(false);hideTip();
+  if(n){Sfx.clump();buzz(25);toast(`+${n} sugar clump${n===1?'':'s'}`,t===3?'Golden! Star cookies appear 10% more often for a day.':`You have ${S.lumps}. Spend them on building levels.`,'clump','#ff9ad5')}
+  else{Sfx.deny();toast('The clump crumbled','Unripe clumps come up empty about half the time.','clump','#c9a8b8')}
+  updClump(true);updStore(true);checkAch();cloudMark();saveLocal();
+}
+function updClump(force){
+  const on=S.lumpT>0;clumpBtn.hidden=!on;gardenBtn.hidden=!gOn();
+  if(!on)return;
+  const age=clumpAge(),st=clumpStage(),T=CLT[S.lumpType]||CLT[0],key=`${S.lumps}|${S.lumpType}|${st}|${Math.round(Math.min(1,age/CL_RIPE)*240)}`;
+  if(key===clumpKey&&!force)return;clumpKey=key;
+  clumpNEl.textContent=S.lumps;clumpBtn.style.setProperty('--c1',T[1]);clumpBtn.style.setProperty('--c2',T[2]);
+  clumpBtn.style.setProperty('--g',(.58+.42*Math.min(1,age/CL_MAT)).toFixed(3));
+  clumpBtn.classList.toggle('mat',st>=1);clumpBtn.classList.toggle('ripe',st===2);
+  clumpRing.style.strokeDashoffset=(122.5*(1-Math.min(1,age/CL_RIPE))).toFixed(1);
+  clumpBtn.setAttribute('aria-label',`Sugar clumps: ${S.lumps}. The growing clump is ${st===2?'ripe':st===1?'mature':'still growing'}.`);
+}
+function clumpTipHTML(f){
+  const age=clumpAge(),st=clumpStage(),T=CLT[S.lumpType]||CLT[0],left=ms=>dur(Math.max(0,ms)/1000);
+  const line=st===2?`Ripe! Pick it now, or it falls by itself in ${left(CL_FALL-age)}.`:st===1?`Mature. You can pick it now, but unripe clumps come up empty half the time. Ripe in ${left(CL_RIPE-age)}.`:`Growing. Mature in ${left(CL_MAT-age)}, ripe in ${left(CL_RIPE-age)}.`;
+  return `<div class="th"><h4>Sugar clumps</h4><span class="cost">${fmt(S.lumps)}</span></div><p><b>${T[0]}</b>${T[3]?'. '+T[3]:''}</p><p>${line}</p><p>Spend clumps to level up buildings: tap the level badge on a building. Each level adds 1% to that building's production.</p>${S.bless>Date.now()?`<p>Sugar blessing: star cookies appear 10% more often for another ${left(S.bless-Date.now())}.</p>`:''}${f.card?`<button class="btn gold buy" data-clh="1"${st?'':' disabled'}>${st===2?'Harvest it':st===1?'Pick it early':'Still growing'}</button>`:''}`;
+}
+
+/* ---------- building levels ---------- */
+function levelUp(i){
+  const c=S.lvl[i]+1;if(!S.owned[i]||S.lumps<c){Sfx.deny();return}
+  S.lumps-=c;S.lvl[i]++;recalc();Sfx.up();buzz(15);
+  const r=rows[i];if(r){r.el.classList.remove('flash');void r.el.offsetWidth;r.el.classList.add('flash')}
+  if(i===3){const d=gDim();if(S.lvl[3]===1){S.garden.next=Date.now()+soilMs();toast('The Garden is open!',`${FINE?'Click':'Tap'} the Garden button beside the cookie to start planting.`,'i-sprout','#a7dc80')}else toast(`Cocoa farms reached level ${S.lvl[3]}`,`+${S.lvl[3]}% cocoa farm production. The Garden is ${d[0]}×${d[1]}.`,'i-sprout','#a7dc80')}
+  else toast(`${cap(B[i].plural)} reached level ${S.lvl[i]}`,`+${S.lvl[i]}% production for ${B[i].plural}.`,'clump','#ff9ad5');
+  updStore(true);updClump(true);refreshTip();checkAch();cloudMark();saveLocal();if(gOpen)gRender();
+}
+function lvTipHTML(f){
+  const i=f.i,b=B[i],L=S.lvl[i],c=L+1,own=S.owned[i]>0,ok=own&&S.lumps>=c;
+  const g=i===3?(L<1?'<p>Level 1 opens the <b>Garden</b>, where you grow plants with special effects.</p>':`<p>Higher levels make the Garden bigger. It is ${gDim().join('×')} now.</p>`):'';
+  return `<div class="th"><h4>${b.name}, level ${L}</h4><span class="cost">${c} clump${c===1?'':'s'}</span></div><p>Each level adds <b>1%</b> to ${b.plural}' production${L?`, now <b>+${L}%</b>`:''}.</p>${g}<p>You have <b>${fmt(S.lumps)}</b> sugar clump${S.lumps===1?'':'s'}.</p>${f.card?`<button class="btn gold buy" data-lvup="${i}"${ok?'':' disabled'}>${ok?`Level up for ${c} clump${c===1?'':'s'}`:own?'Not enough sugar clumps':`Buy a ${b.lower} first`}</button>${i===3&&L>=1?'<button class="btn buy" data-garden="1">Open the Garden</button>':''}`:''}`;
+}
+
+/* ---------- store helpers ---------- */
+function buyAll(){
+  const av=U.filter(u=>!upSet.has(u.id)&&u.req()).sort((a,b)=>a.cost-b.cost);let n=0;
+  for(const u of av){if(S.cookies<u.cost)break;S.cookies-=u.cost;S.ups.push(u.id);upSet.add(u.id);n++}
+  if(!n){Sfx.deny();return}
+  recalc();Sfx.up();hideTip();updUps(true);updStore(true);checkAch();cloudMark();
+  toast(`Bought ${n} upgrade${n===1?'':'s'}`,'Every one you could afford, cheapest first.','jar','#ffd157');
+}
+function applyCompact(){blds.classList.toggle('cmp',!!S.compact);cmpBtn.setAttribute('aria-pressed',!!S.compact)}
+
+/* ---------- legacy numbers ---------- */
+function fmtL(n,max){n=Math.floor(Math.max(0,+n||0));if(n<1e21){const s=n.toLocaleString('en-US');if(s.length<=(max||19))return s}return named2(n)}
+function named2(n){if(n<1e6)return Math.floor(n).toLocaleString('en-US');let e=Math.floor(Math.log10(n)/3),m=n/Math.pow(10,e*3);if(m>=999.995){e++;m/=1000}const i=e-2;if(i>=WORDS.length)return n.toExponential(2).replace('+','');return m.toFixed(2)+' '+WORDS[i]}
+function fitLegGain(p){
+  /* full digits first; if they clip, the named form ("2.35 quintillion"); then smaller type; then two lines */
+  const full='+'+fmtL(p,99),nm=named2(p),sp=nm.indexOf(' '),two=sp>0&&/\d/.test(nm),
+    k=full.length<=22&&!/[a-z]/.test(full)?'d'+full.length:'n'+nm.replace(/[\d.,]/g,'')+nm.length;
+  const put=m=>{if(m<2)legGain.textContent=m?'+'+nm:full;else legGain.innerHTML=`<b>+${nm.slice(0,sp)}</b> <small>${nm.slice(sp+1)}</small>`};
+  if(k===legFitK){put(legFitM);return}
+  const over=()=>legGain.scrollWidth>legGain.clientWidth+1||btnLeg.scrollWidth>btnLeg.clientWidth+1,
+    done=m=>{legFitK=k;legFitM=m};
+  btnLeg.classList.remove('g2','g3');legGain.style.fontSize='';
+  put(0);if(!over())return done(0);
+  put(1);if(!over())return done(1);
+  const fs=parseFloat(getComputedStyle(legGain).fontSize),size=x=>legGain.style.fontSize=(fs*x).toFixed(1)+'px';
+  for(const x of [.92,.84])if(size(x),!over())return done(1);
+  legGain.style.fontSize='';
+  if(!two){for(const x of [.76,.68,.6,.52])if(size(x),!over())return done(1);return done(1)}
+  btnLeg.classList.add('g2');put(2);if(!over())return done(2);
+  btnLeg.classList.add('g3');if(!over())return done(2);
+  for(const x of [.92,.84,.76,.68,.6])if(size(x),!over())return done(2);
+  done(2);
+}
+
+/* ---------- garden ---------- */
+function gOn(){return (S.lvl[3]||0)>=1}
+function gDim(){return GDIM[Math.min(9,S.lvl[3]||0)]}
+function gAvailI(i){const d=gDim(),w=d[0],h=d[1],x=i%6,y=i/6|0,x0=(6-w)>>1,y0=(6-h)>>1;return w>0&&x>=x0&&x<x0+w&&y>=y0&&y<y0+h}
+function soilMs(){return SOILS[S.garden.soil].tick*60000}
+function gStage(p,a){return a>=p.mat?4:a>=p.mat*.666?3:a>=p.mat*.333?2:1}
+function gStageM(p,a){return [0,.1,.25,.5,1][gStage(p,a)]}
+function plantCost(p){return Math.max(p.cm,(M?M.raw:0)*60*p.cost)}
+function gAuras(){
+  const g=S.garden,age=new Float32Array(36).fill(1),eff=new Float32Array(36).fill(1),block=new Uint8Array(36);
+  for(let i=0;i<36;i++){const t=g.plot[i];if(!t[0])continue;const p=PLANTS[t[0]-1],a=p.aura;if(!a)continue;const m=gStageM(p,t[1]);
+    if(a.age||a.eff)for(const j of NB[i]){if(a.age)age[j]*=1+(a.age-1)*m;if(a.eff)eff[j]*=1+(a.eff-1)*m}
+    if(a.block&&t[1]>=p.mat){const x=i%6,y=i/6|0;for(let Y=Math.max(0,y-a.block);Y<=Math.min(5,y+a.block);Y++)for(let X=Math.max(0,x-a.block);X<=Math.min(5,x+a.block);X++)block[Y*6+X]=1}}
+  return{age,eff,block};
+}
+function gEffects(){
+  const z=GZ(),g=S.garden;
+  if(g&&gOn()&&!g.frozen){const soil=SOILS[g.soil],au=gAuras();
+    for(let i=0;i<36;i++){const t=g.plot[i];if(!t[0])continue;const p=PLANTS[t[0]-1];if(!p.e)continue;const m=gStageM(p,t[1])*soil.eff*au.eff[i];for(const k in p.e)z[k]+=p.e[k]*m}}
+  GE=z;
+}
+const _gm=new Uint8Array(PLANTS.length),_ga=new Uint8Array(PLANTS.length);
+function gTick(){
+  const g=S.garden,soil=SOILS[g.soil],au=gAuras();
+  for(let i=0;i<36;i++){const t=g.plot[i];if(!t[0])continue;const p=PLANTS[t[0]-1];
+    t[1]+=(p.at+p.ar*Math.random())*au.age[i];
+    if(t[1]>=100){if(p.imm)t[1]=100;else{if(soil.k==='pebbles'&&Math.random()<.35)gUnlock(p,true);t[0]=0;t[1]=0}}}
+  const spawn=[];
+  for(let i=0;i<36;i++){
+    if(g.plot[i][0]||!gAvailI(i))continue;
+    _gm.fill(0);_ga.fill(0);let any=0;
+    for(const j of NB[i]){const t=g.plot[j];if(!t[0])continue;const p=PLANTS[t[0]-1];_ga[p.i]++;any=1;if(t[1]>=p.mat)_gm[p.i]++}
+    const list=[];
+    if(any)for(const r of RULES){let ok=true;
+      for(const q of r.m)if(_gm[q[0]]<q[1]){ok=false;break}if(!ok)continue;
+      for(const q of r.a)if(_ga[q[0]]<q[1]){ok=false;break}if(!ok)continue;
+      for(const q of r.x)if(_ga[q[0]]>q[1]){ok=false;break}if(!ok)continue;
+      for(const o of r.out){if(au.block[i]&&PLANTS[o[0]].t!=='crop')continue;if(Math.random()<o[1]*soil.mut)list.push(o[0])}}
+    if(list.length)spawn.push([i,list[Math.random()*list.length|0]]);
+    else if(!au.block[i]&&Math.random()<.002*soil.weed)spawn.push([i,PK.pestweed.i]);
+  }
+  for(const s of spawn)g.plot[s[0]]=[s[1]+1,0];
+}
+function gardenTick(){
+  if(!gOn())return 0;const g=S.garden,now=Date.now();
+  if(!g.next)g.next=now+soilMs();
+  if(g.frozen){g.next=now+soilMs();return 0}
+  let n=0;while(now>=g.next&&n<3000){gTick();g.next+=soilMs();n++}
+  if(now>=g.next)g.next=now+soilMs();
+  if(n){recalc();if(gOpen)gRender();checkAch()}
+  return n;
+}
+function gUnlock(p,peb){const g=S.garden;if(g.seeds.includes(p.k))return;g.seeds.push(p.k);Sfx.ach();toast(`New seed: ${p.n}`,peb?'The pebbles caught it as it withered.':'You can plant it now.','p'+p.i,p.c)}
+function gPlant(i,k){
+  const g=S.garden,p=PLANTS[k];
+  if(!gOn()||!gAvailI(i)||g.plot[i][0])return false;
+  if(g.frozen){gMsg('The garden is frozen. Unfreeze it to plant.');Sfx.deny();return false}
+  if(!g.seeds.includes(p.k)){Sfx.deny();return false}
+  const c=plantCost(p);if(S.cookies<c){gMsg(`${p.n} costs ${fmt(c)} cookies to plant.`);Sfx.deny();return false}
+  S.cookies-=c;g.plot[i]=[k+1,0];g.planted++;Sfx.plant();gChanged();return true;
+}
+function gHarvest(i,quiet){
+  const g=S.garden,t=g.plot[i];if(!t[0])return '';
+  const p=PLANTS[t[0]-1],mat=t[1]>=p.mat;g.plot[i]=[0,0];let msg=mat?`Harvested ${p.n}.`:`Pulled out the young ${p.n}.`;
+  if(p.t==='weed')g.weeds++;
+  if(mat){g.harv++;gUnlock(p);const h=p.h;
+    if(h){if(h.clump){S.lumps+=h.clump;S.lumpsAll+=h.clump;msg=`Harvested ${p.n}: +${h.clump} sugar clump!`;Sfx.clump()}
+      if(h.bank){const v=Math.min(S.cookies*h.bank,M.raw*60*h.min);if(v>0){earn(v);msg=`${h.burst?p.n+' burst':'Harvested '+p.n}: +${fmt(v)} cookies.`}}
+      if(h.spore&&Math.random()<h.spore){const f=Math.random()<.5?PK.crumbcap:PK.rustmold;g.plot[i]=[f.i+1,0];msg=`Pulled the ${p.n}. Something fungal sprouted in its place.`}}}
+  if(!quiet){Sfx.harvest();gChanged()}
+  return msg;
+}
+function gChanged(){recalc();if(gOpen)gRender();updClump();checkAch();cloudMark()}
+function gSoil(k){
+  const g=S.garden,s=SOILS[k];if(g.soil===k){gMsg(s.d);return}
+  if(S.owned[3]<s.req){gMsg(`${s.n} needs ${s.req} cocoa farms. You have ${S.owned[3]}.`);Sfx.deny();return}
+  const wait=g.soilT+600000-Date.now();if(wait>0){gMsg(`You can change the soil again in ${dur(wait/1000)}.`);Sfx.deny();return}
+  g.soil=k;g.soilT=Date.now();Sfx.tick();gMsg(s.d);gSig='';gChanged();
+}
+function gToolUse(k){
+  const g=S.garden;
+  if(k==='harvest'){const c0=S.cookies,l0=S.lumps;let n=0;for(let i=0;i<36;i++){const t=g.plot[i];if(!t[0])continue;const p=PLANTS[t[0]-1];if(t[1]>=p.mat&&!p.imm){gHarvest(i,true);n++}}
+    if(!n){gMsg('Nothing is ready to harvest yet.');Sfx.deny();return}
+    Sfx.harvest();gMsg(`Harvested ${n} plant${n===1?'':'s'}${S.cookies>c0?`, +${fmt(S.cookies-c0)} cookies`:''}${S.lumps>l0?`, +${S.lumps-l0} sugar clump${S.lumps-l0===1?'':'s'}`:''}.`)}
+  else if(k==='clear'){if(gConfirm!=='clear'){gConfirm='clear';gConfirmT=Date.now();gSig='';gRender();return}
+    gConfirm='';let n=0;for(let i=0;i<36;i++)if(g.plot[i][0]){gHarvest(i,true);n++}Sfx.harvest();gMsg(n?`Cleared ${n} plant${n===1?'':'s'}. Mature ones were harvested.`:'The plot is already empty.')}
+  else if(k==='freeze'){g.frozen=!g.frozen;if(!g.frozen)g.next=Date.now()+soilMs();Sfx.tick();gMsg(g.frozen?'Frozen: nothing grows, and plant effects are paused.':'Unfrozen: the garden is growing again.')}
+  else if(k==='restart'){if(g.seeds.length<PLANTS.length)return;if(gConfirm!=='restart'){gConfirm='restart';gConfirmT=Date.now();gSig='';gRender();return}
+    gConfirm='';g.plot=g.plot.map(()=>[0,0]);g.seeds=['moonwheat'];g.resets++;S.lumps+=10;S.lumpsAll+=10;gSel=-1;Sfx.clump();gMsg('A fresh start: every seed but Moonwheat is gone, and you got 10 sugar clumps.')}
+  gSig='';gChanged();updClump(true);updStore(true);
+}
+function gMsg(t){const el=$('#gMsg');if(!el)return;el.textContent=t;clearTimeout(gMsgT);gMsgT=setTimeout(()=>{el.textContent=''},5200)}
+function effVal(k,v){const s=v*EFF[k][1],a=Math.round(Math.abs(v)*100)/100;return `${s<0?'−':'+'}${a}%`}
+function effLine(k,v){return `${EFF[k][0]} <b>${effVal(k,v)}</b>`}
+function gExtras(p){const o=[],a=p.aura,h=p.h;
+  if(a&&a.age>1)o.push(`Plants around it age ${Math.round((a.age-1)*100)}% faster.`);
+  if(a&&a.age<1)o.push('Plants around it age half as fast.');
+  if(a&&a.eff>1)o.push(`Plants around it are ${Math.round((a.eff-1)*100)}% stronger.`);
+  if(a&&a.eff<1)o.push(a.eff===.5?'Plants around it are half as strong.':`Plants around it are ${Math.round((1-a.eff)*100)}% weaker.`);
+  if(a&&a.block)o.push(a.block>1?'Once mature, no weeds or fungi sprout within 2 tiles of it.':'Once mature, no weeds or fungi sprout on the 8 tiles around it.');
+  if(h&&h.bank)o.push(`${h.burst?'Bursts when picked':'Harvest when mature'}: cookies equal to ${Math.round(h.bank*100)}% of your bank, up to ${h.min>=60?h.min/60+' hour'+(h.min>60?'s':''):h.min+' minute'+(h.min>1?'s':'')} of production.`);
+  if(h&&h.clump)o.push('Harvest when mature: 1 sugar clump.');
+  if(h&&h.spore)o.push('Pulling it out once grown sometimes leaves a fungus behind.');
+  if(p.t==='weed')o.push('A weed. It sprouts on its own and spreads.');
+  if(p.t==='fungus')o.push('A fungus.');
+  return o.map(x=>`<p>${x}</p>`).join('');
+}
+function gHints(p){
+  const g=S.garden,out=[];
+  if(p.k==='pestweed')return ['It sprouts on its own on empty tiles.'];
+  if((p.k==='crumbcap'||p.k==='rustmold')&&g.seeds.includes('pestweed'))out.push('Hint: pulling out grown Pestweed sometimes leaves this behind.');
+  for(const [m,a,x,o] of MUTS){const hit=o.find(q=>q[0]===p.k);if(!hit)continue;const keys=[...Object.keys(m),...Object.keys(a||{})];if(!keys.every(k=>g.seeds.includes(k)))continue;
+    const parts=Object.entries(m).map(([k,n])=>`${n} mature ${PK[k].n}`).concat(Object.entries(a||{}).map(([k,n])=>`${n>1?n:'any'} ${PK[k].n}`));
+    const c=hit[1],how=c>=.05?'Often':c>=.01?'Sometimes':c>=.002?'Rarely':'Very rarely';
+    out.push(`Hint: ${how.toLowerCase()} sprouts on an empty tile touching ${parts.join(' and ')}.`)}
+  return out;
+}
+function gPlantInfo(i){
+  const g=S.garden,t=g.plot[i],p=PLANTS[t[0]-1],st=gStage(p,t[1]),au=gAuras(),pre=t[1]<p.mat,soil=SOILS[g.soil];
+  const per=(p.at+p.ar/2)*au.age[i],tm=x=>per>0?dur(x/per*soil.tick*60):'a very long time';
+  const when=g.frozen?'The garden is frozen, so it is not growing.':pre?`Matures in about ${tm(p.mat-t[1])}.`:p.imm?'Mature. It never withers.':`Mature. Withers in about ${tm(100-t[1])}.`;
+  const m=gStageM(p,t[1])*soil.eff*au.eff[i],effs=p.e?Object.keys(p.e).map(k=>`<li>${effLine(k,p.e[k]*m)}</li>`).join(''):'';
+  const stg=['','Sprout','Young','Growing','Mature'][st];
+  return `<div class="gih"><svg><use href="#p${p.i}"/></svg><div><b>${p.n}</b><small>${stg} · ${pre?Math.floor(t[1]/p.mat*100)+'% grown':p.imm?'never withers':Math.max(0,Math.round(100-t[1]))+'% of its life left'}</small></div></div><p>${when}</p>${effs?`<ul>${effs}</ul>`:''}${gExtras(p)}<p class="q">${p.q}</p><button class="btn gold" data-gh="${i}">${pre?'Pull it out':p.h&&p.h.burst?'Pick it':'Harvest'}</button>`;
+}
+function gSeedInfo(k){
+  const p=PLANTS[k],g=S.garden,has=g.seeds.includes(p.k),soil=SOILS[g.soil],per=p.at+p.ar/2,tm=x=>dur(x/per*soil.tick*60);
+  if(!has){const hs=gHints(p);return `<div class="gih"><svg class="lock"><use href="#p${p.i}"/></svg><div><b>Undiscovered seed</b><small>Not found yet</small></div></div>${hs.length?hs.map(x=>`<p>${x}</p>`).join(''):'<p>Keep cross-breeding the plants you have to find it.</p>'}`}
+  const effs=p.e?`<ul>${Object.keys(p.e).map(q=>`<li>${effLine(q,p.e[q])}</li>`).join('')}</ul>`:'';
+  return `<div class="gih"><svg><use href="#p${p.i}"/></svg><div><b>${p.n}</b><small>Seed · ${fmt(plantCost(p))} cookies</small></div></div><p>Matures in about ${tm(p.mat)}${p.imm?' and never withers':`, lives about ${tm(100)}`}.</p>${effs?'<p>Once mature:</p>'+effs:''}${gExtras(p)}<p class="q">${p.q}</p>${gSel===k?'<p><b>Tap an empty tile to plant it.</b></p>':''}`;
+}
+function gRenderInfo(){
+  if(!gOpen)return;const el=$('#gInfo'),g=S.garden;let h;
+  const fi=gFocus>=0&&g.plot[gFocus][0]?gFocus:-1;
+  if(fi>=0)h=gPlantInfo(fi);else if(gHover>=0)h=gSeedInfo(gHover);else if(gSel>=0)h=gSeedInfo(gSel);
+  else h='<p><b>How the Garden works.</b> Pick a seed, then tap an empty tile to plant it. Plants grow each tick and give a little of their effect while young, all of it once mature. Harvest a mature plant to keep its seed. Different plants side by side can cross-breed new ones on the empty tiles between them.</p>';
+  if(h!==el._h){el._h=h;el.innerHTML=h}
+}
+function gRenderTimer(){if(!gOpen)return;const g=S.garden,ms=soilMs(),left=Math.max(0,g.next-Date.now());$('#gTickT').textContent=g.frozen?'Frozen':`Next tick in ${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;$('#gTickF').style.width=(g.frozen?0:clamp(1-left/ms,0,1)*100).toFixed(1)+'%'}
+function gBuild(){
+  if(gTiles.length)return;
+  gPlotEl.innerHTML=Array.from({length:36},(_,i)=>`<button class="gt" data-t="${i}"><svg class="gs" aria-hidden="true"><use/></svg><i></i></button>`).join('');
+  gTiles=[...gPlotEl.children].map(el=>({el,svg:el.firstElementChild,u:el.querySelector('use'),bar:el.querySelector('i'),sig:''}));
+  gSeedsEl.innerHTML=PLANTS.map(p=>`<button class="gsd" data-s="${p.i}" style="--pc:${p.c}"><svg aria-hidden="true"><use href="#p${p.i}"/></svg></button>`).join('');
+  gSeedEls=[...gSeedsEl.children];
+}
+function gRender(){
+  if(!gOpen)return;const g=S.garden,d=gDim();
+  if(gConfirm&&Date.now()-gConfirmT>3500){gConfirm='';gSig=''}
+  $('#gSub').textContent=`Cocoa farm level ${S.lvl[3]} · ${d[0]}×${d[1]} plot${S.lvl[3]<9?` · bigger at level ${S.lvl[3]+1}`:''}`;
+  gPlotEl.dataset.soil=SOILS[g.soil].k;gPlotEl.classList.toggle('frz',g.frozen);
+  for(let i=0;i<36;i++){const T=gTiles[i],t=g.plot[i],av=gAvailI(i);
+    let sig=av?(t[0]?`${t[0]}|${gStage(PLANTS[t[0]-1],t[1])}|${Math.round(t[1]*2)}`:'e'):'x';sig+=gFocus===i?'f':'';
+    if(sig===T.sig)continue;T.sig=sig;
+    T.el.classList.toggle('off',!av);T.el.classList.toggle('foc',gFocus===i);T.el.disabled=!av;
+    if(!av||!t[0]){T.svg.style.display='none';T.bar.hidden=true;T.el.setAttribute('aria-label',av?'Empty tile':'Locked tile');continue}
+    const p=PLANTS[t[0]-1],st=gStage(p,t[1]),fun=p.t==='fungus',pre=t[1]<p.mat;
+    T.u.setAttribute('href',st>=3?'#p'+p.i:fun?(st===1?'#fs1':'#fs2'):(st===1?'#sp1':'#sp2'));
+    T.svg.style.display='';T.bar.hidden=false;T.svg.style.setProperty('--pc',p.c);T.svg.setAttribute('class','gs s'+st);
+    T.bar.className=pre?'':'ripe';T.bar.style.width=(pre?t[1]/p.mat*76:p.imm?76:Math.max(0,(100-t[1])/(100-p.mat))*76).toFixed(1)+'%';
+    T.el.setAttribute('aria-label',`${p.n}, ${pre?Math.floor(t[1]/p.mat*100)+'% grown':'mature'}`);
+  }
+  gSeedEls.forEach((el,k)=>{const p=PLANTS[k],has=g.seeds.includes(p.k);el.classList.toggle('lock',!has);el.classList.toggle('sel',gSel===k);el.classList.toggle('no',has&&S.cookies<plantCost(p));el.setAttribute('aria-label',has?`${p.n} seed, ${fmt(plantCost(p))} cookies`:'Undiscovered seed');el.setAttribute('aria-pressed',gSel===k)});
+  $('#gSeedN').textContent=`${g.seeds.length} of ${PLANTS.length} found`;
+  const all=g.seeds.length>=PLANTS.length,sig=`${g.frozen}|${gConfirm}|${all}|${g.soil}|${SOILS.map(s=>S.owned[3]>=s.req?1:0).join('')}`;
+  if(sig!==gSig){gSig=sig;
+    $('#gTools').innerHTML=`<button class="btn" data-gtool="harvest">Harvest mature</button><button class="btn${gConfirm==='clear'?' red':''}" data-gtool="clear">${gConfirm==='clear'?'Tap again to clear':'Clear plot'}</button><button class="btn" data-gtool="freeze" aria-pressed="${g.frozen}">${g.frozen?'Unfreeze':'Freeze'}</button>${all?`<button class="btn gold" data-gtool="restart">${gConfirm==='restart'?'Tap again to start over':'Start over for 10 clumps'}</button>`:''}`;
+    $('#gSoils').innerHTML=SOILS.map((s,k)=>{const lock=S.owned[3]<s.req;return `<button class="gsl${g.soil===k?' on':''}${lock?' lock':''}" data-soil="${k}" aria-pressed="${g.soil===k}"><span>${s.n}</span><small>${lock?`Needs ${s.req} cocoa farms`:`Ticks every ${s.tick} min`}</small></button>`}).join('');
+  }
+  const ef=Object.keys(EFF).filter(k=>Math.abs(GE[k])>1e-9);
+  $('#gEffs').innerHTML=g.frozen?'<div>Frozen: plant effects are paused.</div>':ef.length?ef.map(k=>`<div>${effLine(k,GE[k])}</div>`).join('')+`<div class="gsoilfx">${SOILS[g.soil].n}: effects ×${SOILS[g.soil].eff}</div>`:'<div>None yet. Plants give a little while young and their full effect once mature.</div>';
+  gRenderInfo();gRenderTimer();
+}
+function openGarden(){if(!gOn())return;hideTip();if(modal.classList.contains('on'))closeModal();gOpen=true;gardenEl.hidden=false;gBuild();gSig='';for(const T of gTiles)T.sig='';gRender();S.garden.seen=true;Sfx.tick();try{$('#gClose').focus({preventScroll:true})}catch(e){}}
+function closeGarden(){if(!gOpen)return;gOpen=false;gardenEl.hidden=true;gFocus=-1;gHover=-1;hideTip();try{gardenBtn.focus({preventScroll:true})}catch(e){}}
+function gHarvestUI(i){const m=gHarvest(i);gFocus=-1;if(m)gMsg(m);gRender()}
+
+/* ---------- events: clumps, levels, garden, store controls ---------- */
+clumpBtn.addEventListener('click',()=>{Sfx.init();if(clumpStage()===2)doClumpHarvest();else{Sfx.tick();showTip({k:'clump',card:true},clumpBtn)}});
+if(FINE){clumpBtn.addEventListener('pointerenter',()=>{if(!(tipFor&&tipFor.card))showTip({k:'clump'},clumpBtn)});clumpBtn.addEventListener('pointerleave',()=>{if(tipFor&&tipFor.k==='clump'&&!tipFor.card)hideTip()})}
+gardenBtn.addEventListener('click',()=>{Sfx.init();openGarden()});
+cmpBtn.addEventListener('click',()=>{S.compact=!S.compact;applyCompact();Sfx.tick();saveLocal()});
+buyAllBtn.addEventListener('click',()=>{Sfx.init();buyAll()});
+$('#gClose').addEventListener('click',()=>{Sfx.tick();closeGarden()});
+gPlotEl.addEventListener('click',e=>{const el=e.target.closest('.gt');if(!el||el.disabled)return;const i=+el.dataset.t,t=S.garden.plot[i];
+  if(t[0]){if(FINE)gHarvestUI(i);else{gFocus=gFocus===i?-1:i;gHover=-1;gRender()}return}
+  gFocus=-1;if(gSel>=0)gPlant(i,gSel);else{gMsg('Pick a seed first, then tap an empty tile.');gRender()}});
+if(FINE){gPlotEl.addEventListener('pointerover',e=>{const el=e.target.closest('.gt'),i=el?+el.dataset.t:-1,nf=i>=0&&S.garden.plot[i][0]?i:-1;if(nf!==gFocus){gFocus=nf;gRender()}});gPlotEl.addEventListener('pointerleave',()=>{if(gFocus>=0){gFocus=-1;gRender()}})}
+function gKeep(el,fn){const y0=el.getBoundingClientRect().top;fn();const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)gardenEl.scrollTop+=d}
+gSeedsEl.addEventListener('click',e=>{const el=e.target.closest('.gsd');if(!el)return;const k=+el.dataset.s,p=PLANTS[k];gFocus=-1;
+  if(!S.garden.seeds.includes(p.k)){gHover=k;Sfx.deny();gKeep(el,gRender);return}
+  gHover=-1;gSel=gSel===k?-1:k;Sfx.tick();gKeep(el,gRender)});
+if(FINE){gSeedsEl.addEventListener('pointerover',e=>{const el=e.target.closest('.gsd'),k=el?+el.dataset.s:-1;if(k!==gHover){gHover=k;gKeep(el||gSeedsEl,gRenderInfo)}});gSeedsEl.addEventListener('pointerleave',()=>{gHover=-1;gKeep(gSeedsEl,gRenderInfo)})}
+$('#gTools').addEventListener('click',e=>{const b=e.target.closest('[data-gtool]');if(b)gToolUse(b.dataset.gtool)});
+$('#gSoils').addEventListener('click',e=>{const b=e.target.closest('[data-soil]');if(b)gSoil(+b.dataset.soil)});
+$('#gInfo').addEventListener('click',e=>{const b=e.target.closest('[data-gh]');if(b)gHarvestUI(+b.dataset.gh)});
 
 /* ---------- events ---------- */
 const cvPos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -1350,15 +1929,15 @@ bakeBtn.addEventListener('click',()=>{Sfx.init();clickCookie(CX+R_(-R*.4,R*.4),C
 bakeBtn.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
 for(const ev of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(ev,()=>Sfx.unlock(),{capture:true,passive:true});
 document.addEventListener('pointerdown',e=>{if(tipFor&&tipFor.card&&!tip.contains(e.target)&&!e.target.closest('.u,.b'))hideTip()},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('on'))closeModal();else hideTip()}});
-blds.addEventListener('click',e=>{const el=e.target.closest('.b');if(!el)return;if(lpFired){lpFired=false;return}buyB(+el.dataset.i,el)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(gOpen&&!modal.classList.contains('on')){closeGarden();return}if(modal.classList.contains('on'))closeModal();else hideTip()}});
+blds.addEventListener('click',e=>{const lv=e.target.closest('.lv');if(lv){Sfx.tick();showTip({k:'lv',i:+lv.dataset.lv,card:true},lv);return}const el=e.target.closest('.b');if(!el)return;if(lpFired){lpFired=false;return}buyB(+el.dataset.i,el)});
 blds.addEventListener('pointerdown',e=>{lpFired=false;if(e.pointerType==='mouse')return;const el=e.target.closest('.b');if(!el)return;clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;showTip({k:'b',i:+el.dataset.i,card:true},el);buzz(12)},480)});
 for(const ev of ['pointerup','pointercancel','pointerleave'])blds.addEventListener(ev,()=>clearTimeout(lpT));
 blds.addEventListener('contextmenu',e=>e.preventDefault());
-ups.addEventListener('click',e=>{const el=e.target.closest('.u');if(!el)return;const id=el.dataset.u;if(FINE||(tipFor&&tipFor.card&&tipFor.k==='u'&&tipFor.id===id))buyU(id);else showTip({k:'u',id,card:true},el)});
-tip.addEventListener('click',e=>{const b=e.target.closest('[data-buyu],[data-buyb]');if(!b)return;if(b.dataset.buyu)buyU(b.dataset.buyu);else buyB(+b.dataset.buyb)});
-const overTip=e=>{const b=e.target.closest('.b,.u');if(!b||b===tipAnchor)return;showTip(b.classList.contains('b')?{k:'b',i:+b.dataset.i}:{k:'u',id:b.dataset.u},b)};
-if(FINE){blds.addEventListener('pointerover',overTip);ups.addEventListener('pointerover',overTip);blds.addEventListener('pointerleave',hideTip);ups.addEventListener('pointerleave',hideTip)}
+ups.addEventListener('click',e=>{if(e.target.closest('.uall')){buyAll();return}const el=e.target.closest('.u');if(!el)return;const id=el.dataset.u;if(FINE||(tipFor&&tipFor.card&&tipFor.k==='u'&&tipFor.id===id))buyU(id);else showTip({k:'u',id,card:true},el)});
+tip.addEventListener('click',e=>{const x=e.target.closest('[data-lvup],[data-clh],[data-garden]');if(x){if(x.dataset.lvup)levelUp(+x.dataset.lvup);else if(x.dataset.clh)doClumpHarvest();else{hideTip();openGarden()}return}const b=e.target.closest('[data-buyu],[data-buyb]');if(!b)return;if(b.dataset.buyu)buyU(b.dataset.buyu);else buyB(+b.dataset.buyb)});
+const overTip=e=>{if(tipFor&&tipFor.card)return;const b=e.target.closest('.b,.u');if(!b||b===tipAnchor)return;showTip(b.classList.contains('b')?{k:'b',i:+b.dataset.i}:{k:'u',id:b.dataset.u},b)};
+if(FINE){blds.addEventListener('pointerover',overTip);ups.addEventListener('pointerover',overTip);const hideHover=()=>{if(!(tipFor&&tipFor.card))hideTip()};blds.addEventListener('pointerleave',hideHover);ups.addEventListener('pointerleave',hideHover)}
 const focusTip=e=>{const b=e.target.closest('.b,.u');if(b&&b.matches(':focus-visible'))showTip(b.classList.contains('b')?{k:'b',i:+b.dataset.i}:{k:'u',id:b.dataset.u},b)};
 blds.addEventListener('focusin',focusTip);ups.addEventListener('focusin',focusTip);
 const blurTip=()=>{if(tipFor&&!tipFor.card)hideTip()};blds.addEventListener('focusout',blurTip);ups.addEventListener('focusout',blurTip);
@@ -1374,7 +1953,7 @@ modal.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.t){Sfx.tick();mTab=t.dataset.t;rbConfirm=false;for(const x of sheet.querySelectorAll('[role=tab]'))x.setAttribute('aria-selected',x===t);renderTab();if(mTab==='trophies'){newAch=0;updDot()}return}
   if(t.dataset.a){selA(t.dataset.a,t);return}
-  if(t.dataset.o){const k=t.dataset.o;S[k]=!S[k];t.setAttribute('aria-pressed',S[k]);Sfx.unlock();Sfx.tick();if(k==='snd')updSnd();if(k==='fx')RAIN.length=0;if(k==='shortNum'){lastCount='';lastPs='';updStore(true);updUps(true);refreshTip()}saveLocal();cloudMark();return}
+  if(t.dataset.o){const k=t.dataset.o;S[k]=!S[k];t.setAttribute('aria-pressed',S[k]);Sfx.unlock();Sfx.tick();if(k==='snd')updSnd();if(k==='fx')RAIN.length=0;if(k==='compact')applyCompact();if(k==='shortNum'){lastCount='';lastPs='';updStore(true);updUps(true);refreshTip()}saveLocal();cloudMark();return}
   switch(t.id){
     case 'mx':Sfx.tick();closeModal();break;
     case 'uiDn':setUI(S.ui-.1);break;
@@ -1406,7 +1985,7 @@ function frame(now){
   let dt=(now-last)/1000;last=now;
   if(dt>1.5){const away=dt;produce(away,1);for(const k in buffs)buffs[k].t-=away;starT-=away;dt=.016}
   dt=clamp(dt,0,.05);const t=now/1000;
-  update(dt,t);render(t);uiTick(dt);
+  update(dt,t);if(!gOpen)render(t);uiTick(dt);
 }
 function start(hot){
   if(booted)return;booted=true;
@@ -1420,8 +1999,10 @@ function start(hot){
   upd('news3',['New in this update','Rare red star cookies, and an interface size setting in Options.','star-r','#ff6b7a']);
   upd('news4',['New in this update','See your clicks per second at the top. Your best is saved in Stats.','mitt','#ffd157']);
   upd('news5',['New in this update','36 new buildings wait beyond the Big Crunch, for 50 in all.','b14','#ffcf70']);
+  upd('news6',['New in this update','Sugar clumps, building levels and a Garden on your Cocoa farm. Plus Buy all and a compact building list.','clump','#ff9ad5']);
   applyUI();buildStatic();buildStore();layout();if(!ckSpr)buildSprites();
   refreshAll();hint.textContent=(FINE?'Click':'Tap')+' the cookie';
+  clumpTick();{const grew=gardenTick();if(grew>2)setTimeout(()=>toast('Your garden kept growing',`${grew} garden ticks passed while you were away.`,'i-sprout','#a7dc80'),3400)}updClump(true);
   starT=S.starsAll?nextStar():28;
   new ResizeObserver(()=>layout()).observe(stage);try{document.fonts.ready.then(()=>fitBand(true))}catch(e){}
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame)});
@@ -1430,7 +2011,7 @@ function start(hot){
   cloudInit();
   if(!storeOK)setTimeout(()=>{if(!cloud.ref)toast('Progress won\u2019t be kept here','Open the game in a web browser, or copy your save code in Options.','ck','#ff9db3')},2500);
 }
-window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},buff(k,d){addBuff(k,d||20,k==='rush'?7:k==='crim'?777:77)},redStar(){spawnStar(true)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,m:()=>M,up(id){S.cookies+=UID[id].cost;buyU(id)},layout,fmt,fmtS,data:()=>({B,U,A,SYN,SPEC,FLAV,NEWS,ERAS})};
+window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},buff(k,d){addBuff(k,d||20,k==='rush'?7:k==='crim'?777:77)},redStar(){spawnStar(true)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,m:()=>M,up(id){S.cookies+=UID[id].cost;buyU(id)},layout,fmt,fmtS,data:()=>({B,U,A,SYN,SPEC,FLAV,NEWS,ERAS,PLANTS,SOILS,MUTS}),lumps(n){S.lumps=n;updClump(true);updStore(true)},lvl(i,n){S.lvl[i]=n;recalc();updStore(true);updClump(true);if(gOpen){gSig='';gRender()}},garden:()=>S.garden,gtick(n){for(let k=0;k<n;k++)gTick();recalc();if(gOpen)gRender()},ge:()=>GE,openGarden,closeGarden,clumpTick,fmtL,named2,allSeeds(){S.garden.seeds=PLANTS.map(p=>p.k);if(gOpen)gRender()}};
 const HOT=window.claude&&window.claude.hot;
 try{if(HOT&&typeof HOT.ready==='function')HOT.ready(start);else start(HOT&&HOT.data||{})}catch(e){start({})}
 setTimeout(()=>start({}),1500);
