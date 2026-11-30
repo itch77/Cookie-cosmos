@@ -10,7 +10,7 @@
 <style>
 /* VOICE   occasion: a cosy, greedy midnight bake that grows into a cosmic cookie empire
    IDEA    a patisserie window after dark: one perfect cookie under warm light, strawberry glaze dripping over the scoreboard, a chocolate-bar shop counter
-   PICTURE the giant canvas-baked cookie (cracks, sugar, glossy chips) with light rays, crumbs and star cookies; the sky drifts from kitchen to cosmos as you grow
+   PICTURE the giant canvas-baked cookie (cracks, sugar, glossy chips) with light rays, crumbs and golden cookies; the sky drifts from kitchen to cosmos as you grow
    COLOUR  cocoa ground #1c0f09, strawberry glaze #ff6d90, butter gold #ffc65a, cream ink #fff1dc
    TYPE    Fraunces (soft axis) for numbers and names, Nunito for controls and copy
    LAYOUT  laptop: stage left, shop column right; phone: stage on the top half, shop below, all in one screen */
@@ -566,8 +566,7 @@ html.nw .lcon{grid-template-columns:3.5rem minmax(0,1fr);gap:0.75rem;padding:0.8
 <radialGradient id="gZero" cx=".5" cy=".5" r=".5"><stop offset=".25" stop-color="#7af0ff" stop-opacity="0"/><stop offset=".55" stop-color="#7af0ff" stop-opacity=".55"/><stop offset="1" stop-color="#10213a" stop-opacity="0"/></radialGradient>
 <linearGradient id="gDream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ff9ec4"/></linearGradient>
 <radialGradient id="gGlass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#a5dcff" stop-opacity=".6"/></radialGradient>
-<linearGradient id="gStarR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9d9"/><stop offset=".5" stop-color="#ff4d5e"/><stop offset="1" stop-color="#b3132b"/></linearGradient>
-<linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#f08a12"/></linearGradient>
+<radialGradient id="gGold" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6c4"/><stop offset=".42" stop-color="#ffd54a"/><stop offset=".82" stop-color="#f2a11a"/><stop offset="1" stop-color="#cf7d08"/></radialGradient><radialGradient id="gGoldR" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffd8dc"/><stop offset=".42" stop-color="#ff5d6c"/><stop offset=".82" stop-color="#d81e38"/><stop offset="1" stop-color="#9c0f26"/></radialGradient>
 </defs>
 <symbol id="b0" viewBox="0 0 64 64"><g transform="rotate(38 32 32)"><g fill="none" stroke-linecap="round"><g stroke="#2b1710" stroke-width="6"><path d="M32 37C17 29 18 6 32 4C46 6 47 29 32 37"/><path d="M32 37C24 29 24 6 32 4C40 6 40 29 32 37"/><path d="M32 37V4"/></g><g stroke="#eef4f7" stroke-width="2.6"><path d="M32 37C17 29 18 6 32 4C46 6 47 29 32 37"/><path d="M32 37C24 29 24 6 32 4C40 6 40 29 32 37"/><path d="M32 37V4"/></g></g><rect x="26.5" y="37" width="11" height="24" rx="5.5" fill="#d18a45" stroke="#2b1710" stroke-width="3"/><rect x="29.2" y="41" width="3" height="15" rx="1.5" fill="#f6c58f"/><rect x="27.5" y="33.5" width="9" height="6" rx="2" fill="#aab6bd" stroke="#2b1710" stroke-width="2.5"/></g></symbol>
 <symbol id="b1" viewBox="0 0 64 64"><path d="M21 57.5l11 5 11-5" fill="#ef5d5d" stroke="#2b1710" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="44" r="13.5" fill="#ffd3b0" stroke="#2b1710" stroke-width="3"/><circle cx="27" cy="42.5" r="1.9" fill="#2b1710"/><circle cx="37" cy="42.5" r="1.9" fill="#2b1710"/><circle cx="23.8" cy="47.5" r="2.6" fill="#ff8f8f" opacity=".65"/><circle cx="40.2" cy="47.5" r="2.6" fill="#ff8f8f" opacity=".65"/><path d="M27.5 49c2.2 2.6 6.8 2.6 9 0" stroke="#2b1710" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17 27A7.5 7.5 0 0 1 15.5 12.5A9 9 0 0 1 32 7.5A9 9 0 0 1 48.5 12.5A7.5 7.5 0 0 1 47 27Z" fill="#fff" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M22 15c1.2-3 3.5-4.6 6.5-5" stroke="#dcd2c6" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="17" y="23.5" width="30" height="8" rx="2.5" fill="#f1e4d2" stroke="#2b1710" stroke-width="3"/></symbol>
@@ -622,8 +621,8 @@ html.nw .lcon{grid-template-columns:3.5rem minmax(0,1fr);gap:0.75rem;padding:0.8
 <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dc9a55" stroke="#2b1710" stroke-width="2"/><circle cx="8.5" cy="9" r="1.8" fill="#3a1a0a"/><circle cx="14.6" cy="7.8" r="1.4" fill="#3a1a0a"/><circle cx="15" cy="14.2" r="1.9" fill="#3a1a0a"/><circle cx="9.4" cy="15.6" r="1.3" fill="#3a1a0a"/><path d="M5.6 9a7 7 0 0 1 4-3.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="jar" viewBox="0 0 64 64"><path d="M17 15h30v4c4 3 6 7 6 12v18a9 9 0 0 1-9 9H20a9 9 0 0 1-9-9V31c0-5 2-9 6-12z" fill="#fff" fill-opacity=".55" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M14 33h36v15a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7z" style="fill:var(--j,#e5a54b)"/><path d="M14.5 33h35" stroke="#2b1710" stroke-opacity=".25" stroke-width="2"/><path d="M19 24v22" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><circle cx="40" cy="42" r="3" fill="#fff" opacity=".45"/><rect x="18" y="6" width="28" height="9" rx="3" fill="#d18a45" stroke="#2b1710" stroke-width="3"/></symbol>
 <symbol id="mitt" viewBox="0 0 64 64"><g transform="rotate(-10 32 32)"><path d="M21 46V22C21 13 26 7 33 7S45 13 45 22V31L50 25C52 22.5 56 23 57 26S56.5 30 55 32L46 45Z" style="fill:var(--k,#ff7a7a)" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><path d="M27 17l7 7M26 27l9 9M33 13l7 7" stroke="#2b1710" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/><path d="M25 19a8 8 0 0 1 5-7" stroke="#fff" stroke-opacity=".65" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="18" y="44" width="31" height="14" rx="4" fill="#fbe8cf" stroke="#2b1710" stroke-width="3"/></g></symbol>
-<symbol id="star" viewBox="0 0 64 64"><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="#b25d0e" stroke="#b25d0e" stroke-width="8" stroke-linejoin="round"/><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="url(#gStar)" stroke="url(#gStar)" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 15.9L36.5 23.5L47.3 26.9L39.7 34.5L41.5 44.9L32 39.8L22.5 44.9L24.3 34.5L16.7 26.9L27.5 23.5Z" fill="none" stroke="#fff7d6" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="25" cy="24.5" rx="5" ry="2.8" transform="rotate(-32 25 24.5)" fill="#fff" opacity=".75"/></symbol>
-<symbol id="star-r" viewBox="0 0 64 64"><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="#7d0d1c" stroke="#7d0d1c" stroke-width="8" stroke-linejoin="round"/><path d="M32 6L39.6 21.5L56.7 24L44.4 36L47.3 53L32 45L16.7 53L19.6 36L7.3 24L24.4 21.5Z" fill="url(#gStarR)" stroke="url(#gStarR)" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 15.9L36.5 23.5L47.3 26.9L39.7 34.5L41.5 44.9L32 39.8L22.5 44.9L24.3 34.5L16.7 26.9L27.5 23.5Z" fill="none" stroke="#ffe3e3" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round"/><ellipse cx="25" cy="24.5" rx="5" ry="2.8" transform="rotate(-32 25 24.5)" fill="#fff" opacity=".75"/></symbol>
+<symbol id="star" viewBox="0 0 64 64"><path d="M56.6 30.8Q56.7 33 56.2 35.1Q55.8 37.2 55.1 39.2Q54.4 41.2 53.6 43.1Q52.8 45 51.6 46.8Q50.5 48.5 48.9 49.9Q47.3 51.3 45.5 52.3Q43.7 53.3 41.8 54.1Q40 54.9 38 55.5Q36.1 56.1 34 56.4Q32 56.7 29.9 56.7Q27.8 56.7 25.7 56.4Q23.6 56.1 21.5 55.4Q19.5 54.7 17.7 53.5Q15.9 52.2 14.6 50.5Q13.3 48.7 12.4 46.7Q11.6 44.8 10.9 42.9Q10.2 40.9 9.6 39Q9 37.1 8.7 35Q8.4 33 8.6 30.9Q8.7 28.9 9.2 26.9Q9.6 24.9 10.4 22.9Q11.1 21 12.3 19.2Q13.4 17.4 14.9 15.9Q16.4 14.5 18.2 13.2Q19.9 12 21.7 11Q23.6 9.9 25.6 9.2Q27.7 8.5 29.8 8.5Q32 8.4 34.1 9Q36.1 9.6 38 10.4Q39.9 11.3 41.7 12.2Q43.5 13.1 45.2 14.1Q47 15.2 48.5 16.5Q50.1 17.8 51.5 19.4Q52.8 21 54 22.8Q55.1 24.6 55.8 26.6Q56.5 28.7 56.6 30.8Z" fill="#7c4204" stroke="#7c4204" stroke-width="7" stroke-linejoin="round"/><path d="M56.6 30.8Q56.7 33 56.2 35.1Q55.8 37.2 55.1 39.2Q54.4 41.2 53.6 43.1Q52.8 45 51.6 46.8Q50.5 48.5 48.9 49.9Q47.3 51.3 45.5 52.3Q43.7 53.3 41.8 54.1Q40 54.9 38 55.5Q36.1 56.1 34 56.4Q32 56.7 29.9 56.7Q27.8 56.7 25.7 56.4Q23.6 56.1 21.5 55.4Q19.5 54.7 17.7 53.5Q15.9 52.2 14.6 50.5Q13.3 48.7 12.4 46.7Q11.6 44.8 10.9 42.9Q10.2 40.9 9.6 39Q9 37.1 8.7 35Q8.4 33 8.6 30.9Q8.7 28.9 9.2 26.9Q9.6 24.9 10.4 22.9Q11.1 21 12.3 19.2Q13.4 17.4 14.9 15.9Q16.4 14.5 18.2 13.2Q19.9 12 21.7 11Q23.6 9.9 25.6 9.2Q27.7 8.5 29.8 8.5Q32 8.4 34.1 9Q36.1 9.6 38 10.4Q39.9 11.3 41.7 12.2Q43.5 13.1 45.2 14.1Q47 15.2 48.5 16.5Q50.1 17.8 51.5 19.4Q52.8 21 54 22.8Q55.1 24.6 55.8 26.6Q56.5 28.7 56.6 30.8Z" fill="url(#gGold)"/><ellipse cx="22.5" cy="25" rx="4.6" ry="3.8" transform="rotate(-20 22.5 25)" fill="#b66d08"/><circle cx="21" cy="23.5" r="1.4" fill="#fff0b0" fill-opacity=".75"/><ellipse cx="37.5" cy="21.5" rx="3.9" ry="3.2" transform="rotate(30 37.5 21.5)" fill="#b66d08"/><circle cx="36.3" cy="20.3" r="1.2" fill="#fff0b0" fill-opacity=".75"/><ellipse cx="44.5" cy="34.5" rx="4.5" ry="3.7" transform="rotate(10 44.5 34.5)" fill="#b66d08"/><circle cx="43.1" cy="33.1" r="1.3" fill="#fff0b0" fill-opacity=".75"/><ellipse cx="31.5" cy="41.5" rx="4.3" ry="3.5" transform="rotate(-35 31.5 41.5)" fill="#b66d08"/><circle cx="30.1" cy="40.1" r="1.3" fill="#fff0b0" fill-opacity=".75"/><ellipse cx="19.5" cy="40" rx="3.3" ry="2.7" transform="rotate(15 19.5 40)" fill="#b66d08"/><circle cx="18.4" cy="38.9" r="1" fill="#fff0b0" fill-opacity=".75"/><ellipse cx="33" cy="31.5" rx="2.7" ry="2.2" transform="rotate(60 33 31.5)" fill="#b66d08"/><circle cx="32.1" cy="30.6" r="0.8" fill="#fff0b0" fill-opacity=".75"/><path d="M14.5 30.5A18 18 0 0 1 26 15.5" fill="none" stroke="#fffbe8" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><ellipse cx="25" cy="19.5" rx="6.5" ry="2.4" transform="rotate(-38 25 19.5)" fill="#fff" fill-opacity=".9"/><path d="M50 6.5L51.8 11.2L56.5 13L51.8 14.8L50 19.5L48.2 14.8L43.5 13L48.2 11.2Z" fill="#fff" stroke="#7c4204" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+<symbol id="star-r" viewBox="0 0 64 64"><path d="M56.6 30.8Q56.7 33 56.2 35.1Q55.8 37.2 55.1 39.2Q54.4 41.2 53.6 43.1Q52.8 45 51.6 46.8Q50.5 48.5 48.9 49.9Q47.3 51.3 45.5 52.3Q43.7 53.3 41.8 54.1Q40 54.9 38 55.5Q36.1 56.1 34 56.4Q32 56.7 29.9 56.7Q27.8 56.7 25.7 56.4Q23.6 56.1 21.5 55.4Q19.5 54.7 17.7 53.5Q15.9 52.2 14.6 50.5Q13.3 48.7 12.4 46.7Q11.6 44.8 10.9 42.9Q10.2 40.9 9.6 39Q9 37.1 8.7 35Q8.4 33 8.6 30.9Q8.7 28.9 9.2 26.9Q9.6 24.9 10.4 22.9Q11.1 21 12.3 19.2Q13.4 17.4 14.9 15.9Q16.4 14.5 18.2 13.2Q19.9 12 21.7 11Q23.6 9.9 25.6 9.2Q27.7 8.5 29.8 8.5Q32 8.4 34.1 9Q36.1 9.6 38 10.4Q39.9 11.3 41.7 12.2Q43.5 13.1 45.2 14.1Q47 15.2 48.5 16.5Q50.1 17.8 51.5 19.4Q52.8 21 54 22.8Q55.1 24.6 55.8 26.6Q56.5 28.7 56.6 30.8Z" fill="#5a0612" stroke="#5a0612" stroke-width="7" stroke-linejoin="round"/><path d="M56.6 30.8Q56.7 33 56.2 35.1Q55.8 37.2 55.1 39.2Q54.4 41.2 53.6 43.1Q52.8 45 51.6 46.8Q50.5 48.5 48.9 49.9Q47.3 51.3 45.5 52.3Q43.7 53.3 41.8 54.1Q40 54.9 38 55.5Q36.1 56.1 34 56.4Q32 56.7 29.9 56.7Q27.8 56.7 25.7 56.4Q23.6 56.1 21.5 55.4Q19.5 54.7 17.7 53.5Q15.9 52.2 14.6 50.5Q13.3 48.7 12.4 46.7Q11.6 44.8 10.9 42.9Q10.2 40.9 9.6 39Q9 37.1 8.7 35Q8.4 33 8.6 30.9Q8.7 28.9 9.2 26.9Q9.6 24.9 10.4 22.9Q11.1 21 12.3 19.2Q13.4 17.4 14.9 15.9Q16.4 14.5 18.2 13.2Q19.9 12 21.7 11Q23.6 9.9 25.6 9.2Q27.7 8.5 29.8 8.5Q32 8.4 34.1 9Q36.1 9.6 38 10.4Q39.9 11.3 41.7 12.2Q43.5 13.1 45.2 14.1Q47 15.2 48.5 16.5Q50.1 17.8 51.5 19.4Q52.8 21 54 22.8Q55.1 24.6 55.8 26.6Q56.5 28.7 56.6 30.8Z" fill="url(#gGoldR)"/><ellipse cx="22.5" cy="25" rx="4.6" ry="3.8" transform="rotate(-20 22.5 25)" fill="#8e0b20"/><circle cx="21" cy="23.5" r="1.4" fill="#ffb3bd" fill-opacity=".75"/><ellipse cx="37.5" cy="21.5" rx="3.9" ry="3.2" transform="rotate(30 37.5 21.5)" fill="#8e0b20"/><circle cx="36.3" cy="20.3" r="1.2" fill="#ffb3bd" fill-opacity=".75"/><ellipse cx="44.5" cy="34.5" rx="4.5" ry="3.7" transform="rotate(10 44.5 34.5)" fill="#8e0b20"/><circle cx="43.1" cy="33.1" r="1.3" fill="#ffb3bd" fill-opacity=".75"/><ellipse cx="31.5" cy="41.5" rx="4.3" ry="3.5" transform="rotate(-35 31.5 41.5)" fill="#8e0b20"/><circle cx="30.1" cy="40.1" r="1.3" fill="#ffb3bd" fill-opacity=".75"/><ellipse cx="19.5" cy="40" rx="3.3" ry="2.7" transform="rotate(15 19.5 40)" fill="#8e0b20"/><circle cx="18.4" cy="38.9" r="1" fill="#ffb3bd" fill-opacity=".75"/><ellipse cx="33" cy="31.5" rx="2.7" ry="2.2" transform="rotate(60 33 31.5)" fill="#8e0b20"/><circle cx="32.1" cy="30.6" r="0.8" fill="#ffb3bd" fill-opacity=".75"/><path d="M14.5 30.5A18 18 0 0 1 26 15.5" fill="none" stroke="#fff0f2" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><ellipse cx="25" cy="19.5" rx="6.5" ry="2.4" transform="rotate(-38 25 19.5)" fill="#fff" fill-opacity=".9"/><path d="M50 6.5L51.8 11.2L56.5 13L51.8 14.8L50 19.5L48.2 14.8L43.5 13L48.2 11.2Z" fill="#fff" stroke="#5a0612" stroke-width="1.2" stroke-linejoin="round"/></symbol>
 <symbol id="spark" viewBox="0 0 64 64"><path d="M32 4C34 22 42 30 60 32C42 34 34 42 32 60C30 42 22 34 4 32C22 30 30 22 32 4Z" fill="#fff6cf" stroke="#2b1710" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="12" r="3.5" fill="#fff6cf" stroke="#2b1710" stroke-width="2"/></symbol>
 <symbol id="i-tro" viewBox="0 0 24 24"><path d="M7 3.5h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.5H4.5a3 3 0 0 0 3 4.2M17 5.5h2.5a3 3 0 0 1-3 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5v4" stroke="currentColor" stroke-width="2.4"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V6M15 20v-9M20 20V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -852,9 +851,9 @@ const MITTS=[
  ['Infinity mitts',6e14,1,7500,'#86dcff','Every click echoes forever.'],
 ];
 const STARU=[
- ['Star chart',77777,3,'Star cookies appear twice as often.','Plotted by a very patient astronomer.'],
- ['Long exposure',7777777,7,'Star cookies stay twice as long.','Hold still and let the light in.'],
- ['Supernova sugar',777777777,27,'Star cookie effects last twice as long.','Sweetness at the speed of light.'],
+ ['Star chart',77777,3,'Golden cookies appear twice as often.','Plotted by a very patient astronomer.'],
+ ['Long exposure',7777777,7,'Golden cookies stay twice as long.','Hold still and let the light in.'],
+ ['Supernova sugar',777777777,27,'Golden cookie effects last twice as long.','Sweetness at the speed of light.'],
 ];
 const U=[],UID={};
 const addU=u=>{U.push(u);UID[u.id]=u};
@@ -875,14 +874,14 @@ const addA=(id,name,desc,icon,col,test)=>{const a={id,name,desc,icon,col,test};A
 [[1,'Warm oven'],[10,'Rising dough'],[100,'Steady batch'],[1e3,'Production line'],[1e4,'Sweet machine'],[1e5,'Sugar storm'],[1e6,'Cookie tide'],[1e7,'Crumb comet'],[1e8,'Starlit kitchen'],[1e9,'Galactic bakery'],[1e10,'Universal oven'],[1000000000000.0,"Bouncing oven"],[1000000000000000.0,"Pocket-sized sun"],[1e18,"Dream engine"],[1e21,"Idea factory"],[1e24,"Golden spiral"],[1e27,"Lucky stars"],[1e30,"Clockwork paradox"],[1e33,"Zero to infinity"],[1e36,"Kaleidoscope tide"],[1e39,"Microwave background"],[1e42,"Loading complete"],[1e45,"Saved forever"],[1e48,"Patch day"],[1e51,"Hello there"],[1e54,"Hands free"]].forEach(([n,nm],k)=>addA('cp'+k,nm,`Bake ${nice(n)} cookie${n===1?'':'s'} per second.`,'b1','#ff9db3',()=>M.raw>=n));
 [[1,'First poke'],[100,'Getting the hang of it'],[1000,'Tap tap tap'],[5000,'Finger workout'],[10000,'Legendary thumb']].forEach(([n,nm],k)=>addA('cl'+k,nm,n===1?'Click the cookie.':`Click the cookie ${nice(n)} times.`,'mitt','#7fd1c7',()=>S.clicksAll>=n));
 B.forEach(b=>[[1,'First '+b.lower],[50,cap(b.plural)+' galore'],[100,b.name+' empire']].forEach(([n,nm],k)=>addA(`o${b.i}_${k}`,nm,n===1?`Own your first ${b.lower}.`:`Own ${n} ${b.plural}.`,'b'+b.i,b.color,()=>S.owned[b.i]>=n)));
-[[1,'Wish upon a cookie'],[7,'Lucky seven'],[27,'Constellation'],[77,'Star collector']].forEach(([n,nm],k)=>addA('st'+k,nm,n===1?'Catch a star cookie.':`Catch ${n} star cookies.`,'star','#ffe08a',()=>S.starsAll>=n));
+[[1,'Wish upon a cookie'],[7,'Lucky seven'],[27,'Constellation'],[77,'Star collector']].forEach(([n,nm],k)=>addA('st'+k,nm,n===1?'Catch a golden cookie.':`Catch ${n} golden cookies.`,'star','#ffe08a',()=>S.starsAll>=n));
 [[1,'Better recipes'],[10,'Kitchen gadgets'],[25,'Test kitchen'],[50,'Food science'],[100,'Master pâtissier']].forEach(([n,nm],k)=>addA('up'+k,nm,n===1?'Buy an upgrade.':`Own ${n} upgrades in one universe.`,'jar','#ffb36b',()=>S.ups.length>=n));
 addA('rb0','Fresh start','Rebake the universe.','b13','#ffb59a',()=>S.rebakes>=1);
 addA('rb1','Many-worlds baker','Rebake the universe 5 times.','b13','#d3f8ff',()=>S.rebakes>=5);
 addA('hr0','Family recipe','Collect 10 heirloom recipes.','jar','#ffd157',()=>S.heir>=10);
 addA('fn0','Midnight snack','Bake between midnight and 4 a.m.','b7','#c6d0f0',()=>new Date().getHours()<4);
 addA('fn1','Drum roll','Click the cookie 25 times in 3 seconds.','spark','#ff9c52',()=>flags.drum);
-addA('fn2','Quick catch','Catch a star cookie within a second of it appearing.','star','#ffd157',()=>flags.quick);
+addA('fn2','Quick catch','Catch a golden cookie within a second of it appearing.','star','#ffd157',()=>flags.quick);
 addA('fn3','Shower power','Catch 20 cookies in one cookie shower.','ck','#86dcff',()=>flags.shower);
 addA('gr0','Apprentice program','Teach your bakers a specialty.','b1','#ffa676',()=>SPEC.some(x=>upSet.has('g'+x[0])));
 addA('gr1','Master bakers','Teach your bakers 6 specialties in one universe.','b1','#ffd157',()=>SPEC.filter(x=>upSet.has('g'+x[0])).length>=6);
@@ -890,7 +889,7 @@ addA('sy0','Teamwork','Buy a building synergy.','spark','#86dcff',()=>SYN.some((
 addA('gr2','Guild of a thousand aprons','Teach your bakers 24 specialties in one universe.','b1','#c9b6ff',()=>SPEC.filter(x=>upSet.has('g'+x[0])).length>=24);
 addA('sy1','Everything is connected','Own 15 building synergies in one universe.','spark','#ffb8f0',()=>SYN.filter((x,k)=>upSet.has('y'+k)).length>=15);
 addA('wh0','Stir crazy','Buy Thousand whisks.','b0','#86d6cb',()=>upSet.has('w0'));
-addA('st4','Seeing red','Catch a red star cookie.','star-r','#ff6b7a',()=>S.reds>=1);
+addA('st4','Seeing red','Catch a crimson cookie.','star-r','#ff6b7a',()=>S.reds>=1);
 addA('lp0','Sweet tooth','Harvest a sugar clump.','clump','#ff9ad5',()=>S.lumpsAll>=1);
 addA('lp1','Clump collector','Collect 10 sugar clumps.','clump','#ffd9ef',()=>S.lumpsAll>=10);
 addA('lp2','Crystal palace','Collect 100 sugar clumps.','clump','#d3f8ff',()=>S.lumpsAll>=100);
@@ -1033,7 +1032,7 @@ const PLANTS=[
  {k:'starmillet',n:'Starmillet',t:'crop',c:'#ffcf5a',cost:15,cm:1500,at:2,ar:1.5,mat:40,e:{starGain:1,starDur:.1},q:'Every grain is a tiny shooting star.'},
  {k:'luckleaf',n:'Luckleaf',t:'crop',c:'#5fcf6a',cost:25,cm:77777,at:1,ar:1.5,mat:35,e:{starFreq:1},q:'Three leaves, and every one of them lucky.'},
  {k:'gildleaf',n:'Gilded luckleaf',t:'crop',c:'#ffcf3d',cost:125,cm:7.77e11,at:4,ar:12,mat:50,e:{starFreq:3},q:'Four golden leaves. Finding one is the lucky part.'},
- {k:'glimmerbell',n:'Glimmerbell',t:'crop',c:'#8fe3ff',cost:60,cm:777777,at:5,ar:6,mat:70,e:{starGain:1,starFreq:1},q:'Rings softly whenever a star cookie is near.'},
+ {k:'glimmerbell',n:'Glimmerbell',t:'crop',c:'#8fe3ff',cost:60,cm:777777,at:5,ar:6,mat:70,e:{starGain:1,starFreq:1},q:'Rings softly whenever a golden cookie is near.'},
  {k:'oldroot',n:'Oldroot',t:'crop',c:'#9a6a44',cost:180,cm:1e8,at:.3,ar:.5,mat:90,imm:1,e:{bakers:1},aura:{age:1.03},q:'Older than the bakery. Possibly older than the oven.'},
  {k:'crumbleberry',n:'Crumbleberry',t:'crop',c:'#d9954c',cost:45,cm:1e8,at:1,ar:1,mat:50,e:{prod:1},h:{bank:.03,min:30},q:'Berries that taste exactly like warm cookies.'},
  {k:'fudgetuber',n:'Fudge tuber',t:'crop',c:'#7a4426',cost:15,cm:1e5,at:4,ar:0,mat:25,e:{prod:1},h:{bank:.03,min:3},q:'Dig it up, slice it, call it brownies.'},
@@ -1097,7 +1096,7 @@ const MUTS=[
  [{oldroot:1,crumbcap:1},0,0,[['stillpuff',.002]]]
 ];
 const RULES=MUTS.map(([m,a,x,out])=>({m:Object.entries(m).map(([k,n])=>[PK[k].i,n]),a:Object.entries(a||{}).map(([k,n])=>[PK[k].i,n]),x:Object.entries(x||{}).map(([k,n])=>[PK[k].i,n]),out:out.map(([k,c])=>[PK[k].i,c])}));
-const EFF={prod:['Production',1],click:['Clicking',1],bakers:['Bakers',1],whisks:['Whisks',1],starGain:['Star cookie payouts',1],starFreq:['Star cookie frequency',1],starDur:['Star cookie effect length',1],trophy:['Trophy bonus',1],bldCost:['Building prices',-1],redFreq:['Red star cookie chance',1],shower:['Cookie shower drops',1]};
+const EFF={prod:['Production',1],click:['Clicking',1],bakers:['Bakers',1],whisks:['Whisks',1],starGain:['Golden cookie payouts',1],starFreq:['Golden cookie frequency',1],starDur:['Golden cookie effect length',1],trophy:['Trophy bonus',1],bldCost:['Building prices',-1],redFreq:['Crimson cookie chance',1],shower:['Falling cookie payouts',1]};
 function GZ(){const z={};for(const k in EFF)z[k]=0;return z}
 let GE=GZ();
 const GDIM=[[0,0],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4],[5,5],[6,5],[6,6]];
@@ -1108,7 +1107,7 @@ let legFitK='',legFitM=0,gOpen=false,gSel=-1,gFocus=-1,gHover=-1,gConfirm='',gCo
 
 /* ---------- the constellation: heavenly upgrades, lit with stardust between universes ---------- */
 const HVB={oven:['The Oven','Production',-90,1090],crown:['The Crown','Trophies and heirlooms',-45,950],market:['The Market','Prices',0,840],sugar:['The Sugar','Clumps and the Garden',45,760],
-  dream:['The Dream','Baking while away',90,960],pantry:['The Pantry','A head start',135,1050],hand:['The Hand','Clicking',180,820],comet:['The Comet','Star cookies',-135,1085]};
+  dream:['The Dream','Baking while away',90,960],pantry:['The Pantry','A head start',135,1050],hand:['The Hand','Clicking',180,820],comet:['The Comet','Golden cookies',-135,1085]};
 const HV=[
  // id, name, stardust, needs, constellation, angle, radius, icon, what it does, quote, effects
  ['root','First Light',1,[],'',0,0,'h-root','Opens the constellation. Every star you light stays lit in every universe.','Before the first cookie, there was an oven light.',{}],
@@ -1156,14 +1155,14 @@ const HV=[
  ['h3','Gravity Knead',2500,['h2'],'hand',-172,440,'b10','Clicking is 25% stronger.','Push down hard enough and the dough pushes back.',{click:.25}],
  ['h4','Event Horizon Grip',250000,['h3'],'hand',178,570,'b13','Each click also bakes 2% more of your production.','Nothing escapes your grip. Not even crumbs.',{clickCps:.02}],
  ['h5','Big Bang Tap',25e6,['h4'],'hand',-176,700,'h-bang','Clicking is 50% stronger.','One tap. Everything, everywhere, all at once.',{click:.50}],
- ['c1','Wishing Star',7,['root'],'comet',-135,190,'star','Star cookies appear 5% more often.','Wish on it, then eat it.',{starFreq:.05}],
- ['c2','Long Exposure',77,['c1'],'comet',-127,320,'star','Star cookie effects last 10% longer.','Leave the shutter open and the glow sticks around.',{starDur:.10}],
- ['c3','Lucky Alignment',777,['c2'],'comet',-138,450,'b34','Star cookies stay on screen 10% longer.','Seven planets in a row, all of them clover-shaped.',{starLife:.10}],
+ ['c1','Wishing Star',7,['root'],'comet',-135,190,'star','Golden cookies appear 5% more often.','Wish on it, then eat it.',{starFreq:.05}],
+ ['c2','Long Exposure',77,['c1'],'comet',-127,320,'star','Golden cookie effects last 10% longer.','Leave the shutter open and the glow sticks around.',{starDur:.10}],
+ ['c3','Lucky Alignment',777,['c2'],'comet',-138,450,'b34','Golden cookies stay on screen 10% longer.','Seven planets in a row, all of them clover-shaped.',{starLife:.10}],
  ['c4','Comet Tail',7777,['c3'],'comet',-129,580,'h-comet','Lucky batches give 10% more.','Follow the tail and you find more cookies.',{lucky:.10}],
- ['c5','Red Giant',77777,['c4'],'comet',-140,705,'star-r','Red star cookies appear 25% more often.','Big, old and very generous.',{red:.25}],
- ['c6','Meteor Shower',7777777,['c5'],'comet',-131,830,'b32','Star showers give 20% more.','Bring a bowl. Bring several bowls.',{shower:.20}],
- ['c7','Eternal Glow',777777777,['c6'],'comet',-137,955,'star','Star cookie effects last 25% longer.','Some lights never quite go out.',{starDur:.25}],
- ['ecl','Eclipse Switch',3333,['c3','o2'],'comet',-111,540,'h-eclipse','Adds the Eclipse switch to Options: +50% production, but no star cookies appear.','Turn off the stars and the ovens get to work.',{eclipse:1}],
+ ['c5','Red Giant',77777,['c4'],'comet',-140,705,'star-r','Crimson cookies appear 25% more often.','Big, old and very generous.',{red:.25}],
+ ['c6','Meteor Shower',7777777,['c5'],'comet',-131,830,'b32','Cookie showers and avalanches give 20% more.','Bring a bowl. Bring several bowls.',{shower:.20}],
+ ['c7','Eternal Glow',777777777,['c6'],'comet',-137,955,'star','Golden cookie effects last 25% longer.','Some lights never quite go out.',{starDur:.25}],
+ ['ecl','Eclipse Switch',3333,['c3','o2'],'comet',-111,540,'h-eclipse','Adds the Eclipse switch to Options: +50% production, but no golden cookies appear.','Turn off the stars and the ovens get to work.',{eclipse:1}],
  ['big','Big Bang',333333333333333,['o7','t6','m5'],'',-45,1170,'h-bang','Production ×2.','Light it and see what happens.',{big:1}],
 ].map(([id,n,c,par,br,a,r,ic,d,q,fx],i)=>({id,n,c,par,br,ic,d,q,fx,i,x:Math.round(r*Math.cos(a*Math.PI/180)),y:Math.round(r*Math.sin(a*Math.PI/180))}));
 const HVI={};for(const h of HV)HVI[h.id]=h;
@@ -1179,7 +1178,7 @@ const eclipseOn=()=>HE.eclipse&&!!S.eclipse;
 const legLife=()=>S.lifetime+(S.lifeAdj||0);
 
 /* ---------- state & economy ---------- */
-const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false});
+const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false,news10:false});
 let S=DEF(), upSet=new Set(), achSet=new Set(), M=null;
 let buffs={};
 const flags={drum:false,quick:false,shower:false,combo:false};
@@ -1387,8 +1386,15 @@ const Sfx=(()=>{
       else if(k==='lucky')coins(b,t+.2,16);
       else if(k==='storm'){for(let q=0;q<4;q++)tone(b,rr(1400,2200),t+.15+q*.07,.06,'square',.03,rr(180,260));bell(b,mf(91),t+.45,.06,.6,1.41,2)}
       else if(k==='crimson'){[48,55,60].forEach(m=>brass(b,mf(m),t+.1,.55,.08));for(let q=0;q<6;q++)tone(b,rr(1200,2400),t+.15+q*.05,.07,'square',.03,rr(150,240));[84,87,91,96].forEach((m,q)=>bell(b,mf(m),t+.45+q*.05,.07,1.2,3.5,1.8))}
+      else if(k==='avalanche'){for(let q=0;q<16;q++)bell(b,mf(98-PENT[q%5]-12*Math.floor(q/5)),t+.12+q*.045,.04,.5,2,.9);[43,50,55].forEach(m=>brass(b,mf(m),t+.1,.7,.07));noise(b,t+.1,.5,'bandpass',3200,.8,.12,500,.3)}
       else for(let q=0;q<10;q++)bell(b,mf(79+PENT[q%5]+(q>4?12:0)),t+.15+q*.05,.035,.4,2,.8);
     })},
+    rumble(d){play(t=>{const b=bus(0,.2),s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();
+      s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=280;f.Q.value=.7;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.4);g.gain.setValueAtTime(.32,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.4);
+      lf.frequency.value=5.5;lg.gain.setValueAtTime(.1,t);lg.gain.setValueAtTime(.1,t+d);lg.gain.linearRampToValueAtTime(0,t+d+1.2);lf.connect(lg);lg.connect(g.gain);
+      s.connect(f);f.connect(g);g.connect(b);s.start(t);lf.start(t);s.stop(t+d+1.5);lf.stop(t+d+1.5);
+      for(let q=0;q<d*3;q++)tone(b,rr(55,85),t+.25+q/3+rr(0,.12),.18,'sine',rr(.1,.2),rr(35,45))})},
     ach(){play(t=>{const b=bus(0,.45);brass(b,mf(67),t,.12,.08);brass(b,mf(72),t+.11,.12,.08);brass(b,mf(76),t+.22,.12,.08);[72,76,79,84].forEach(m=>brass(b,mf(m),t+.34,.75,.05));bell(b,mf(96),t+.34,.05,1.2,3.5,1.5);bell(b,mf(100),t+.42,.04,1.2,3.5,1.5)})},
     pop(n){play(t=>{const b=bus(0,.2),f=mf(72+PENT[n%5]+12*Math.min(2,Math.floor(n/5)));tone(b,f*.7,t,.08,'sine',.2,f*1.6);noise(b,t,.01,'highpass',4000,.7,.08)})},
     coins(){play(t=>coins(bus(0,.45),t,18))},
@@ -1500,14 +1506,22 @@ function makeCrumb(seed,s){
   return c;
 }
 function starPath(cx,cy,r,inner){const p=new Path2D();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*inner:r,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;i?p.lineTo(x,y):p.moveTo(x,y)}p.closePath();return p}
-function makeStar(r,red){
-  const D=Math.ceil(r*2.6),c=cnv(D,D),g=c.getContext('2d'),cx=D/2,cy=D/2,p=starPath(cx,cy,r*.84,.5);
-  g.lineJoin='round';g.lineWidth=r*.34;g.strokeStyle=red?'#7d0d1c':'#ad5a0c';g.stroke(p);
-  const gr=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);gr.addColorStop(0,red?'#ffd9d9':'#fff2b0');gr.addColorStop(.45,red?'#ff4d5e':'#ffcb3d');gr.addColorStop(1,red?'#b3132b':'#f08a12');
-  g.lineWidth=r*.2;g.strokeStyle=gr;g.stroke(p);g.fillStyle=gr;g.fill(p);
-  g.lineWidth=r*.07;g.strokeStyle=red?'rgba(255,226,226,.85)':'rgba(255,250,222,.8)';g.stroke(starPath(cx,cy,r*.5,.5));
-  g.save();g.clip(p);blob(g,cx-r*.3,cy-r*.36,r*.62,'rgba(255,255,255,',.6);g.restore();
-  g.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5+Math.PI/5;g.beginPath();g.arc(cx+Math.cos(a)*r*.3,cy+Math.sin(a)*r*.3,r*.04,0,TAU);g.fill()}
+/* a golden cookie: one of the game's own cookies cast in gold (crimson for the x777 one), with a glossy shine and glitter */
+function makeGoldCookie(r,red){
+  const Rp=r*.95,base=makeCookie(Rp,red?29:17,false),D=Math.ceil(r*2.6),c=cnv(D,D),g=c.getContext('2d'),cx=D/2,cy=D/2;
+  g.drawImage(base,cx-base.width/2,cy-base.height/2);
+  const ramp=red?[[78,2,16],[138,8,30],[202,24,52],[248,80,98],[255,212,218]]:[[100,50,2],[168,94,6],[228,150,18],[255,204,58],[255,246,190]];
+  try{const im=g.getImageData(0,0,D,D),d=im.data;
+    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const L=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255,t=Math.min(.999,Math.max(0,(L-.22)/.7))*4,k=t|0,f=t-k,a=ramp[k],b=ramp[k+1];d[i]=a[0]+(b[0]-a[0])*f;d[i+1]=a[1]+(b[1]-a[1])*f;d[i+2]=a[2]+(b[2]-a[2])*f}
+    g.putImageData(im,0,0)}catch(e){}
+  const hi=red?'255,236,238':'255,252,232',P=new Path2D();P.arc(cx,cy,Rp*1.01,0,TAU);
+  g.save();g.clip(P);g.globalCompositeOperation='source-atop';
+  blob(g,cx-Rp*.32,cy-Rp*.38,Rp*.62,`rgba(${hi},`,.42);
+  g.save();g.translate(cx-Rp*.36,cy-Rp*.5);g.rotate(-.62);g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(0,0,Rp*.24,Rp*.07,0,0,TAU);g.fill();g.restore();
+  g.lineWidth=Rp*.07;const rl=g.createLinearGradient(cx-Rp,cy-Rp,cx+Rp*.3,cy+Rp*.3);rl.addColorStop(0,`rgba(${hi},.95)`);rl.addColorStop(.55,`rgba(${hi},0)`);g.strokeStyle=rl;g.beginPath();g.arc(cx,cy,Rp*.95,0,TAU);g.stroke();
+  const rnd=rng32(red?5:3);for(let i=0;i<34;i++){const a=rnd()*TAU,q=Rp*.93*Math.sqrt(rnd()),z=Math.max(1,Rp*.026)*(.6+rnd());g.fillStyle=`rgba(255,255,255,${(.35+rnd()*.55).toFixed(2)})`;g.fillRect(cx+Math.cos(a)*q,cy+Math.sin(a)*q,z,z)}
+  g.restore();
+  g.globalCompositeOperation='destination-over';g.lineWidth=Math.max(2,r*.09);g.strokeStyle=red?'#4a0410':'#6e3802';g.beginPath();g.arc(cx,cy,Rp*.99,0,TAU);g.stroke();g.globalCompositeOperation='source-over';
   return c;
 }
 function makeGlow(col,sz,soft){const c=cnv(sz,sz),g=c.getContext('2d'),h=sz/2,gr=g.createRadialGradient(h,h,0,h,h,h);gr.addColorStop(0,`rgba(${col},${soft?.6:1})`);gr.addColorStop(soft?.55:.25,`rgba(${col},${soft?.32:.5})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(0,0,sz,sz);return c}
@@ -1522,7 +1536,7 @@ function makeFlare(){const D=128,c=cnv(D,D),g=c.getContext('2d');g.globalComposi
 /* ---------- stage ---------- */
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),glaze=$('#glaze'),countEl=$('#count'),cpsEl=$('#cps'),clkEl=$('#clk'),hint=$('#hint'),toasts=$('#toasts'),buffsEl=$('#buffs'),newsEl=$('#news'),blds=$('#blds'),ups=$('#ups'),tip=$('#tip'),modal=$('#modal'),sheet=$('#sheet'),bakeBtn=$('#bake'),btnTro=$('#btnTro'),btnSnd=$('#btnSnd'),btnMenu=$('#btnMenu'),btnStats=$('#btnStats'),btnLeg=$('#btnLeg'),legFill=$('#legFill'),legPct=$('#legPct'),legGain=$('#legGain'),upN=$('#upN'),seg=$('.seg');
 let W=320,H=320,DPR=1,R=100,CX=160,CY=160,BAND=92;
-let ckSpr=null,ckR=0,ckD=0,mini=[],crumbSpr=[],starSpr=null,starRed=null,starR=30,raysA=null,raysB=null,shadowSpr=null,flareSpr=null;const GL={};
+let avSpr=[],ckSpr=null,ckR=0,ckD=0,mini=[],crumbSpr=[],starSpr=null,starRed=null,starR=30,raysA=null,raysB=null,shadowSpr=null,flareSpr=null;const GL={};
 const MINI=22;
 const P=[],RAIN=[],stars=[],drops=[];
 const DUST=Array.from({length:26},()=>({x:Math.random()*1600,y:Math.random()*1000,vy:R_(6,18),s:R_(5,13),p:R_(0,TAU),f:R_(.3,.9)}));
@@ -1543,8 +1557,9 @@ function buildStatic(){
 function buildSprites(){
   ckR=R;ckD=DPR;ckSpr=makeCookie(R*DPR*1.08,7,false);
   mini=[11,23,37].map(sd=>makeCookie(MINI*DPR,sd,true));
+  avSpr=[15,18,21].flatMap(r=>mini.map((m,i)=>{const D=Math.ceil(m.width*r/MINI),c=cnv(D,D),q=c.getContext('2d');q.translate(D/2,D/2);q.rotate(i*2.1);q.drawImage(m,-D/2,-D/2,D,D);return{r,im:c}}));
   crumbSpr=Array.from({length:10},(_,i)=>makeCrumb(100+i,(3.5+i*.6)*DPR));
-  starR=Math.round(clamp(R*.3,24,42));starSpr=makeStar(starR*DPR);starRed=makeStar(starR*DPR,true);
+  starR=Math.round(clamp(R*.3,24,42));starSpr=makeGoldCookie(starR*DPR);starRed=makeGoldCookie(starR*DPR,true);
 }
 function layout(){
   const r=stage.getBoundingClientRect();if(r.width<20||r.height<20)return;
@@ -1615,8 +1630,8 @@ function spawnStar(force){
   const red=force===true||(force===undefined&&S.starsAll>0&&Math.random()<.04*Math.max(0,1+GE.redFreq/100)*(1+HE.red));
   stars.push({x,y,bx:x,by:y,age:0,life:13*M.sl*(1+HE.starLife),ph:R_(0,TAU),rot:0,a:0,sp:0,tw:1.4,red});
   Sfx.starOn(x/W*2-1,red);
-  if(red&&!S.seenRed){S.seenRed=true;toast('A red star cookie!','They are rare. Catch it for clicks ×777.','star-r','#ff6b7a')}
-  else if(!S.seenStar){S.seenStar=true;toast('A star cookie!','Tap it before it fades for a bonus.','star','#ffd157')}
+  if(red&&!S.seenRed){S.seenRed=true;toast('A crimson cookie!','They are rare. Catch it for clicks ×777.','star-r','#ff6b7a')}
+  else if(!S.seenStar){S.seenStar=true;toast('A golden cookie!','Tap it before it fades for a bonus.','star','#ffd157')}
 }
 function addBuff(k,d,m){buffs[k]={t:d,dur:d,mult:m};buffSig='?'}
 function hitStar(i){
@@ -1625,17 +1640,31 @@ function hitStar(i){
   sparks(s.x,s.y,28,s.red?GL.red:GL.gold,1.6);ring(s.x,s.y,10,95,s.red?'255,120,130':'255,214,120');const px=s.x/W*2-1;Sfx.starHit(px);buzz(20);
   if(s.red){S.reds++;const d=Math.round(12*sdx());addBuff('crim',d,777);sparks(s.x,s.y,40,GL.red,2.2);Sfx.effect('crimson',px);toast('Crimson storm!',`Clicks ×777 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`,'star-r','#ff6b7a');cloudMark();return}
   const r=Math.random();let title,sub;
-  if(r<.4){const d=Math.round(60*sdx());addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
-  else if(r<.76){const v=(Math.max(Math.min(S.cookies*.15,M.raw*900),M.raw*60)+13)*Math.max(0,1+GE.starGain/100)*(1+HE.lucky);earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
-  else if(r<.88){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
-  else{startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
+  if(r<.38){const d=Math.round(60*sdx());addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
+  else if(r<.73){const v=(Math.max(Math.min(S.cookies*.15,M.raw*900),M.raw*60)+13)*Math.max(0,1+GE.starGain/100)*(1+HE.lucky);earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
+  else if(r<.85){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
+  else if(r<.97){startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
+  else{startAvalanche();Sfx.effect('avalanche',px);title='Cookie avalanche!';sub='A mountain of cookies is coming down. Catch all you can!'}
   toast(title,sub,'star','#ffd157');cloudMark();
 }
-function startShower(){shower={t:0,dur:6.5,n:0,max:26,caught:0,sum:0}}
-function catchDrop(i){
-  const d=drops[i];drops.splice(i,1);const v=Math.max(M.raw*rushM()*8,clickPower()*4,8)*Math.max(0,1+(GE.starGain+GE.shower)/100)*(1+HE.shower);earn(v);
-  if(shower){shower.caught++;shower.sum+=v}
-  crumbs(d.x,d.y,5);ftxt(d.x,d.y-6,'+'+fmtS(v),22,'#ffe39b');Sfx.pop(shower?shower.caught:0);buzz(8);
+/* odds per golden cookie: Sugar rush 38%, Lucky batch 35%, Click storm 12%, Cookie shower 12%, Cookie avalanche 3% */
+function startShower(){if(shower&&shower.av){shower.max+=26;shower.dur+=1.5;return}shower={t:0,dur:6.5,n:0,max:26,caught:0,sum:0}}
+/* a cookie avalanche: 20 times the shower's cookies, coming down faster, while the screen shakes */
+function startAvalanche(){if(shower&&shower.av){shower.max+=520;shower.dur+=8;return}shower={t:0,dur:8,n:0,max:520,caught:shower?shower.caught:0,sum:shower?shower.sum:0,av:true};Sfx.rumble(9.5);buzz(60)}
+/* one tap catches every falling cookie under the finger */
+function catchDrops(list,x,y){
+  const n=list.length,v=Math.max(M.raw*rushM()*8,clickPower()*4,8)*Math.max(0,1+(GE.starGain+GE.shower)/100)*(1+HE.shower)*n;earn(v);
+  if(shower){shower.caught+=n;shower.sum+=v}
+  for(const d of list)crumbs(d.x,d.y,n>3?2:5);ftxt(x,y-6,'+'+fmtS(v),22+Math.min(10,(n-1)*2),'#ffe39b');Sfx.pop(shower?shower.caught:0);buzz(8);
+}
+function catchDrop(i){const d=drops[i];drops.splice(i,1);catchDrops([d],d.x,d.y)}
+const appEl=$('#app');let shakeOn=false;
+function avShake(t){
+  const on=!!(shower&&shower.av)&&S.fx&&!REDUCE;
+  if(!on){if(shakeOn){shakeOn=false;appEl.style.transform='';appEl.style.willChange=''}return}
+  const a=2.4*Math.min(1,shower.t/.4)*(shower.t<shower.dur?1:Math.min(1,drops.length/50));
+  if(!shakeOn){shakeOn=true;appEl.style.willChange='transform'}
+  appEl.style.transform=`translate(${(a*(Math.sin(t*83+1.3)*.6+Math.sin(t*137+.4)*.4)).toFixed(2)}px,${(a*(Math.sin(t*97+2.1)*.6+Math.sin(t*151+3.3)*.4)*.75).toFixed(2)}px)`;
 }
 function doRebake(){const p=heirPending();if(p<1)return;closeModal();rebake={t:0,p,done:false};Sfx.whoosh();hideTip()}
 function performReset(p){
@@ -1651,9 +1680,10 @@ function update(dt,t){
   for(const k in buffs){buffs[k].t-=dt;if(buffs[k].t<=0){delete buffs[k];buffSig='?';Sfx.buffEnd()}}
   if(!rebake&&!S.asc&&!eclipseOn()&&!stars.length){starT-=dt;if(starT<=0){spawnStar();starT=nextStar()}}
   for(let i=stars.length-1;i>=0;i--){const s=stars[i];s.age+=dt;s.a=Math.max(0,Math.min(1,s.age/.6,(s.life-s.age)/1.5));s.x=s.bx+Math.sin(s.age*.8+s.ph)*16;s.y=s.by+Math.cos(s.age*1.05+s.ph)*11;s.rot=Math.sin(s.age*1.3+s.ph)*.22;s.tw-=dt;if(s.tw<=0&&s.a>.5){s.tw=1.7;Sfx.twinkle(s.x/W*2-1,s.red)}s.sp-=dt;if(s.sp<=0&&S.fx){s.sp=.13;P.push({k:1,x:s.x+R_(-starR,starR),y:s.y+R_(-starR,starR),vx:R_(-18,18),vy:R_(-40,-10),g:0,life:0,max:R_(.5,.9),spr:s.red?GL.red:GL.gold,sz:R_(8,16)})}if(s.age>=s.life)stars.splice(i,1)}
-  if(shower){shower.t+=dt;const want=Math.min(shower.max,Math.floor(shower.t/shower.dur*shower.max));while(shower.n<want){shower.n++;drops.push({x:R_(30,W-30),y:-30,vy:R_(140,220),vx:R_(-18,18),rot:R_(0,TAU),vr:R_(-2.5,2.5),r:R_(18,24),spr:mini[Math.random()*mini.length|0]})}
-    if(shower.t>=shower.dur&&!drops.length){if(shower.caught)toast(`Caught ${shower.caught} cookie${shower.caught===1?'':'s'}`,`+${fmt(shower.sum)} from the shower.`,'ck','#86dcff');if(shower.caught>=20)flags.shower=true;shower=null}}
-  for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.x+=d.vx*dt;d.y+=d.vy*dt;d.rot+=d.vr*dt;if(d.y>H+40)drops.splice(i,1)}
+  if(shower){shower.t+=dt;const u=Math.min(1,shower.t/shower.dur),want=Math.min(shower.max,Math.floor((shower.av?u*u*(3-2*u):u)*shower.max));
+    while(shower.n<want){shower.n++;const spr=mini[Math.random()*mini.length|0];const a=avSpr[Math.random()*avSpr.length|0];drops.push(shower.av?{x:R_(16,W-16),y:-R_(20,110),vy:R_(170,300),vx:R_(-45,45),rot:0,vr:0,r:a.r,g:R_(140,260),spr,im:a.im}:{x:R_(30,W-30),y:-30,vy:R_(140,220),vx:R_(-18,18),rot:R_(0,TAU),vr:R_(-2.5,2.5),r:R_(18,24),spr})}
+    if(shower.t>=shower.dur&&!drops.length){if(shower.caught)toast(`Caught ${shower.caught} cookie${shower.caught===1?'':'s'}`,`+${fmt(shower.sum)} from the ${shower.av?'avalanche':'shower'}.`,'ck','#86dcff');if(!shower.av&&shower.caught>=20)flags.shower=true;shower=null}}
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];if(d.g)d.vy+=d.g*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.rot+=d.vr*dt;if(d.y>H+40)drops.splice(i,1)}
   // cookie spring
   let tgt=ck.hover?1.035:1;if(rebake&&!rebake.done)tgt=Math.max(.04,1-rebake.t/1.1);
   ck.v+=((tgt-ck.s)*260-ck.v*16)*dt;ck.s+=ck.v*dt;
@@ -1720,14 +1750,15 @@ function render(t){
   for(const p of P){if(p.k===3){const f=p.life/p.max,r=p.r0+(p.r1-p.r0)*(1-Math.pow(1-f,3));g.globalAlpha=(1-f)*.6;g.strokeStyle=`rgb(${p.col})`;g.lineWidth=3*(1-f)+.5;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.stroke()}}
   g.globalCompositeOperation='lighter';
   for(const p of P){if(p.k===1){const f=p.life/p.max;g.globalAlpha=1-f;dc(g,p.spr,p.x,p.y,p.sz*(1-f*.5))}}
-  for(const d of drops){g.globalAlpha=.55;dc(g,GL.warm,d.x,d.y,d.r*3.4)}
+  for(const d of drops){if(d.im)continue;g.globalAlpha=.55;dc(g,GL.warm,d.x,d.y,d.r*3.4)}
   g.globalCompositeOperation='source-over';
-  for(const d of drops){g.globalAlpha=1;drawSpr(g,d.spr,d.x,d.y,d.r/MINI,d.rot)}
+  /* avalanche cookies are many: drawn as plain, pre-sized images, which stays cheap even without a graphics chip */
+  g.globalAlpha=1;for(const d of drops){if(d.im){const w=d.im.width/DPR;g.drawImage(d.im,Math.round((d.x-w/2)*DPR)/DPR,Math.round((d.y-w/2)*DPR)/DPR,w,w)}else drawSpr(g,d.spr,d.x,d.y,d.r/MINI,d.rot)}
   for(const st of stars){
     const pulse=1+.06*Math.sin(t*5+st.ph);
     g.globalCompositeOperation='lighter';g.globalAlpha=st.a*(.55+.25*Math.sin(t*4+st.ph));dc(g,st.red?GL.red:GL.gold,st.x,st.y,starR*(st.red?5:4.4)*pulse);
     g.globalCompositeOperation='source-over';g.globalAlpha=st.a;drawSpr(g,st.red?starRed:starSpr,st.x,st.y,pulse,st.rot);
-    g.globalCompositeOperation='lighter';const fl=.5+.5*Math.sin(t*2.3+st.ph);g.globalAlpha=st.a*fl;drawRot(g,flareSpr,st.x+starR*.3,st.y-starR*.42,starR*2.4*fl+8,t*.6);
+    g.globalCompositeOperation='lighter';const fl=.5+.5*Math.sin(t*2.3+st.ph);g.globalAlpha=st.a*fl;drawRot(g,flareSpr,st.x+starR*.5,st.y-starR*.55,starR*2.4*fl+8,t*.6);
   }
   g.globalCompositeOperation='source-over';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   for(const p of P){if(p.k!==2)continue;const f=p.life/p.max,sc=1+.35*Math.max(0,1-p.life/.12),sz=Math.round(p.size*sc*S.ui);g.globalAlpha=f>.6?(1-f)/.4:1;g.font=`900 ${sz}px Nunito,ui-rounded,system-ui,sans-serif`;g.lineWidth=Math.max(3,sz*.2);g.strokeStyle='rgba(43,23,16,.92)';g.strokeText(p.txt,p.x,p.y);g.fillStyle=p.col;g.fillText(p.txt,p.x,p.y)}
@@ -1878,7 +1909,7 @@ function selA(id,el){
 function clicksIn1s(){const now=performance.now();let n=0;for(let i=clickTimes.length-1;i>=0&&clickTimes[i]>now-1000;i--)n++;return n}
 function statRows(){
   const own=S.owned.reduce((a,b)=>a+b,0);
-  const rows=[['Cookies in the jar',fmt(S.cookies)],['Baked this universe',fmt(S.baked)],['Baked in all universes',fmt(S.lifetime)],['Cookie clicks',fmt(S.clicks)+(S.clicksAll>S.clicks?` (${fmt(S.clicksAll)} all time)`:'')],['Handmade cookies',fmt(S.hand)],['Star cookies caught',fmt(S.starsAll)],['Buildings',fmt(own)],['Upgrades',`${S.ups.length} of ${U.length}`],['Trophies',`${S.ach.length} of ${A.length}`],['Universe age',dur((Date.now()-S.start)/1000)]];
+  const rows=[['Cookies in the jar',fmt(S.cookies)],['Baked this universe',fmt(S.baked)],['Baked in all universes',fmt(S.lifetime)],['Cookie clicks',fmt(S.clicks)+(S.clicksAll>S.clicks?` (${fmt(S.clicksAll)} all time)`:'')],['Handmade cookies',fmt(S.hand)],['Golden cookies caught',fmt(S.starsAll)],['Buildings',fmt(own)],['Upgrades',`${S.ups.length} of ${U.length}`],['Trophies',`${S.ach.length} of ${A.length}`],['Universe age',dur((Date.now()-S.start)/1000)]];
   if(S.lumpT)rows.push(['Sugar clumps',`${fmt(S.lumps)} (${fmt(S.lumpsAll)} collected)`]);if(gOn())rows.push(['Garden seeds found',`${S.garden.seeds.length} of ${PLANTS.length}`]);if(S.hv.length||S.dust)rows.push(['Stars lit',`${S.hv.length} of ${HV.length}`],['Stardust',fmtL(S.dust)]);
   return rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
@@ -1911,14 +1942,39 @@ function renderRebake(){
   const need=Math.pow(Math.max(S.heir+p,heirTotal())+1,3)*HEIR-legLife();
   box.innerHTML=`<h3>Rebake the universe</h3><p>Start again in a fresh universe. Your cookies, buildings and upgrades reset. Trophies, heirloom recipes and lit stars carry over, and every new recipe also gives 1 stardust.</p><p>${p>=1?`Rebaking now earns <b>${fmtL(p)}</b> recipe${p===1?'':'s'}.`:`Bake ${fmtL(need)} more cookies to earn ${S.heir?'another':'your first'} recipe.`}</p><button class="btn gold" id="rbGo"${p<1?' disabled':''}>${p>=1?`Rebake for ${fmtL(p)} recipe${p===1?'':'s'}`:'Not ready yet'}</button>`;
 }
-const saveStatus=()=>!storeOK&&!cloud.ref?'This viewer blocks saving, so progress is only kept until you close it. Open the game in a web browser, or copy your save code to keep it.':cloud.ref?'Saved on this device and to your Claude account, so you can carry on from any device.':'Saved automatically in this browser. Copy your save code to keep a backup.';
+const saveStatus=()=>!storeOK&&!cloud.ref?'This viewer blocks saving, so progress is only kept until you close it. Open the game in a web browser, or download a save file to keep it.':cloud.ref?'Saved on this device and to your Claude account, so you can carry on from any device.':'Saved automatically in this browser. Download a save file or copy your save code to keep a backup.';
 function optsHTML(){
   const tg=(k,t,s)=>`<div class="opt"><div><b>${t}</b><small>${s}</small></div><button class="tg" data-o="${k}" aria-pressed="${S[k]}" aria-label="${t}"><i></i></button></div>`;
-  return `<div class="opt"><div><b>Interface size</b><small>Bigger or smaller buttons and text.</small></div><div class="step"><button class="stb" id="uiDn" aria-label="Smaller interface"${S.ui<=.8?' disabled':''}>−</button><output id="uiV">${Math.round(S.ui*100)}%</output><button class="stb" id="uiUp" aria-label="Bigger interface"${S.ui>=1.3?' disabled':''}>+</button></div></div>`+tg('compact','Compact buildings','Slimmer building rows, so more fit on screen.')+(HE.eclipse?tg('eclipse','Eclipse switch','+50% production, but no star cookies appear.'):'')+tg('shortNum','Short numbers','Names for big numbers, like 1.234 million. Turn off to see the exact figure.')+tg('snd','Sound','Crunches, chimes and fanfares. On iPhone, sound follows the silent switch.')+tg('mus','Music','A gentle music-box tune while you bake.')+`<div class="opt"><div><b>Volume</b><small>For sound effects and music.</small></div><input type="range" id="vol" min="0" max="100" step="1" value="${Math.round(S.vol*100)}" style="--p:${Math.round(S.vol*100)}%" aria-label="Volume"></div>`+tg('fx','Fancy effects','Light rays, falling cookies and steam. Turn off on slower phones.')+(navigator.vibrate?tg('vib','Vibration','A tiny buzz on every tap.'):'')+
-  `<h3>Your save</h3><p class="note" id="saveNote">${saveStatus()}</p><div class="btns"><button class="btn" id="svNow">Save now</button><button class="btn" id="svCopy">Copy save code</button><button class="btn" id="svLoadT">Load a save code</button></div><div id="svLoadBox" hidden><textarea id="svText" rows="3" placeholder="Paste a save code here" aria-label="Save code"></textarea><button class="btn gold" id="svLoad">Load this save</button></div><div class="danger"><button class="btn red" id="wipeT">Wipe save</button><div id="wipeBox" hidden><p>Wipe everything, including trophies and heirloom recipes? This can't be undone.</p><div class="btns"><button class="btn red" id="wipeGo">Wipe everything</button><button class="btn" id="wipeNo">Keep my save</button></div></div></div>`;
+  return `<div class="opt"><div><b>Interface size</b><small>Bigger or smaller buttons and text.</small></div><div class="step"><button class="stb" id="uiDn" aria-label="Smaller interface"${S.ui<=.8?' disabled':''}>−</button><output id="uiV">${Math.round(S.ui*100)}%</output><button class="stb" id="uiUp" aria-label="Bigger interface"${S.ui>=1.3?' disabled':''}>+</button></div></div>`+tg('compact','Compact buildings','Slimmer building rows, so more fit on screen.')+(HE.eclipse?tg('eclipse','Eclipse switch','+50% production, but no golden cookies appear.'):'')+tg('shortNum','Short numbers','Names for big numbers, like 1.234 million. Turn off to see the exact figure.')+tg('snd','Sound','Crunches, chimes and fanfares. On iPhone, sound follows the silent switch.')+tg('mus','Music','A gentle music-box tune while you bake.')+`<div class="opt"><div><b>Volume</b><small>For sound effects and music.</small></div><input type="range" id="vol" min="0" max="100" step="1" value="${Math.round(S.vol*100)}" style="--p:${Math.round(S.vol*100)}%" aria-label="Volume"></div>`+tg('fx','Fancy effects','Light rays, falling cookies and steam. Turn off on slower phones.')+(navigator.vibrate?tg('vib','Vibration','A tiny buzz on every tap.'):'')+
+  `<h3>Your save</h3><p class="note" id="saveNote">${saveStatus()}</p><div class="btns"><button class="btn" id="svNow">Save now</button><button class="btn" id="svDl">Download save file</button><button class="btn" id="svUp">Load save file</button><button class="btn" id="svCopy">Copy save code</button><button class="btn" id="svLoadT">Load a save code</button></div><div id="svFileBox" hidden></div><div id="svLoadBox" hidden><textarea id="svText" rows="3" placeholder="Paste a save code here" aria-label="Save code"></textarea><button class="btn gold" id="svLoad">Load this save</button></div><div class="danger"><button class="btn red" id="wipeT">Wipe save</button><div id="wipeBox" hidden><p>Wipe everything, including trophies and heirloom recipes? This can't be undone.</p><div class="btns"><button class="btn red" id="wipeGo">Wipe everything</button><button class="btn" id="wipeNo">Keep my save</button></div></div></div>`;
 }
 const note=t=>{const n=$('#saveNote');if(n)n.textContent=t};
 function copySave(){const code=enc(serialize());const fb=()=>{const b=$('#svLoadBox'),ta=$('#svText');if(!b||!ta)return;b.hidden=false;ta.value=code;ta.focus();ta.select();note('Copy the code in the box to keep it safe.')};try{navigator.clipboard.writeText(code).then(()=>note('Save code copied. Paste it somewhere safe.'),fb)}catch(e){fb()}}
+/* save files: the same save code as Copy save code, in a .txt file with a short note on top */
+const readSave=t=>{const m=String(t||'').match(/CC1\.[A-Za-z0-9+/=]+/),raw=m&&dec(m[0]);return raw?parse(raw):null};
+/* inside the Claude app files go out through the viewer's downloads capability; anywhere else through a normal download link */
+let dlNS;(()=>{const c=window.claude;if(!c||typeof c.use!=='function'){dlNS=null;return}c.use('downloads').then(n=>{dlNS=n||null},()=>{dlNS=null})})();
+function downloadSave(){
+  if(dlNS===undefined){note('One moment\u2026');window.claude.use('downloads').then(n=>{dlNS=n||null},()=>{dlNS=null}).then(downloadSave);return}
+  saveLocal();const d=new Date(),p=n=>String(n).padStart(2,'0'),code=enc(serialize());
+  const txt=`Cookie Cosmos save\nSaved ${d.toLocaleString()}, with ${fmtL(S.lifetime)} cookies baked in all.\nTo load it, open Options in Cookie Cosmos, choose Load save file and pick this file.\n\n${code}\n`;
+  const name=`cookie-cosmos-save-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.txt`;
+  if(dlNS){dlNS.save({filename:name,data:txt}).then(()=>note('Done. Keep your save file somewhere safe.'),e=>{const c=e&&e.code;note(c==='declined'?'Download cancelled.':c==='rate_limited'?'Finish the download that is already open first.':c==='host_unavailable'?'This app cannot save files. Open the game in a browser, or use Copy save code.':'Downloads are not available here. Use Copy save code instead.')});return}
+  try{const url=URL.createObjectURL(new Blob([txt],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);note('Your save file should be downloading. If nothing happens, use Copy save code instead.')}
+  catch(e){note('Downloads are blocked here. Use Copy save code instead.')}
+}
+const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='.txt,text/plain';fileIn.hidden=true;fileIn.setAttribute('aria-hidden','true');document.body.appendChild(fileIn);
+let fileSave=null;
+fileIn.addEventListener('change',async()=>{
+  const f=fileIn.files&&fileIn.files[0];fileIn.value='';if(!f)return;
+  let t='';try{if(f.size>5e6)throw 0;t=f.text?await f.text():await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)})}catch(e){}
+  const sv=readSave(t),box=$('#svFileBox');
+  if(!sv){fileSave=null;if(box)box.hidden=true;note('That file did not load. Pick a save file downloaded from Cookie Cosmos.');return}
+  fileSave=sv;if(!box)return;
+  box.innerHTML=`<p>Load <b>${esc(f.name)}</b>? It was saved ${new Date(sv.t).toLocaleString()}, with ${fmtL(sv.lifetime)} cookies baked in all and ${fmtL(sv.owned.reduce((a,b)=>a+b,0))} buildings. It replaces the bakery you have now.</p><div class="btns"><button class="btn gold" id="svFileGo">Load this save</button><button class="btn" id="svFileNo">Cancel</button></div>`;box.hidden=false;
+  box.scrollIntoView({block:'nearest',behavior:REDUCE?'auto':'smooth'});const go=$('#svFileGo');if(go)go.focus({preventScroll:true});
+});
+function loadFileSave(){const sv=fileSave;fileSave=null;if(!sv)return;adopt(sv,false);refreshAll();saveLocal();cloudMark(1000);closeModal();toast('Save loaded','Welcome back to your bakery.','ck','#ffd157')}
 function loadCode(){const ta=$('#svText'),raw=dec(ta&&ta.value),s=raw&&parse(raw);if(!s){note('That code did not load. Check that you copied all of it.');return}adopt(s,false);refreshAll();saveLocal();cloudMark(1000);closeModal();toast('Save loaded','Welcome back to your bakery.','ck','#ffd157')}
 function wipe(){gSel=-1;S=DEF();syncSets();recalc();buffs={};stars.length=0;drops.length=0;shower=null;P.length=0;RAIN.length=0;refreshAll();saveLocal();cloudMark(500);closeModal();ck.s=.5;toast('Fresh dough','Your save was wiped. Happy baking.','ck','#ffd157')}
 function showWelcome(){if(!welcome)return;const w=welcome;welcome=null;openSheet(`<div class="wb"><div class="wb-pic"><svg><use href="#b1"/></svg></div><h2>Welcome back</h2><p>Your bakery kept baking at ${Math.round((.5+HE.off)*100)}% speed for ${dur(w.away)} while you were away.</p><p class="big">+${fmt(w.g)} cookies</p><button class="btn gold" id="wbOk">Collect</button></div>`);const b=$('#wbOk');if(b)b.focus({preventScroll:true})}
@@ -1947,7 +2003,7 @@ function doClumpHarvest(){
   if(!S.lumpT||clumpStage()<1){Sfx.deny();return}
   const saved=!!clDrop;dropStop();
   const t=S.lumpType,bk=S.cookies,n=harvestClump(false);hideTip();recalc();
-  if(n){Sfx.clump();buzz(25);toast(`+${n} sugar clump${n===1?'':'s'}`,saved?'Caught it just before it fell!':t===3?'Golden! Star cookies appear 10% more often for a day.':t===5?`Brown sugar: +${fmt(S.cookies-bk)} cookies too.`:t===4?'A triple clump!':t===1?'A double clump!':t===2?'Caramelized and sticky.':`You have ${fmtL(S.lumps)}. Each one you keep adds 1% production.`,'clump','#ff9ad5')}
+  if(n){Sfx.clump();buzz(25);toast(`+${n} sugar clump${n===1?'':'s'}`,saved?'Caught it just before it fell!':t===3?'A golden clump! Golden cookies appear 10% more often for a day.':t===5?`Brown sugar: +${fmt(S.cookies-bk)} cookies too.`:t===4?'A triple clump!':t===1?'A double clump!':t===2?'Caramelized and sticky.':`You have ${fmtL(S.lumps)}. Each one you keep adds 1% production.`,'clump','#ff9ad5')}
   else{Sfx.deny();toast('The clump crumbled','Unripe clumps come up empty about half the time.','clump','#c9a8b8')}
   updClump(true);updStore(true);checkAch();cloudMark();saveLocal();
 }
@@ -1969,7 +2025,7 @@ function clumpTipHTML(f){
   const age=clumpAge(),st=clumpStage(),g=clumpGrowth(),k=S.lumpType,T=CLT[k]||CLT[0],left=ms=>dur(Math.max(0,ms)/1000),p=clumpOdds();
   const what=g>=6?`<b>${T[0]}</b>. ${T[3]} ${k?`About 1 in ${Math.round(1/p[k])} clumps turns out this way.`:'Most clumps turn out this way.'}`:g===5&&k?'<b>A young clump</b>. It\u2019s starting to change\u2026':'<b>A young clump</b>. You\u2019ll see what kind it is near the end of its growth.';
   const line=st===2?`Ripe, and getting old. Pick it now, or it cracks off and falls in ${left(clFall-age)}.`:st===1?`Mature. You can pick it now, but unripe clumps come up empty half the time. Ripe in ${left(clRipe-age)}.`:`Growing, stage ${g} of 8. Mature in ${left(clMat-age)}, ripe in ${left(clRipe-age)}.`;
-  return `<div class="th"><h4>Sugar clumps</h4><span class="cost">${fmt(S.lumps)}</span></div><p>${what}</p><p>${line}</p><p>Each clump you keep adds <b>${HE.hoard?2:1}%</b> production, for up to 100 clumps: <b>+${Math.min(100,S.lumps)*(HE.hoard?2:1)}%</b> now. Or spend clumps on building levels: tap the badge beside a building's name.</p>${S.bless>Date.now()?`<p>Sugar blessing: star cookies appear 10% more often for another ${left(S.bless-Date.now())}.</p>`:''}${f.card?`<button class="btn gold buy" data-clh="1"${st?'':' disabled'}>${st===2?'Harvest it':st===1?'Pick it early':'Still growing'}</button>`:''}`;
+  return `<div class="th"><h4>Sugar clumps</h4><span class="cost">${fmt(S.lumps)}</span></div><p>${what}</p><p>${line}</p><p>Each clump you keep adds <b>${HE.hoard?2:1}%</b> production, for up to 100 clumps: <b>+${Math.min(100,S.lumps)*(HE.hoard?2:1)}%</b> now. Or spend clumps on building levels: tap the badge beside a building's name.</p>${S.bless>Date.now()?`<p>Sugar blessing: golden cookies appear 10% more often for another ${left(S.bless-Date.now())}.</p>`:''}${f.card?`<button class="btn gold buy" data-clh="1"${st?'':' disabled'}>${st===2?'Harvest it':st===1?'Pick it early':'Still growing'}</button>`:''}`;
 }
 
 /* ---------- a ripe clump nobody picks: ten seconds of cracking, one loud crack, and it falls off the screen ---------- */
@@ -2399,12 +2455,12 @@ function hvFxLines(){
   if(h.up)o.push(`Upgrades cost ${pc(h.up)}% less`);
   if(h.click)o.push(`Clicking is ${pc(h.click)}% stronger`);
   if(h.clickCps)o.push(`Each click also bakes ${pc(h.clickCps)}% of production`);
-  if(h.starFreq)o.push(`Star cookies appear ${pc(h.starFreq)}% more often`);
-  if(h.starDur)o.push(`Star cookie effects last ${pc(h.starDur)}% longer`);
-  if(h.starLife)o.push(`Star cookies stay ${pc(h.starLife)}% longer`);
+  if(h.starFreq)o.push(`Golden cookies appear ${pc(h.starFreq)}% more often`);
+  if(h.starDur)o.push(`Golden cookie effects last ${pc(h.starDur)}% longer`);
+  if(h.starLife)o.push(`Golden cookies stay ${pc(h.starLife)}% longer`);
   if(h.lucky)o.push(`Lucky batches give ${pc(h.lucky)}% more`);
-  if(h.red)o.push(`Red star cookies appear ${pc(h.red)}% more often`);
-  if(h.shower)o.push(`Star showers give ${pc(h.shower)}% more`);
+  if(h.red)o.push(`Crimson cookies appear ${pc(h.red)}% more often`);
+  if(h.shower)o.push(`Cookie showers and avalanches give ${pc(h.shower)}% more`);
   if(h.eclipse)o.push(`Eclipse switch: ${S.eclipse?'on':'off'} (in Options)`);
   if(h.off||h.offDays)o.push(`Away baking at ${pc(.5+h.off)}% speed for up to ${3+h.offDays} days`);
   if(h.kit.length)o.push('Each universe starts with '+h.kit.map(([i,n])=>`${n} ${B[i].plural}`).join(', '));
@@ -2567,7 +2623,7 @@ const cvPos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.cli
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();Sfx.init();if(rebake)return;
   const[x,y]=cvPos(e);
-  for(let i=drops.length-1;i>=0;i--){const d=drops[i];if(Math.hypot(x-d.x,y-d.y)<d.r+18){catchDrop(i);return}}
+  {const hit=[];for(let i=drops.length-1;i>=0;i--){const d=drops[i];if(Math.hypot(x-d.x,y-d.y)<d.r+18){hit.push(d);drops.splice(i,1)}}if(hit.length){catchDrops(hit,x,y);return}}
   for(let i=stars.length-1;i>=0;i--){const s=stars[i];if(s.a>.15&&Math.hypot(x-s.x,y-s.y)<starR+16){hitStar(i);return}}
   if(Math.hypot(x-CX,y-CY)<=R*1.04)clickCookie(x,y);
 });
@@ -2613,6 +2669,10 @@ modal.addEventListener('click',e=>{
     case 'rbYes':doRebake();break;
     case 'svNow':saveLocal();if(cloud.ref){cloud.dirty=true;cloudFlush()}note('Saved just now.');break;
     case 'svCopy':copySave();break;
+    case 'svDl':downloadSave();break;
+    case 'svUp':fileIn.click();break;
+    case 'svFileGo':loadFileSave();break;
+    case 'svFileNo':{fileSave=null;const b=$('#svFileBox');if(b)b.hidden=true;break}
     case 'svLoadT':{const b=$('#svLoadBox');b.hidden=false;$('#svText').focus();break}
     case 'svLoad':loadCode();break;
     case 'wipeT':$('#wipeBox').hidden=false;t.hidden=true;break;
@@ -2635,7 +2695,7 @@ function frame(now){
   let dt=(now-last)/1000;last=now;
   if(dt>1.5){const away=dt;produce(away,1);for(const k in buffs)buffs[k].t-=away;starT-=away;dt=.016}
   dt=clamp(dt,0,.05);const t=now/1000;
-  update(dt,t);if(!gOpen&&!hvOpen)render(t);uiTick(dt);
+  update(dt,t);avShake(t);if(!gOpen&&!hvOpen)render(t);uiTick(dt);
 }
 function start(hot){
   if(booted)return;booted=true;
@@ -2646,7 +2706,7 @@ function start(hot){
   if(s)adopt(s,!fromHot);else{S=DEF();syncSets();recalc()}
   let nd=2200;const upd=(f,a)=>{if(hadSave&&!S[f]){setTimeout(()=>toast(...a),nd);nd+=4000}S[f]=true};
   upd('news2',['Fresh update!','Bakers learn specialties, buildings team up, plus live stats and a Legacy bar.','b1','#ffa676']);
-  upd('news3',['New in this update','Rare red star cookies, and an interface size setting in Options.','star-r','#ff6b7a']);
+  upd('news3',['New in this update','Rare crimson cookies, and an interface size setting in Options.','star-r','#ff6b7a']);
   upd('news4',['New in this update','See your clicks per second at the top. Your best is saved in Stats.','mitt','#ffd157']);
   upd('news5',['New in this update','36 new buildings wait beyond the Big Crunch, for 50 in all.','b14','#ffcf70']);
   upd('news6',['New in this update','Sugar clumps, building levels and a Garden on your Cocoa farm. Plus Buy all and a compact building list.','clump','#ff9ad5']);
@@ -2655,6 +2715,7 @@ function start(hot){
   refreshAll();hint.textContent=(FINE?'Click':'Tap')+' the cookie';
   if(S.lumpT)upd('news8',['Sugar clumps, sweeter','Clumps now come in six kinds, and every clump you keep adds 1% production.','clump','#ff9ad5']);
   if(S.lumpT)upd('news9',['Sugar clumps, faster',`Clumps now ripen in ${Math.round(clRipe/HOUR)} hours. Every clump looks plain until late in its growth, and the rarer kinds give more.`,'clump','#ff9ad5']);
+  upd('news10',['Golden cookies','Star cookies are now golden cookies, and the ×777 one is crimson. Watch for the rare cookie avalanche! Options can now download your save as a file.','star','#ffd157']);
   if(S.asc)setTimeout(()=>{if(S.asc&&!hvOpen)openHeaven(true)},350);
   clumpTick();recalc();{const grew=gardenTick();if(grew>2)setTimeout(()=>toast('Your garden kept growing',`${grew} garden ticks passed while you were away.`,'i-sprout','#a7dc80'),3400)}updClump(true);
   starT=S.starsAll?nextStar():28;
@@ -2665,7 +2726,7 @@ function start(hot){
   cloudInit();
   if(!storeOK)setTimeout(()=>{if(!cloud.ref)toast('Progress won\u2019t be kept here','Open the game in a web browser, or copy your save code in Options.','ck','#ff9db3')},2500);
 }
-window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},buff(k,d){addBuff(k,d||20,k==='rush'?7:k==='crim'?777:77)},redStar(){spawnStar(true)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,m:()=>M,up(id){S.cookies+=UID[id].cost;buyU(id)},layout,fmt,fmtS,data:()=>({B,U,A,SYN,SPEC,FLAV,NEWS,ERAS,PLANTS,SOILS,MUTS}),lumps(n){S.lumps=n;recalc();updClump(true);updStore(true)},lvl(i,n){S.lvl[i]=n;recalc();updStore(true);updClump(true);if(gOpen){gSig='';gRender()}},garden:()=>S.garden,hv:()=>({HE,hv:S.hv.slice(),dust:S.dust,asc:S.asc,open:hvOpen,sel:hvSel,view:{...hvV}}),dust(n){S.dust=n;if(hvOpen)hvRender()},light(ids){for(const id of ids)if(!S.hv.includes(id))S.hv.push(id);recalc();if(hvOpen)hvRender()},openHeaven,newUniverse,gtick(n){for(let k=0;k<n;k++)gTick();recalc();if(gOpen)gRender()},ge:()=>GE,openGarden,closeGarden,clumpTick,clumpOdds,drop:()=>clDrop,fmtL,named2,allSeeds(){S.garden.seeds=PLANTS.map(p=>p.k);if(gOpen)gRender()}};
+window.__cc={get state(){return S},give(n){earn(n)},star(){spawnStar()},avalanche(){startAvalanche()},shaking:()=>shakeOn,dropCount:()=>drops.length,buff(k,d){addBuff(k,d||20,k==='rush'?7:k==='crim'?777:77)},redStar(){spawnStar(true)},shower(){startShower()},own(n){for(let i=0;i<B.length;i++)S.owned[i]+=n;recalc();updStore(true)},geo(){return{CX,CY,R,W,H,BAND}},stars:()=>stars,drops:()=>drops,sfx:Sfx,m:()=>M,up(id){S.cookies+=UID[id].cost;buyU(id)},layout,fmt,fmtS,data:()=>({B,U,A,SYN,SPEC,FLAV,NEWS,ERAS,PLANTS,SOILS,MUTS}),lumps(n){S.lumps=n;recalc();updClump(true);updStore(true)},lvl(i,n){S.lvl[i]=n;recalc();updStore(true);updClump(true);if(gOpen){gSig='';gRender()}},garden:()=>S.garden,hv:()=>({HE,hv:S.hv.slice(),dust:S.dust,asc:S.asc,open:hvOpen,sel:hvSel,view:{...hvV}}),dust(n){S.dust=n;if(hvOpen)hvRender()},light(ids){for(const id of ids)if(!S.hv.includes(id))S.hv.push(id);recalc();if(hvOpen)hvRender()},openHeaven,newUniverse,gtick(n){for(let k=0;k<n;k++)gTick();recalc();if(gOpen)gRender()},ge:()=>GE,openGarden,closeGarden,clumpTick,clumpOdds,drop:()=>clDrop,fmtL,named2,allSeeds(){S.garden.seeds=PLANTS.map(p=>p.k);if(gOpen)gRender()}};
 const HOT=window.claude&&window.claude.hot;
 try{if(HOT&&typeof HOT.ready==='function')HOT.ready(start);else start(HOT&&HOT.data||{})}catch(e){start({})}
 setTimeout(()=>start({}),1500);
