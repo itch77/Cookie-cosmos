@@ -1218,7 +1218,7 @@ const eclipseOn=()=>HE.eclipse&&!!S.eclipse;
 const legLife=()=>S.lifetime+(S.lifeAdj||0);
 
 /* ---------- state & economy ---------- */
-const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false,news10:false,news11:false,news12:false,news13:false,chainBest:0});
+const DEF=()=>({v:1,t:Date.now(),cookies:0,baked:0,lifetime:0,clicks:0,clicksAll:0,hand:0,owned:B.map(()=>0),ups:[],ach:[],heir:0,rebakes:0,stars:0,starsAll:0,start:Date.now(),first:Date.now(),buy:1,snd:true,mus:false,vol:.8,fx:true,vib:true,seenStar:false,made:B.map(()=>0),news2:false,news3:false,ui:1,reds:0,seenRed:false,shortNum:true,cpsBest:0,news4:false,news5:false,news6:false,compact:false,lumps:0,lumpsAll:0,lumpT:0,lumpType:0,bless:0,lvl:B.map(()=>0),garden:gDef(),dust:0,hv:[],asc:0,keep:[],lastUps:[],eclipse:false,lifeAdj:0,news7:false,news8:false,news9:false,news10:false,news11:false,news12:false,news13:false,news14:false,chainBest:0});
 let S=DEF(), upSet=new Set(), achSet=new Set(), M=null;
 let buffs={};
 const flags={drum:false,quick:false,shower:false,combo:false};
@@ -1678,9 +1678,9 @@ function spawnStar(force){
 function addBuff(k,d,m){buffs[k]={t:d,dur:d,mult:m};buffSig='?'}
 /* cookie chain: golden cookies one after another. The nth is worth chainMin(n) minutes of production: doubling up to 10 minutes on the 7th
    (9 s, 19 s, 38 s, 75 s, 2.5 min, 5 min, 10 min), then 10 more minutes for each one after (20, 30, 40...). Production counts Sugar rush.
-   Each cookie stays on screen 20% less time than the one before, so the chain only ends when one gets away. */
+   Each cookie stays on screen 15% less time than the one before, so the chain only ends when one gets away. */
 const chainMin=n=>n<=7?10/Math.pow(2,7-n):(n-6)*10;
-const chainLife=n=>3.5*Math.pow(.8,n-1)*M.sl*(1+HE.starLife);
+const chainLife=n=>3.5*Math.pow(.85,n-1)*M.sl*(1+HE.starLife);
 function startChain(x,y){chain={n:0,sum:0,best:S.chainBest};spawnChain(x,y)}
 function spawnChain(px,py){
   const n=chain.n+1,y0=BAND+starR+24,y1=Math.max(y0+10,H-starR-24),far=Math.min(W,H)*.28,cr=cv.getBoundingClientRect(),pad=starR+8;
@@ -1710,14 +1710,14 @@ function hitStar(i){
   const r=Math.random();let title,sub;
   if(r<.37){const d=Math.round(60*sdx());addBuff('rush',d,7);Sfx.effect('rush',px);title='Sugar rush!';sub=`Production and clicks ×7 for ${d} seconds.${buffs.storm||buffs.crim?' Stacks with your click storm!':''}`}
   /* Lucky batch: 15% of the bank, capped at 15 minutes of production (at least 1 minute). Production counts Sugar rush, so a Lucky batch during a rush can pay up to 7 times as much */
-  else if(r<.70){const b=Math.max(0,1+GE.starGain/100)*(1+HE.lucky),lk=ps=>(Math.max(Math.min(S.cookies*.15,ps*900),ps*60)+13)*b,v=lk(cpsNow()),up=!!buffs.rush&&v>lk(M.raw)*1.01;earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.${up?' Boosted by Sugar rush!':''}`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
-  else if(r<.82){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
-  else if(r<.94){startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
+  else if(r<.705){const b=Math.max(0,1+GE.starGain/100)*(1+HE.lucky),lk=ps=>(Math.max(Math.min(S.cookies*.15,ps*900),ps*60)+13)*b,v=lk(cpsNow()),up=!!buffs.rush&&v>lk(M.raw)*1.01;earn(v);Sfx.effect('lucky',px);title='Lucky batch!';sub=`+${fmt(v)} cookies.${up?' Boosted by Sugar rush!':''}`;ftxt(s.x,s.y-10,'+'+fmtS(v),30,'#ffd157')}
+  else if(r<.825){const d=Math.round(12*sdx());addBuff('storm',d,77);Sfx.effect('storm',px);title='Click storm!';sub=`Clicks ×77 for ${d} seconds.${buffs.rush?' Stacks with Sugar rush!':''}`}
+  else if(r<.945){startShower();Sfx.effect('shower',px);title='Cookie shower!';sub='Catch the falling cookies.'}
   else if(r<.97){startChain(s.x,s.y);Sfx.effect('chain',px);title='Cookie chain!';sub='Catch the golden cookies one after another. Each is worth more than the last, and gone sooner.'}
   else{startAvalanche();Sfx.effect('avalanche',px);title='Cookie avalanche!';sub='A mountain of cookies is coming down. Catch all you can!'}
   toast(title,sub,'star','#ffd157');cloudMark();
 }
-/* odds per golden cookie: Sugar rush 37%, Lucky batch 33%, Click storm 12%, Cookie shower 12%, Cookie chain 3%, Cookie avalanche 3% */
+/* odds per golden cookie: Sugar rush 37%, Lucky batch 33.5%, Click storm 12%, Cookie shower 12%, Cookie chain 2.5%, Cookie avalanche 3% */
 function startShower(){if(shower&&shower.av){shower.max+=26;shower.dur+=1.5;return}shower={t:0,dur:6.5,n:0,max:26,caught:0,sum:0}}
 /* a cookie avalanche: 20 times the shower's cookies, coming down faster, while the screen shakes */
 function startAvalanche(){if(shower&&shower.av){shower.max+=520;shower.dur+=8;return}shower={t:0,dur:8,n:0,max:520,caught:shower?shower.caught:0,sum:shower?shower.sum:0,av:true};Sfx.rumble(9.5);buzz(60)}
@@ -2877,7 +2877,8 @@ function start(hot){
   upd('news10',['Golden cookies','Star cookies are now golden cookies, and the ×777 one is crimson. Watch for the rare cookie avalanche! Options can now download your save as a file.','star','#ffd157']);
   upd('news11',['Lucky + Sugar rush','Lucky batches now count your Sugar rush, so one caught during a rush can pay up to 7 times as much.','star','#ffd157']);
   upd('news12',['Plan your purchases',`Shop tooltips now show how long until you can afford each thing.${gOn()?' The Garden has a new guide (the i button) with the best layout for every cross-breed.':''}`,'ck','#ffd157']);
-  upd('news13',['Cookie chain','A rare new golden cookie effect: catch the cookies one after another. Each is worth more than the last, but stays on screen for less time. It stacks with Sugar rush.','star','#ffd157']);
+  const had13=!!S.news13;upd('news13',['Cookie chain','A rare new golden cookie effect: catch the cookies one after another. Each is worth more than the last, but stays on screen for less time. It stacks with Sugar rush.','star','#ffd157']);
+  if(had13)upd('news14',['Longer cookie chains','Each cookie in a chain now vanishes more slowly than before, so long chains are easier to reach. Chains turn up a little less often.','star','#ffd157']);else S.news14=true;
   if(S.asc)setTimeout(()=>{if(S.asc&&!hvOpen)openHeaven(true)},350);
   clumpTick();recalc();{const grew=gardenTick();if(grew>2)setTimeout(()=>toast('Your garden kept growing',`${grew} garden ticks passed while you were away.`,'i-sprout','#a7dc80'),3400)}updClump(true);
   starT=S.starsAll?nextStar():28;
